@@ -1,0 +1,575 @@
+/* ZIPROH – responsive rules (desktop design is the reference; these keep it intact on smaller screens) */
+
+/* Header: full desktop nav needs ~1400px; between 1200–1399px it is shown compact so it never overflows.
+   Below 1200px the hamburger menu is used (Bootstrap navbar-expand-xl). */
+@media (max-width:1399.98px) {
+  .main-nav .nav-link {
+    font-size: .82rem;
+    padding-inline: .4rem
+  }
+
+  .btn-nav {
+    font-size: .74rem;
+    padding: .5rem .6rem
+  }
+}
+
+@media (max-width:1199.98px) {
+  .site-header .navbar {
+    min-height: 68px;
+    padding: .35rem 0
+  }
+
+  /* No padding / border / margin on the collapsing element itself: Bootstrap animates its height 0 ↔ content,
+     and any box padding would make it jump (open: 0→39px, close: 39→0px). Spacing lives on the children instead. */
+  .navbar-collapse {
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none
+  }
+
+  .navbar-collapse::-webkit-scrollbar {
+    display: none
+  }
+
+  /* never show a scrollbar while the height is animating */
+  .navbar-collapse.collapsing {
+    overflow: hidden
+  }
+
+  .main-nav {
+    align-items: stretch;
+    gap: 0;
+    margin-top: .4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--z-line)
+  }
+
+  .main-nav .nav-link,
+  .main-nav .nav-caret {
+    font-size: .95rem;
+    padding: .7rem .2rem
+  }
+
+  .main-nav .has-sub {
+    flex-wrap: wrap
+  }
+
+  .main-nav .has-sub .nav-link {
+    flex: 1
+  }
+
+  .main-nav .dropdown-menu {
+    position: static !important;
+    transform: none !important;
+    box-shadow: none;
+    border: 0;
+    background: var(--z-tint-2);
+    width: 100%;
+    margin: 0 0 .4rem
+  }
+
+  .nav-actions {
+    flex-wrap: wrap;
+    margin-top: .8rem;
+    padding-bottom: 1.4rem
+  }
+}
+
+@media (max-width:991.98px) {
+  .page-hero {
+    height: 300px
+  }
+
+  .page-hero h1 {
+    font-size: 2.1rem
+  }
+
+  .hero-slide {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0
+  }
+
+  .hero-slide__text {
+    width: 100%
+  }
+
+  .hero-slide__inner {
+    width: 100%;
+    padding: 1.5rem 0 3.6rem
+  }
+
+  .hero-carousel.is-single .hero-slide__inner {
+    padding-bottom: 2rem
+  }
+
+  /* stacked banner: image box keeps a fixed ratio; the image fills it (no stretching, no overflow) */
+  .hero-slide__media {
+    order: -1;
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 11/5;
+    overflow: hidden
+  }
+
+  .hero-slide__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center
+  }
+
+  /* near-square photo: anchor to the top so the speaker's head is not cropped */
+  .hero-slide__media--top img {
+    object-position: center 6%
+  }
+
+  @supports not (aspect-ratio: 1) {
+    .hero-slide__media {
+      height: 0;
+      padding-top: 45.45%
+    }
+  }
+
+  .hero-slide__media::after {
+    inset: auto 0 0 0;
+    width: auto;
+    height: 60px;
+    background: linear-gradient(0deg, #f3f8fe 0, rgba(243, 248, 254, 0))
+  }
+
+  .home-hero .hero-title {
+    font-size: 1.85rem;
+    margin-bottom: .7rem
+  }
+
+  .home-hero p {
+    max-width: 620px;
+    font-size: .98rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem
+  }
+
+  .home-hero .actions {
+    gap: .7rem
+  }
+
+  /* dots centred under the content (they were pushed into the right half) */
+  .hero-controls-wrap {
+    left: 0;
+    bottom: 1.1rem
+  }
+
+  .hero-controls {
+    width: 100%;
+    justify-content: center
+  }
+
+  /* arrows stay vertically centred on the image (half of the 11:5 box) */
+  .hero-arrow {
+    top: 22.7vw
+  }
+
+  .section {
+    padding: 3.4rem 0
+  }
+
+  .clarity-band {
+    /* background-size: auto 46%; */
+    background-position: left top;
+    padding-top: 11rem
+  }
+
+  .offer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.4rem
+  }
+
+  .offer-hub,
+  .offer-arrow {
+    display: none
+  }
+
+  .connect {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2.2rem
+  }
+
+  .connect__col+.connect__col {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid rgba(20, 25, 43, .14);
+    padding-top: 2rem
+  }
+
+  .way-feature {
+    grid-template-columns: 1fr
+  }
+
+  .way-feature__img {
+    min-height: 260px
+  }
+
+  .contact-card {
+    grid-template-columns: 1fr
+  }
+
+  .careers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .values-row>div {
+    flex: 0 0 calc(50% - .6rem)
+  }
+
+
+
+
+
+  .footer-about {
+    max-width: none
+  }
+}
+
+@media (max-width:767.98px) {
+  body {
+    font-size: .98rem
+  }
+
+  h2,
+  .h2-title,
+  .section-head h2,
+  .section-title {
+    font-size: var(--h2-font-size-mobile, 1.65rem);
+    margin-bottom: 1rem;
+  }
+
+  p {
+    line-height: 1.65;
+  }
+
+  .page-hero {
+    height: 240px
+  }
+
+  .page-hero h1 {
+    font-size: 1.7rem
+  }
+
+  .careers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel,
+  .svc-panel,
+  .promise,
+  .drive-card {
+    padding: 1.7rem 1.4rem
+  }
+
+  .values-row>div {
+    flex: 0 0 100%
+  }
+
+  .cta {
+    padding: 2.2rem 1.6rem
+  }
+
+  .cta h2 {
+    font-size: 1.5rem
+  }
+
+  .cta::after {
+    width: 200px;
+    height: 200px;
+    border-width: 32px;
+    right: -70px;
+    bottom: -90px
+  }
+
+  .contact-form-wrap,
+  .contact-side {
+    padding: 1.7rem 1.4rem
+  }
+
+  .apply-card {
+    padding: 1.8rem 1.3rem
+  }
+
+  .career-accordion__item summary {
+    padding: 1rem;
+  }
+
+  .career-accordion__body {
+    padding: 0 1.1rem 1.4rem;
+  }
+
+  .career-accordion__heading strong {
+    font-size: 1rem;
+  }
+
+  .filter-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: .3rem;
+    -webkit-overflow-scrolling: touch
+  }
+
+  .chip-btn {
+    white-space: nowrap
+  }
+
+  /* timeline collapses to a single column with the line on the left */
+  .timeline::before {
+    left: 9px;
+    transform: none
+  }
+
+  .tl-item,
+  .tl-item:nth-child(even) {
+    width: 100%;
+    margin: 0;
+    padding: 0 0 0 2.4rem
+  }
+
+  .tl-item::after,
+  .tl-item:nth-child(even)::after {
+    left: 2px;
+    right: auto
+  }
+
+  .tl-card {
+    margin-bottom: 1.5rem
+  }
+
+  .way-feature__body {
+    padding: 2rem 1.6rem
+  }
+
+  .site-footer {
+    padding-top: 3rem
+  }
+
+  .cred {
+    padding: 3.5rem 0
+  }
+}
+
+@media (max-width:575.98px) {
+  .hero-slide__media {
+    aspect-ratio: 16/10
+  }
+
+  @supports not (aspect-ratio: 1) {
+    .hero-slide__media {
+      padding-top: 62.5%
+    }
+  }
+
+  .hero-arrow {
+    top: 31.25vw;
+    width: 36px;
+    height: 36px;
+    margin-top: -18px
+  }
+
+  .hero-slide__inner {
+    padding-top: 1.25rem
+  }
+
+  .home-hero .hero-title {
+    font-size: 1.6rem;
+    line-height: 1.2
+  }
+
+  .home-hero p {
+    font-size: .93rem;
+    line-height: 1.55;
+    margin-bottom: 1rem
+  }
+
+  .home-hero .actions {
+    gap: .6rem
+  }
+
+  .home-hero .btn-pill {
+    padding: 10px 14px;
+    font-size: .95rem
+  }
+
+  .cpm-card,
+  .offer-card,
+  .case-mini {
+    padding: 1.5rem 1.4rem
+  }
+
+
+
+
+
+
+
+
+
+  .btn-pill {
+    font-size: 1rem
+  }
+
+  .navbar-brand img {
+    height: 36px
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  * {
+    animation: none !important;
+    transition: none !important
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none
+  }
+
+  html {
+    scroll-behavior: auto
+  }
+}
+
+@media print {
+
+  .site-header,
+  .site-footer,
+  .cta-wrap,
+  .nav-actions {
+    display: none
+  }
+
+  .page-hero {
+    height: auto;
+    background: none;
+    color: #000
+  }
+
+  .page-hero h1 {
+    color: #000;
+    text-shadow: none
+  }
+}
+
+@media (max-width:991.98px) {
+  .testi {
+    border-radius: 30px
+  }
+
+  .testi__stage {
+    grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+    gap: 2rem;
+    padding: 2.2rem 2rem
+  }
+}
+
+@media (max-width:767.98px) {
+  .testi {
+    padding: 10px;
+    border-radius: 26px
+  }
+
+  .testi__stage {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    padding: 2rem 1.4rem 1.6rem;
+    border-radius: 18px
+  }
+
+  .testi__logos {
+    max-width: 280px;
+    aspect-ratio: 4 / 3;
+    margin: 0 auto
+  }
+
+  .testi__tile {
+    padding: 9%;
+    border-radius: 18px
+  }
+
+  .testi__quote p {
+    font-size: 1.05rem
+  }
+
+  .testi__by {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+    margin-top: 1.4rem
+  }
+
+  .testi__controls {
+    justify-content: center;
+    margin-top: 1.4rem
+  }
+}
+
+/* Careers accordion, expanded content: stacked layout below 992px. */
+@media (max-width:991.98px) {
+  .career-accordion__body {
+    display: block;
+  }
+
+  .career-details__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.5rem;
+    margin: 1.5rem 0 0;
+    padding: .5rem 1.25rem;
+  }
+
+  .career-details__facts>div+div {
+    border-top: 0;
+  }
+
+  .career-details__facts>div:nth-child(n+3) {
+    border-top: 1px solid var(--z-line);
+  }
+
+  .career-details__overview,
+  .career-details__columns,
+  .career-details__info {
+    margin-top: 1.75rem;
+  }
+
+  .career-accordion__body>.btn-pill {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (max-width:767.98px) {
+  .career-accordion__body {
+    padding: 0 1.1rem 1.4rem;
+  }
+
+  .career-details__facts {
+    gap: 0 1rem;
+    padding: .35rem 1rem;
+  }
+}
+
+@media (max-width:479.98px) {
+  .career-details__facts {
+    grid-template-columns: 1fr;
+  }
+
+  .career-details__facts>div:nth-child(n+2) {
+    border-top: 1px solid var(--z-line);
+  }
+}

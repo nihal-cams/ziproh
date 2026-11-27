@@ -1,0 +1,628 @@
+/* ==========================================================================
+   ZIPROH Typography - Web Font Integration
+   Brand Fonts:
+     - Headings: "New Order" (Weights: 300, 400, 500, 600, 700; Style: normal)
+     - Body: "Myriad Pro" (Weights: 300, 400, 600, 700; Styles: normal, italic)
+     - Condensed: "Myriad Pro Condensed" (Weights: 400, 700; Styles: normal, italic)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. NEW ORDER
+   ========================================================================== */
+
+/* New Order - Light (300) */
+@font-face {
+  font-family: "New Order";
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/NewOrder-Light.eot");
+  src: url("../fonts/NewOrder-Light.eot?#iefix") format("embedded-opentype"),
+       local("New Order Light"),
+       local("NewOrder-Light"),
+       url("../fonts/NewOrder-Light.woff2") format("woff2"),
+       url("../fonts/NewOrder-Light.woff") format("woff"),
+       url("../fonts/NewOrder-Light.ttf") format("truetype");
+}
+
+/* New Order - Regular (400) */
+@font-face {
+  font-family: "New Order";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/NewOrder-Regular.eot");
+  src: url("../fonts/NewOrder-Regular.eot?#iefix") format("embedded-opentype"),
+       local("New Order Regular"),
+       local("New Order"),
+       local("NewOrder-Regular"),
+       url("../fonts/NewOrder-Regular.woff2") format("woff2"),
+       url("../fonts/NewOrder-Regular.woff") format("woff"),
+       url("../fonts/NewOrder-Regular.ttf") format("truetype");
+}
+
+/* New Order - Medium (500) */
+@font-face {
+  font-family: "New Order";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/NewOrder-Medium.eot");
+  src: url("../fonts/NewOrder-Medium.eot?#iefix") format("embedded-opentype"),
+       local("New Order Medium"),
+       local("NewOrder-Medium"),
+       url("../fonts/NewOrder-Medium.woff2") format("woff2"),
+       url("../fonts/NewOrder-Medium.woff") format("woff"),
+       url("../fonts/NewOrder-Medium.ttf") format("truetype");
+}
+
+/* New Order - Semibold (600) */
+@font-face {
+  font-family: "New Order";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/NewOrder-Semibold.eot");
+  src: url("../fonts/NewOrder-Semibold.eot?#iefix") format("embedded-opentype"),
+       local("New Order Semibold"),
+       local("NewOrder-Semibold"),
+       url("../fonts/NewOrder-Semibold.woff2") format("woff2"),
+       url("../fonts/NewOrder-Semibold.woff") format("woff"),
+       url("../fonts/NewOrder-Semibold.ttf") format("truetype");
+}
+
+/* New Order - Bold (700) */
+@font-face {
+  font-family: "New Order";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/NewOrder-Bold.eot");
+  src: url("../fonts/NewOrder-Bold.eot?#iefix") format("embedded-opentype"),
+       local("New Order Bold"),
+       local("NewOrder-Bold"),
+       url("../fonts/NewOrder-Bold.woff2") format("woff2"),
+       url("../fonts/NewOrder-Bold.woff") format("woff"),
+       url("../fonts/NewOrder-Bold.ttf") format("truetype");
+}
+
+/* --- New Order Family Alias ("NewOrder") --- */
+@font-face {
+  font-family: "NewOrder";
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/NewOrder-Light.eot");
+  src: url("../fonts/NewOrder-Light.eot?#iefix") format("embedded-opentype"),
+       local("New Order Light"),
+       local("NewOrder-Light"),
+       url("../fonts/NewOrder-Light.woff2") format("woff2"),
+       url("../fonts/NewOrder-Light.woff") format("woff"),
+       url("../fonts/NewOrder-Light.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "NewOrder";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/NewOrder-Regular.eot");
+  src: url("../fonts/NewOrder-Regular.eot?#iefix") format("embedded-opentype"),
+       local("New Order Regular"),
+       local("New Order"),
+       local("NewOrder-Regular"),
+       url("../fonts/NewOrder-Regular.woff2") format("woff2"),
+       url("../fonts/NewOrder-Regular.woff") format("woff"),
+       url("../fonts/NewOrder-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "NewOrder";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/NewOrder-Medium.eot");
+  src: url("../fonts/NewOrder-Medium.eot?#iefix") format("embedded-opentype"),
+       local("New Order Medium"),
+       local("NewOrder-Medium"),
+       url("../fonts/NewOrder-Medium.woff2") format("woff2"),
+       url("../fonts/NewOrder-Medium.woff") format("woff"),
+       url("../fonts/NewOrder-Medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "NewOrder";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/NewOrder-Semibold.eot");
+  src: url("../fonts/NewOrder-Semibold.eot?#iefix") format("embedded-opentype"),
+       local("New Order Semibold"),
+       local("NewOrder-Semibold"),
+       url("../fonts/NewOrder-Semibold.woff2") format("woff2"),
+       url("../fonts/NewOrder-Semibold.woff") format("woff"),
+       url("../fonts/NewOrder-Semibold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "NewOrder";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/NewOrder-Bold.eot");
+  src: url("../fonts/NewOrder-Bold.eot?#iefix") format("embedded-opentype"),
+       local("New Order Bold"),
+       local("NewOrder-Bold"),
+       url("../fonts/NewOrder-Bold.woff2") format("woff2"),
+       url("../fonts/NewOrder-Bold.woff") format("woff"),
+       url("../fonts/NewOrder-Bold.ttf") format("truetype");
+}
+
+
+/* ==========================================================================
+   2. MYRIAD PRO (Standard Width)
+   ========================================================================== */
+
+/* Myriad Pro - Light (300) */
+@font-face {
+  font-family: "Myriad Pro";
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-Light.eot");
+  src: url("../fonts/MyriadPro-Light.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Light"),
+       local("MyriadPro-Light"),
+       url("../fonts/MyriadPro-Light.woff2") format("woff2"),
+       url("../fonts/MyriadPro-Light.woff") format("woff"),
+       url("../fonts/MyriadPro-Light.ttf") format("truetype");
+}
+
+/* Myriad Pro - Regular (400) */
+@font-face {
+  font-family: "Myriad Pro";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-Regular.eot");
+  src: url("../fonts/MyriadPro-Regular.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Regular"),
+       local("Myriad Pro"),
+       local("MyriadPro-Regular"),
+       url("../fonts/MyriadPro-Regular.woff2") format("woff2"),
+       url("../fonts/MyriadPro-Regular.woff") format("woff"),
+       url("../fonts/MyriadPro-Regular.ttf") format("truetype");
+}
+
+/* Myriad Pro - Italic (400) */
+@font-face {
+  font-family: "Myriad Pro";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-It.eot");
+  src: url("../fonts/MyriadPro-It.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Italic"),
+       local("MyriadPro-It"),
+       url("../fonts/MyriadPro-It.woff2") format("woff2"),
+       url("../fonts/MyriadPro-It.woff") format("woff"),
+       url("../fonts/MyriadPro-It.ttf") format("truetype");
+}
+
+/* Myriad Pro - Semibold (600) */
+@font-face {
+  font-family: "Myriad Pro";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-Semibold.eot");
+  src: url("../fonts/MyriadPro-Semibold.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Semibold"),
+       local("MyriadPro-Semibold"),
+       url("../fonts/MyriadPro-Semibold.woff2") format("woff2"),
+       url("../fonts/MyriadPro-Semibold.woff") format("woff"),
+       url("../fonts/MyriadPro-Semibold.ttf") format("truetype");
+}
+
+/* Myriad Pro - Semibold Italic (600) */
+@font-face {
+  font-family: "Myriad Pro";
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-SemiboldIt.eot");
+  src: url("../fonts/MyriadPro-SemiboldIt.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Semibold Italic"),
+       local("MyriadPro-SemiboldIt"),
+       url("../fonts/MyriadPro-SemiboldIt.woff2") format("woff2"),
+       url("../fonts/MyriadPro-SemiboldIt.woff") format("woff"),
+       url("../fonts/MyriadPro-SemiboldIt.ttf") format("truetype");
+}
+
+/* Myriad Pro - Bold (700) */
+@font-face {
+  font-family: "Myriad Pro";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-Bold.eot");
+  src: url("../fonts/MyriadPro-Bold.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Bold"),
+       local("MyriadPro-Bold"),
+       url("../fonts/MyriadPro-Bold.woff2") format("woff2"),
+       url("../fonts/MyriadPro-Bold.woff") format("woff"),
+       url("../fonts/MyriadPro-Bold.ttf") format("truetype");
+}
+
+/* Myriad Pro - Bold Italic (700) */
+@font-face {
+  font-family: "Myriad Pro";
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-BoldIt.eot");
+  src: url("../fonts/MyriadPro-BoldIt.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Bold Italic"),
+       local("MyriadPro-BoldIt"),
+       url("../fonts/MyriadPro-BoldIt.woff2") format("woff2"),
+       url("../fonts/MyriadPro-BoldIt.woff") format("woff"),
+       url("../fonts/MyriadPro-BoldIt.ttf") format("truetype");
+}
+
+/* --- Myriad Pro Family Alias ("MyriadPro") --- */
+@font-face {
+  font-family: "MyriadPro";
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-Light.eot");
+  src: url("../fonts/MyriadPro-Light.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Light"),
+       local("MyriadPro-Light"),
+       url("../fonts/MyriadPro-Light.woff2") format("woff2"),
+       url("../fonts/MyriadPro-Light.woff") format("woff"),
+       url("../fonts/MyriadPro-Light.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "MyriadPro";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-Regular.eot");
+  src: url("../fonts/MyriadPro-Regular.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Regular"),
+       local("Myriad Pro"),
+       local("MyriadPro-Regular"),
+       url("../fonts/MyriadPro-Regular.woff2") format("woff2"),
+       url("../fonts/MyriadPro-Regular.woff") format("woff"),
+       url("../fonts/MyriadPro-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "MyriadPro";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-It.eot");
+  src: url("../fonts/MyriadPro-It.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Italic"),
+       local("MyriadPro-It"),
+       url("../fonts/MyriadPro-It.woff2") format("woff2"),
+       url("../fonts/MyriadPro-It.woff") format("woff"),
+       url("../fonts/MyriadPro-It.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "MyriadPro";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-Semibold.eot");
+  src: url("../fonts/MyriadPro-Semibold.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Semibold"),
+       local("MyriadPro-Semibold"),
+       url("../fonts/MyriadPro-Semibold.woff2") format("woff2"),
+       url("../fonts/MyriadPro-Semibold.woff") format("woff"),
+       url("../fonts/MyriadPro-Semibold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "MyriadPro";
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-SemiboldIt.eot");
+  src: url("../fonts/MyriadPro-SemiboldIt.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Semibold Italic"),
+       local("MyriadPro-SemiboldIt"),
+       url("../fonts/MyriadPro-SemiboldIt.woff2") format("woff2"),
+       url("../fonts/MyriadPro-SemiboldIt.woff") format("woff"),
+       url("../fonts/MyriadPro-SemiboldIt.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "MyriadPro";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-Bold.eot");
+  src: url("../fonts/MyriadPro-Bold.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Bold"),
+       local("MyriadPro-Bold"),
+       url("../fonts/MyriadPro-Bold.woff2") format("woff2"),
+       url("../fonts/MyriadPro-Bold.woff") format("woff"),
+       url("../fonts/MyriadPro-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "MyriadPro";
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-BoldIt.eot");
+  src: url("../fonts/MyriadPro-BoldIt.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Bold Italic"),
+       local("MyriadPro-BoldIt"),
+       url("../fonts/MyriadPro-BoldIt.woff2") format("woff2"),
+       url("../fonts/MyriadPro-BoldIt.woff") format("woff"),
+       url("../fonts/MyriadPro-BoldIt.ttf") format("truetype");
+}
+
+
+/* ==========================================================================
+   3. MYRIAD PRO CONDENSED
+   Available as:
+     - font-family: "Myriad Pro"; font-stretch: condensed;
+     - font-family: "Myriad Pro Cond";
+     - font-family: "Myriad Pro Condensed";
+     - font-family: "MyriadPro-Cond";
+   ========================================================================== */
+
+/* Condensed Regular (400) */
+@font-face {
+  font-family: "Myriad Pro";
+  font-stretch: condensed;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-Cond.eot");
+  src: url("../fonts/MyriadPro-Cond.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Condensed"),
+       local("Myriad Pro Cond"),
+       local("MyriadPro-Cond"),
+       url("../fonts/MyriadPro-Cond.woff2") format("woff2"),
+       url("../fonts/MyriadPro-Cond.woff") format("woff"),
+       url("../fonts/MyriadPro-Cond.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Myriad Pro Cond";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-Cond.eot");
+  src: url("../fonts/MyriadPro-Cond.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Condensed"),
+       local("Myriad Pro Cond"),
+       local("MyriadPro-Cond"),
+       url("../fonts/MyriadPro-Cond.woff2") format("woff2"),
+       url("../fonts/MyriadPro-Cond.woff") format("woff"),
+       url("../fonts/MyriadPro-Cond.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Myriad Pro Condensed";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-Cond.eot");
+  src: url("../fonts/MyriadPro-Cond.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Condensed"),
+       local("Myriad Pro Cond"),
+       local("MyriadPro-Cond"),
+       url("../fonts/MyriadPro-Cond.woff2") format("woff2"),
+       url("../fonts/MyriadPro-Cond.woff") format("woff"),
+       url("../fonts/MyriadPro-Cond.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "MyriadPro-Cond";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-Cond.eot");
+  src: url("../fonts/MyriadPro-Cond.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Condensed"),
+       local("Myriad Pro Cond"),
+       local("MyriadPro-Cond"),
+       url("../fonts/MyriadPro-Cond.woff2") format("woff2"),
+       url("../fonts/MyriadPro-Cond.woff") format("woff"),
+       url("../fonts/MyriadPro-Cond.ttf") format("truetype");
+}
+
+/* Condensed Italic (400) */
+@font-face {
+  font-family: "Myriad Pro";
+  font-stretch: condensed;
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-CondIt.eot");
+  src: url("../fonts/MyriadPro-CondIt.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Condensed Italic"),
+       local("Myriad Pro Cond Italic"),
+       local("MyriadPro-CondIt"),
+       url("../fonts/MyriadPro-CondIt.woff2") format("woff2"),
+       url("../fonts/MyriadPro-CondIt.woff") format("woff"),
+       url("../fonts/MyriadPro-CondIt.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Myriad Pro Cond";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-CondIt.eot");
+  src: url("../fonts/MyriadPro-CondIt.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Condensed Italic"),
+       local("Myriad Pro Cond Italic"),
+       local("MyriadPro-CondIt"),
+       url("../fonts/MyriadPro-CondIt.woff2") format("woff2"),
+       url("../fonts/MyriadPro-CondIt.woff") format("woff"),
+       url("../fonts/MyriadPro-CondIt.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Myriad Pro Condensed";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-CondIt.eot");
+  src: url("../fonts/MyriadPro-CondIt.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Condensed Italic"),
+       local("Myriad Pro Cond Italic"),
+       local("MyriadPro-CondIt"),
+       url("../fonts/MyriadPro-CondIt.woff2") format("woff2"),
+       url("../fonts/MyriadPro-CondIt.woff") format("woff"),
+       url("../fonts/MyriadPro-CondIt.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "MyriadPro-Cond";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-CondIt.eot");
+  src: url("../fonts/MyriadPro-CondIt.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Condensed Italic"),
+       local("Myriad Pro Cond Italic"),
+       local("MyriadPro-CondIt"),
+       url("../fonts/MyriadPro-CondIt.woff2") format("woff2"),
+       url("../fonts/MyriadPro-CondIt.woff") format("woff"),
+       url("../fonts/MyriadPro-CondIt.ttf") format("truetype");
+}
+
+/* Condensed Bold (700) */
+@font-face {
+  font-family: "Myriad Pro";
+  font-stretch: condensed;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-BoldCond.eot");
+  src: url("../fonts/MyriadPro-BoldCond.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Bold Condensed"),
+       local("Myriad Pro Bold Cond"),
+       local("MyriadPro-BoldCond"),
+       url("../fonts/MyriadPro-BoldCond.woff2") format("woff2"),
+       url("../fonts/MyriadPro-BoldCond.woff") format("woff"),
+       url("../fonts/MyriadPro-BoldCond.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Myriad Pro Cond";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-BoldCond.eot");
+  src: url("../fonts/MyriadPro-BoldCond.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Bold Condensed"),
+       local("Myriad Pro Bold Cond"),
+       local("MyriadPro-BoldCond"),
+       url("../fonts/MyriadPro-BoldCond.woff2") format("woff2"),
+       url("../fonts/MyriadPro-BoldCond.woff") format("woff"),
+       url("../fonts/MyriadPro-BoldCond.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Myriad Pro Condensed";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-BoldCond.eot");
+  src: url("../fonts/MyriadPro-BoldCond.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Bold Condensed"),
+       local("Myriad Pro Bold Cond"),
+       local("MyriadPro-BoldCond"),
+       url("../fonts/MyriadPro-BoldCond.woff2") format("woff2"),
+       url("../fonts/MyriadPro-BoldCond.woff") format("woff"),
+       url("../fonts/MyriadPro-BoldCond.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "MyriadPro-BoldCond";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-BoldCond.eot");
+  src: url("../fonts/MyriadPro-BoldCond.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Bold Condensed"),
+       local("Myriad Pro Bold Cond"),
+       local("MyriadPro-BoldCond"),
+       url("../fonts/MyriadPro-BoldCond.woff2") format("woff2"),
+       url("../fonts/MyriadPro-BoldCond.woff") format("woff"),
+       url("../fonts/MyriadPro-BoldCond.ttf") format("truetype");
+}
+
+/* Condensed Bold Italic (700) */
+@font-face {
+  font-family: "Myriad Pro";
+  font-stretch: condensed;
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-BoldCondIt.eot");
+  src: url("../fonts/MyriadPro-BoldCondIt.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Bold Condensed Italic"),
+       local("Myriad Pro Bold Cond Italic"),
+       local("MyriadPro-BoldCondIt"),
+       url("../fonts/MyriadPro-BoldCondIt.woff2") format("woff2"),
+       url("../fonts/MyriadPro-BoldCondIt.woff") format("woff"),
+       url("../fonts/MyriadPro-BoldCondIt.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Myriad Pro Cond";
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-BoldCondIt.eot");
+  src: url("../fonts/MyriadPro-BoldCondIt.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Bold Condensed Italic"),
+       local("Myriad Pro Bold Cond Italic"),
+       local("MyriadPro-BoldCondIt"),
+       url("../fonts/MyriadPro-BoldCondIt.woff2") format("woff2"),
+       url("../fonts/MyriadPro-BoldCondIt.woff") format("woff"),
+       url("../fonts/MyriadPro-BoldCondIt.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Myriad Pro Condensed";
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-BoldCondIt.eot");
+  src: url("../fonts/MyriadPro-BoldCondIt.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Bold Condensed Italic"),
+       local("Myriad Pro Bold Cond Italic"),
+       local("MyriadPro-BoldCondIt"),
+       url("../fonts/MyriadPro-BoldCondIt.woff2") format("woff2"),
+       url("../fonts/MyriadPro-BoldCondIt.woff") format("woff"),
+       url("../fonts/MyriadPro-BoldCondIt.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "MyriadPro-BoldCondIt";
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MyriadPro-BoldCondIt.eot");
+  src: url("../fonts/MyriadPro-BoldCondIt.eot?#iefix") format("embedded-opentype"),
+       local("Myriad Pro Bold Condensed Italic"),
+       local("Myriad Pro Bold Cond Italic"),
+       local("MyriadPro-BoldCondIt"),
+       url("../fonts/MyriadPro-BoldCondIt.woff2") format("woff2"),
+       url("../fonts/MyriadPro-BoldCondIt.woff") format("woff"),
+       url("../fonts/MyriadPro-BoldCondIt.ttf") format("truetype");
+}
