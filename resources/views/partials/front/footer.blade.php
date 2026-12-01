@@ -14,9 +14,9 @@
       <div class="col-lg-3 col-md-5 col-6">
         <h2 class="footer-title">Quick Links</h2>
         <ul class="footer-links">
-          <li><a href="{{ url('/privacy-policy') }}">Privacy Policy</a></li>
-          <li><a href="{{ url('/terms-and-conditions') }}">Terms &amp; Conditions</a></li>
-          <li><a href="{{ url('/accessibility') }}">Accessibility</a></li>
+          <li><a href="{{ route('legal.privacy-policy') }}">Privacy Policy</a></li>
+          <li><a href="{{ route('legal.terms') }}">Terms &amp; Conditions</a></li>
+          <li><a href="{{ route('legal.accessibility') }}">Accessibility</a></li>
         </ul>
       </div>
       <div class="col-lg-4 col-md-7 col-6">

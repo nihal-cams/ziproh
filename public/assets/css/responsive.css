@@ -428,6 +428,11 @@
   .navbar-brand img {
     height: 36px
   }
+
+  .vector-style,
+  .acadamy-present .vector-style {
+    max-width: 100%
+  }
 }
 
 @media (prefers-reduced-motion:reduce) {

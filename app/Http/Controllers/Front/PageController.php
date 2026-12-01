@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Http\Controllers\Front;
+
+use App\Http\Controllers\Controller;
+use Illuminate\View\View;
+
+class PageController extends Controller
+{
+    /** Map fixed public page keys to their Blade views. */
+    private const PAGES = [
+        'about' => 'front.pages.about',
+        'the-ziproh-way' => 'front.pages.the-ziproh-way',
+        'our-roadmap' => 'front.pages.our-roadmap',
+        'the-ziproh-offer' => 'front.pages.the-ziproh-offer',
+        'complete-provider-management' => 'front.services.complete-provider-management',
+        'quality-compliance' => 'front.services.quality-compliance',
+        'compliance-centre' => 'front.services.compliance-centre',
+        'digital-transformation' => 'front.services.digital-transformation',
+        'ziproh-academy' => 'front.services.ziproh-academy',
+        'contact' => 'front.contact.index',
+        'join-community' => 'front.contact.community',
+        'partner-with-ziproh' => 'front.contact.partner',
+        'careers' => 'front.careers.index',
+        'join-us' => 'front.careers.join-us',
+        'career-application' => 'front.careers.application',
+        'become-associate' => 'front.careers.associate',
+        'privacy-policy' => 'front.legal.privacy-policy',
+        'terms-and-conditions' => 'front.legal.terms-and-conditions',
+        'accessibility' => 'front.legal.accessibility',
+    ];
+
+    public function show(string $page): View
+    {
+        abort_unless(isset(self::PAGES[$page]), 404);
+
+        return view(self::PAGES[$page]);
+    }
+}

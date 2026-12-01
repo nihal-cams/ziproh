@@ -5,7 +5,7 @@
   var applicationForm = document.querySelector('[data-ziproh-form="join-us"]');
   var path = window.location.pathname.toLowerCase();
 
-  if (path.endsWith("/careers.html") || path.endsWith("/join-us.html")) {
+  if (path.endsWith("/careers") || path.endsWith("/join-us")) {
     try { window.sessionStorage.setItem("ziproh-careers-visited", "1"); } catch (e) { /* storage may be unavailable */ }
   }
 
@@ -14,7 +14,7 @@
   var hasVisitedListing = false;
   try { hasVisitedListing = window.sessionStorage.getItem("ziproh-careers-visited") === "1"; } catch (e) { /* storage may be unavailable */ }
   if (!hasVisitedListing) {
-    window.location.replace("careers.html");
+    window.location.replace("/careers");
     return;
   }
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'ZIPROH')</title>
+    <title>@yield('title', 'ZIPROH')@unless(request()->routeIs('home.index')) | ZIPROH @endunless</title>
     <meta name="description" content="@yield('meta_description', 'ZIPROH helps health and social care organisations strengthen quality, leadership, compliance and digital oversight.')">
     <meta name="theme-color" content="#2e6fff">
     <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}">
