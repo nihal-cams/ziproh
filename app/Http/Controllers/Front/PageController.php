@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
+use App\Models\PageSeo;
+use App\Models\ZiprohWayPage;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -33,6 +35,18 @@ class PageController extends Controller
     public function show(string $page): View
     {
         abort_unless(isset(self::PAGES[$page]), 404);
+
+        if ($page === 'the-ziproh-way') {
+            $way = ZiprohWayPage::query()->where('page_key', $page)->with([
+                'seo',
+                'journeySteps' => fn ($query) => $query->where('is_enabled', true),
+                'feelCards' => fn ($query) => $query->where('is_enabled', true),
+            ])->first();
+            abort_if($way && !$way->is_published, 404);
+            $seo = $way?->seo ?? PageSeo::where('page_key', $page)->first();
+
+            return view(self::PAGES[$page], compact('way', 'seo'));
+        }
 
         return view(self::PAGES[$page]);
     }

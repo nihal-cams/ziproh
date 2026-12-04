@@ -7,7 +7,7 @@
 
             <!-- Logo -->
             <div class="login-logo">
-                <img src="{{ asset('backend_assets/eaglenetworks-logo.png') }}" alt="Eagle Networks Logo">
+                <img src="{{ asset('assets/img/logo.png') }}" alt="ZIPROH">
             </div>
 
             <div class="card">
@@ -84,37 +84,3 @@
     </div>
 </div>
 @endsection
-
-<style>
-    .login-logo {
-        text-align: center;
-        margin-bottom: 25px;
-    }
-
-    .login-logo img {
-        max-width: 250px;
-        height: auto;
-    }
-
-    .card-header {
-        text-align: center;
-        font-weight: 400;
-        font-size: 30px;
-        color: blanchedalmond !important;
-        background-color: #e54520 !important;
-        font-family: 'AvenirBook' !important;
-        border-color: #1d1639;
-    }
-
-    .loginbtn {
-        background-color: #ff4e25 !important;
-        text-align: center;
-        color: blanchedalmond !important;
-    }
-
-    .forgetpassword {
-        top: 93%;
-        left: 41%;
-        position: absolute;
-    }
-</style>

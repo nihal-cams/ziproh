@@ -1,97 +1,40 @@
 @extends('layouts.admin')
 
+@section('title', 'Dashboard')
+@section('admin-layout-mode', 'admin-layout-responsive')
+
 @section('content')
+<section class="admin-dashboard">
+    <header class="admin-page-heading">
+        <div class="admin-page-eyebrow">ZIPROH administration</div>
+        <h1>Dashboard overview</h1>
+        <p>A quick view of activity managed through the admin panel.</p>
+    </header>
+
+    <div class="row g-3 g-xl-4">
+        <div class="col-12 col-sm-6 col-xl-4">
+            <article class="dashboard-metric-card h-100">
+                <div class="dashboard-metric-top">
+                    <div>
+                        <div class="dashboard-metric-label">Total leads</div>
+                        <div class="dashboard-metric-value">{{ $totalLeads }}</div>
+                    </div>
+                    <span class="dashboard-metric-icon"><i class="fa-solid fa-users"></i></span>
+                </div>
+                <div class="dashboard-metric-footer"><i class="fa-solid fa-chart-simple me-2"></i>All recorded enquiries</div>
+            </article>
+        </div>
+    </div>
+</section>
+@endsection
 
 @push('styles')
 <style>
-    .dashboard-card {
-        background: #0d3f2f;
-        color: #fff;
-        border-radius: 14px;
-        padding: 24px;
-        height: 100%;
-        transition: all 0.25s ease;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    }
-
-    .dashboard-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.14);
-    }
-
-    .dashboard-card-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 15px;
-        margin-bottom: 25px;
-    }
-
-    .dashboard-card-label {
-        margin: 0 0 6px;
-        font-size: 15px;
-        color: rgba(255, 255, 255, 0.75);
-    }
-
-    .dashboard-card h2 {
-        margin: 0;
-        font-size: 38px;
-        line-height: 1;
-        font-weight: 700;
-    }
-
-    .dashboard-card-icon {
-        width: 52px;
-        height: 52px;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(255, 255, 255, 0.12);
-        border-radius: 12px;
-        font-size: 21px;
-    }
-
-    .dashboard-card-link {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-top: 15px;
-        border-top: 1px solid rgba(255, 255, 255, 0.15);
-        color: #fff;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 600;
-    }
-
-    .dashboard-card-link span {
-        font-size: 20px;
-        transition: transform 0.2s ease;
-    }
-
-    .dashboard-card-link:hover {
-        color: #fff;
-    }
-
-    .dashboard-card-link:hover span {
-        transform: translateX(4px);
-    }
+    .dashboard-metric-card{padding:24px;background:linear-gradient(135deg,#202123 0%,#343a40 100%);color:#fff;border:1px solid #30343a;border-radius:14px;box-shadow:0 8px 25px rgb(31 41 55 / 10%)}
+    .dashboard-metric-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+    .dashboard-metric-label{margin-bottom:8px;color:#d5d8dc;font-size:.92rem;font-weight:600}
+    .dashboard-metric-value{font-size:clamp(2rem,4vw,2.5rem);line-height:1;font-weight:750;letter-spacing:-.04em}
+    .dashboard-metric-icon{display:grid;width:50px;height:50px;flex:none;place-items:center;border-radius:13px;background:rgb(46 111 255 / 18%);color:#8fb0ff;font-size:1.2rem}
+    .dashboard-metric-footer{padding-top:14px;border-top:1px solid rgb(255 255 255 / 16%);color:#e2e5e9;font-size:.85rem}
 </style>
 @endpush
-
-<h2>Dashboard Overview</h2>
-<div class="row g-4"> <!-- Total Blogs -->
-    <!-- Total Leads -->
-    <div class="col-xl-3 col-md-6">
-        <div class="dashboard-card">
-            <div class="dashboard-card-top">
-                <div>
-                    <p class="dashboard-card-label">Total Leads</p>
-                    <h2>{{ $totalLeads }}</h2>
-                </div>
-                <div class="dashboard-card-icon"> <i class="fas fa-users"></i> </div>
-            </div> <a href="" class="dashboard-card-link"> View Leads <span>→</span> </a>
-        </div>
-    </div>
-</div>
-@endsection

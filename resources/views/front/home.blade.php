@@ -15,12 +15,12 @@
               <p>ZIPROH becomes part of your team, bringing practical expertise, learning, recruitment and connected
                 systems to make better care easier to deliver.</p>
               <div class="actions">
-                <a class="btn-pill" href"{{ route('the-ziproh-offer.index') }}">Explore the ZIPROH Offer<span class="chip"><svg
+                <a class="btn-pill" href="{{ route('the-ziproh-offer.index') }}">Explore the ZIPROH Offer<span class="chip"><svg
                       class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                       <path d="M5 12h14M13 6l6 6-6 6" />
                     </svg></span></a>
-                <a class="btn-pill btn-pill--outline" href"{{ route('way.index') }}">Discover The ZIPROH Way<span
+                <a class="btn-pill btn-pill--outline" href="{{ route('way.index') }}">Discover The ZIPROH Way<span
                     class="chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
                       focusable="false">
@@ -39,12 +39,12 @@
               <p>See the true position across your service. Expert-led assurance and improvement support, shaped around
                 regulated health and social care.</p>
               <div class="actions">
-                <a class="btn-pill" href"{{ route('services.quality-compliance') }}">Quality &amp; Compliance<span class="chip"><svg
+                <a class="btn-pill" href="{{ route('services.quality-compliance') }}">Quality &amp; Compliance<span class="chip"><svg
                       class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                       <path d="M5 12h14M13 6l6 6-6 6" />
                     </svg></span></a>
-                <a class="btn-pill btn-pill--outline" href"{{ route('services.complete-provider-management') }}">Complete Provider
+                <a class="btn-pill btn-pill--outline" href="{{ route('services.complete-provider-management') }}">Complete Provider
                   Management<span class="chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
                       focusable="false">
@@ -64,12 +64,12 @@
               <p>Build confident, capable leadership through practical learning, development and a community that turns
                 insight into lasting improvement.</p>
               <div class="actions">
-                <a class="btn-pill" href"{{ route('services.academy') }}">Explore ZIPROH Academy<span class="chip"><svg class="ico"
+                <a class="btn-pill" href="{{ route('services.academy') }}">Explore ZIPROH Academy<span class="chip"><svg class="ico"
                       viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                       stroke-linejoin="round" aria-hidden="true" focusable="false">
                       <path d="M5 12h14M13 6l6 6-6 6" />
                     </svg></span></a>
-                <a class="btn-pill btn-pill--outline" href"{{ route('contact.community') }}">Join the Community<span
+                <a class="btn-pill btn-pill--outline" href="{{ route('contact.community') }}">Join the Community<span
                     class="chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
                       focusable="false">
@@ -120,7 +120,7 @@
               understands the people, pressures and responsibilities behind every service.</p>
             <p class="mb-4">We work alongside you to strengthen care, develop your team and build a business that can
               thrive.</p>
-            <a class="btn-pill" href"{{ route('about.index') }}">About ZIPROH<span class="chip"><svg class="ico" viewBox="0 0 24 24"
+            <a class="btn-pill" href="{{ route('about.index') }}">About ZIPROH<span class="chip"><svg class="ico" viewBox="0 0 24 24"
                   fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
                   aria-hidden="true" focusable="false">
                   <path d="M5 12h14M13 6l6 6-6 6" />
@@ -292,7 +292,7 @@
     <section class="section">
       <div class="container">
         <div class="reveal mb-4">
-          <a class="eyebrow" href"{{ route('the-ziproh-offer.index') }}">The ZIPROH Offer</a>
+            <a class="eyebrow" href="{{ route('the-ziproh-offer.index') }}">The ZIPROH Offer</a>
           <h2>Complete support. One purpose. Better care.</h2>
           <p style="max-width:812px">The ZIPROH Offer is one controlled operating model, not a catalogue of
             unrelated services. Quality &amp; Compliance is the assurance-led entry point. ZIPROH Academy builds
@@ -311,7 +311,7 @@
               <p>Independent, evidence-led review, assurance and hands-on improvement support. Where urgent recovery is
                 required, ZIPROH can deploy a turnaround team to work alongside the provider against agreed deliverables
                 and
-                timescales.</p><a class="link-arrow" href"{{ route('services.quality-compliance') }}">Explore Quality &amp; Compliance
+                timescales.</p><a class="link-arrow" href="{{ route('services.quality-compliance') }}">Explore Quality &amp; Compliance
                 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <path d="M5 12h14M13 6l6 6-6 6" />
@@ -325,7 +325,7 @@
                 <h3>ZIPROH Academy</h3>
               </div>
               <p>Leadership, workforce development and practical learning that turns knowledge into stronger practice.
-              </p><a class="link-arrow" href"{{ route('services.academy') }}">Explore ZIPROH Academy <svg class="ico"
+              </p><a class="link-arrow" href="{{ route('services.academy') }}">Explore ZIPROH Academy <svg class="ico"
                   viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <path d="M5 12h14M13 6l6 6-6 6" />
@@ -340,7 +340,7 @@
               </div>
               <p>Controlled policies, procedures and governance resources that help providers translate requirements
                 into
-                everyday practice.</p><a class="link-arrow" href"{{ route('services.compliance-centre') }}">Explore the Compliance Centre
+                everyday practice.</p><a class="link-arrow" href="{{ route('services.compliance-centre') }}">Explore the Compliance Centre
                 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <path d="M5 12h14M13 6l6 6-6 6" />
@@ -354,7 +354,7 @@
                 <h3>ZIPROH Digital Transformation</h3>
               </div>
               <p>A practical digital care management system that connects information, strengthens oversight and reduces
-                avoidable administrative burden.</p><a class="link-arrow" href"{{ route('services.digital-transformation') }}">Explore
+                avoidable administrative burden.</p><a class="link-arrow" href="{{ route('services.digital-transformation') }}">Explore
                 Digital
                 Transformation <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -380,7 +380,7 @@
               team. We embed stronger ways of working, test progress and build the foundations to grow safely. Every
               step is
               shaped around your organisation and its ambitions.</p>
-            <a class="link-arrow mt-2" href"{{ route('way.index') }}">Discover The ZIPROH Way <svg class="ico"
+            <a class="link-arrow mt-2" href="{{ route('way.index') }}">Discover The ZIPROH Way <svg class="ico"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M5 12h14M13 6l6 6-6 6" />
@@ -400,7 +400,7 @@
         </div>
         <div class="row g-4">
           <div class="col-md-6 reveal">
-            <a class="case-mini case-mini--blue" href"{{ route('case-studies.index') }}#case-1">
+            <a class="case-mini case-mini--blue" href="{{ route('case-studies.index') }}#case-1">
               <div class="case-mini__top"><span class="case-mini__num">01</span><span class="case-mini__tag">Service
                   Turnaround</span></div>
               <h3>From Inadequate to Good</h3>
@@ -417,7 +417,7 @@
             </a>
           </div>
           <div class="col-md-6 reveal" data-delay="1">
-            <a class="case-mini" href"{{ route('case-studies.index') }}#case-2">
+            <a class="case-mini" href="{{ route('case-studies.index') }}#case-2">
               <div class="case-mini__top"><span class="case-mini__num">02</span><span class="case-mini__tag">CQC
                   Registration</span></div>
               <h3>From Application to Registered Provider</h3>
@@ -435,7 +435,7 @@
             </a>
           </div>
         </div>
-        <div class="text-center mt-5"><a class="btn-pill" href"{{ route('case-studies.index') }}">View More Case Studies<span
+        <div class="text-center mt-5"><a class="btn-pill" href="{{ route('case-studies.index') }}">View More Case Studies<span
               class="chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M5 12h14M13 6l6 6-6 6" />
@@ -572,7 +572,7 @@
             improvement, leadership development, stronger compliance systems or a more connected digital approach, start
             with a
             conversation. We will help you identify the support that fits your organisation and priorities.</p>
-          <a class="btn-pill btn-pill--light" href"{{ route('contact.index') }}">Contact ZIPROH<span class="chip"><svg class="ico"
+          <a class="btn-pill btn-pill--light" href="{{ route('contact.index') }}">Contact ZIPROH<span class="chip"><svg class="ico"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M5 12h14M13 6l6 6-6 6" />
