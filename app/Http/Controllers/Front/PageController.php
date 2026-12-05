@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
 use App\Models\PageSeo;
+use App\Models\RoadmapPage;
 use App\Models\ZiprohWayPage;
 use Illuminate\View\View;
 
@@ -46,6 +47,17 @@ class PageController extends Controller
             $seo = $way?->seo ?? PageSeo::where('page_key', $page)->first();
 
             return view(self::PAGES[$page], compact('way', 'seo'));
+        }
+
+        if ($page === 'our-roadmap') {
+            $roadmap = RoadmapPage::where('page_key', $page)->with([
+                'seo',
+                'stages.items' => fn ($query) => $query->where('is_enabled', true),
+            ])->firstOrFail();
+            abort_unless($roadmap->is_published, 404);
+            $seo = $roadmap->seo;
+
+            return view(self::PAGES[$page], compact('roadmap', 'seo'));
         }
 
         return view(self::PAGES[$page]);

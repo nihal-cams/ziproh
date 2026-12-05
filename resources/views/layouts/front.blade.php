@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('meta_title', trim($__env->yieldContent('title', 'ZIPROH').(request()->routeIs('home.index') ? '' : ' | ZIPROH')))</title>
     <meta name="description" content="@yield('meta_description', 'ZIPROH helps health and social care organisations strengthen quality, leadership, compliance and digital oversight.')">
-    @if(request()->routeIs('way.index') && !empty($seo?->meta_keywords))<meta name="keywords" content="{{ $seo->meta_keywords }}">@endif
-    @if(request()->routeIs('way.index') && $seo?->canonical_url)<link rel="canonical" href="{{ \App\Support\WebDestination::toUrl($seo->canonical_url) }}">@endif
-    @if(request()->routeIs('way.index') && $seo?->robots)<meta name="robots" content="{{ $seo->robots }}">@endif
-    @if(request()->routeIs('way.index') && $seo?->og_title)<meta property="og:title" content="{{ $seo->og_title }}">@endif
-    @if(request()->routeIs('way.index') && $seo?->og_description)<meta property="og:description" content="{{ $seo->og_description }}">@endif
-    @if(request()->routeIs('way.index') && $seo?->og_image_path)<meta property="og:image" content="{{ str_starts_with($seo->og_image_path, 'uploads/') ? asset($seo->og_image_path) : asset($seo->og_image_path) }}">@endif
+    @if(request()->routeIs('way.index', 'roadmap.index') && !empty($seo?->meta_keywords))<meta name="keywords" content="{{ $seo->meta_keywords }}">@endif
+    @if(request()->routeIs('way.index', 'roadmap.index') && $seo?->canonical_url)<link rel="canonical" href="{{ \App\Support\WebDestination::toUrl($seo->canonical_url) }}">@endif
+    @if(request()->routeIs('way.index', 'roadmap.index') && $seo?->robots)<meta name="robots" content="{{ $seo->robots }}">@endif
+    @if(request()->routeIs('way.index', 'roadmap.index') && $seo?->og_title)<meta property="og:title" content="{{ $seo->og_title }}">@endif
+    @if(request()->routeIs('way.index', 'roadmap.index') && $seo?->og_description)<meta property="og:description" content="{{ $seo->og_description }}">@endif
+    @if(request()->routeIs('way.index', 'roadmap.index') && $seo?->og_image_path)<meta property="og:image" content="{{ str_starts_with($seo->og_image_path, 'uploads/') ? asset($seo->og_image_path) : asset($seo->og_image_path) }}">@endif
     <meta name="theme-color" content="#2e6fff">
     <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -465,6 +465,12 @@
                     </a>
                 </li>
 
+                <li class="nav-item mt-2">
+                    <a href="{{ route('admin.roadmap.edit') }}" class="nav-link {{ request()->routeIs('admin.roadmap.*') ? 'active' : '' }}">
+                        <i class="fas fa-map-signs"></i> Our Roadmap
+                    </a>
+                </li>
+
             </ul>
         </nav>
 
