@@ -165,6 +165,7 @@
         }
 
         .admin-form .form-label { margin-bottom: 6px; font-weight: 650; color: #343a40; }
+        .required-indicator { color: #dc3545; margin-left: .2em; font-weight: 750; }
         .admin-form .form-control, .admin-form .form-select { min-height: 44px; border-color: #dce1e8; border-radius: 8px; }
         .admin-form .form-control, .admin-form .form-select, .admin-form .form-check { min-width: 0; }
         .admin-form textarea.form-control { min-height: auto; }

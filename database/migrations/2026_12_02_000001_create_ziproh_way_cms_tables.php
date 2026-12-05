@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('page_key')->unique()->default('the-ziproh-way');
             $table->string('hero_title')->default('The ZIPROH Way');
             $table->string('hero_image_path')->nullable();
-            $table->string('hero_accessible_label')->default('The ZIPROH Way background image');
+            $table->string('hero_accessible_label')->nullable();
             $table->string('intro_heading');
             $table->text('intro_paragraph_1');
             $table->text('intro_paragraph_2');

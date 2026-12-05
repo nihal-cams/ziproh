@@ -26,7 +26,7 @@ class ZiprohWayController extends Controller
         $page = ZiprohWayPage::query()->where('page_key', 'the-ziproh-way')->firstOrFail();
         $validated = $request->validate([
             'hero_title' => ['required', 'string', 'max:255'],
-            'hero_accessible_label' => ['required', 'string', 'max:255'],
+            'hero_accessible_label' => ['nullable', 'string', 'max:255'],
             'hero_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'dimensions:width=1920,height=480', 'max:200'],
             'intro_heading' => ['required', 'string', 'max:255'],
             'intro_paragraph_1' => ['required', 'string', 'max:5000'],

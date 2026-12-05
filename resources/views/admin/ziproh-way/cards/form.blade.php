@@ -19,12 +19,12 @@
         <h2 class="admin-form-section-title">Card content</h2>
         <div class="row g-3">
             <div class="col-12">
-                <label class="form-label" for="description">Card text</label>
+                <label class="form-label" for="description">Card text <span class="required-indicator" aria-hidden="true">*</span></label>
                 <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description" rows="4" maxlength="2000" required>{{ old('description', $card->description) }}</textarea>
                 @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="col-lg-8">
-                <label class="form-label" for="image">Icon image</label>
+                <label class="form-label" for="image">Icon image @if(!$card->exists)<span class="required-indicator" aria-hidden="true">*</span>@endif</label>
                 <div class="image-field-control" data-image-preview-control>
                     <input class="form-control @error('image') is-invalid @enderror" type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" data-image-preview-input data-preview-alt="Selected feel-card image preview" @if(!$card->exists)required @endif>
                     <div class="image-field-preview" data-image-preview>@if($card->image_path)<img src="{{ asset($card->image_path) }}" alt="Current feel-card image">@endif</div>
@@ -51,7 +51,7 @@
         <h2 class="admin-form-section-title">Display settings</h2>
         <div class="row g-3 align-items-center">
             <div class="col-md-4">
-                <label class="form-label" for="display_order">Display order</label>
+                <label class="form-label" for="display_order">Display order <span class="required-indicator" aria-hidden="true">*</span></label>
                 <input class="form-control @error('display_order') is-invalid @enderror" type="number" min="1" max="999" id="display_order" name="display_order" value="{{ old('display_order', $card->display_order) }}" required>
                 @error('display_order')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 <div class="form-text">Lower numbers appear first.</div>

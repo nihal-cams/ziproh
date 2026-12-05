@@ -19,22 +19,22 @@
         <h2 class="admin-form-section-title">Step content</h2>
         <div class="row g-3">
             <div class="col-md-4">
-                <label class="form-label" for="phase_label">Phase label</label>
+                <label class="form-label" for="phase_label">Phase label <span class="required-indicator" aria-hidden="true">*</span></label>
                 <input class="form-control @error('phase_label') is-invalid @enderror" id="phase_label" name="phase_label" value="{{ old('phase_label', $step->phase_label) }}" maxlength="50" required>
                 @error('phase_label')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="col-md-8">
-                <label class="form-label" for="title">Step title</label>
+                <label class="form-label" for="title">Step title <span class="required-indicator" aria-hidden="true">*</span></label>
                 <input class="form-control @error('title') is-invalid @enderror" id="title" name="title" value="{{ old('title', $step->title) }}" maxlength="255" required>
                 @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="col-12">
-                <label class="form-label" for="description">Description</label>
+                <label class="form-label" for="description">Description <span class="required-indicator" aria-hidden="true">*</span></label>
                 <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description" rows="4" maxlength="2000" required>{{ old('description', $step->description) }}</textarea>
                 @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="col-md-4">
-                <label class="form-label" for="display_order">Display order</label>
+                <label class="form-label" for="display_order">Display order <span class="required-indicator" aria-hidden="true">*</span></label>
                 <input class="form-control @error('display_order') is-invalid @enderror" type="number" min="1" max="999" id="display_order" name="display_order" value="{{ old('display_order', $step->display_order) }}" required>
                 @error('display_order')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 <div class="form-text">Lower numbers appear first.</div>

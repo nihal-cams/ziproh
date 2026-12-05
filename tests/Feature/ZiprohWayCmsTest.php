@@ -41,6 +41,10 @@ class ZiprohWayCmsTest extends TestCase
     public function test_admin_editor_requires_authentication(): void
     {
         $this->get(route('admin.ziproh-way.edit'))->assertRedirect(route('admin.login'));
+        $this->get(route('admin.login'))
+            ->assertOk()
+            ->assertSee('for="name"', false)
+            ->assertSee('required-indicator', false);
     }
 
     public function test_authenticated_admin_can_open_page_and_repeatable_content_screens(): void
@@ -56,6 +60,9 @@ class ZiprohWayCmsTest extends TestCase
             ->assertSee('1920 × 480 px')
             ->assertSee('1200 × 630 px')
             ->assertSee('value="index,follow" selected', false)
+            ->assertSee('for="hero_title">Heading <span class="required-indicator"', false)
+            ->assertDontSee('for="hero_accessible_label">Background image accessible label <span class="required-indicator"', false)
+            ->assertDontSee('name="hero_accessible_label" required', false)
             ->assertSee('local path beginning with / or a valid HTTP/HTTPS URL')
             ->assertDontSee('hero_image_alt')
             ->assertDontSee('contact.index')
@@ -65,7 +72,23 @@ class ZiprohWayCmsTest extends TestCase
         $this->assertStringContainsString('URL.createObjectURL(file)', $pageForm->getContent());
         $this->get(route('admin.ziproh-way.steps.index'))->assertOk()->assertSee('journeyStepsTable');
         $this->get(route('admin.ziproh-way.cards.index'))->assertOk()->assertSee('feelCardsTable');
-        $this->get(route('admin.ziproh-way.cards.create'))->assertOk()->assertSee('data-image-preview-input', false);
+        $cardCreate = $this->get(route('admin.ziproh-way.cards.create'));
+        $cardCreate->assertOk()
+            ->assertSee('data-image-preview-input', false)
+            ->assertSee('for="description">Card text <span class="required-indicator"', false)
+            ->assertSee('for="image">Icon image <span class="required-indicator"', false)
+            ->assertSee('for="display_order">Display order <span class="required-indicator"', false);
+
+        $card = ZiprohWayFeelCard::firstOrFail();
+        $this->get(route('admin.ziproh-way.cards.edit', $card))
+            ->assertOk()
+            ->assertDontSee('for="image">Icon image <span class="required-indicator"', false);
+
+        $this->get(route('admin.ziproh-way.steps.create'))
+            ->assertOk()
+            ->assertSee('for="phase_label">Phase label <span class="required-indicator"', false)
+            ->assertSee('for="title">Step title <span class="required-indicator"', false)
+            ->assertSee('for="display_order">Display order <span class="required-indicator"', false);
 
         $steps = $this->get(route('admin.ziproh-way.steps.index').'?draw=1&start=0&length=10', [
             'X-Requested-With' => 'XMLHttpRequest',
@@ -117,6 +140,42 @@ class ZiprohWayCmsTest extends TestCase
             ->assertSee('href="https://example.test/contact"', false)
             ->assertSee('aria-label="A calm landscape representing the ZIPROH Way"', false)
             ->assertSee('<link rel="canonical" href="'.url('the-ziproh-way').'">', false);
+    }
+
+    public function test_hero_accessible_label_can_be_omitted_or_cleared(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $payload = [
+            'hero_title' => 'The ZIPROH Way',
+            'intro_heading' => 'Heading',
+            'intro_paragraph_1' => 'First paragraph.',
+            'intro_paragraph_2' => 'Second paragraph.',
+            'journey_heading' => 'Journey',
+            'journey_description' => 'Journey introduction.',
+            'feel_heading' => 'Feel cards',
+            'cta_heading' => 'CTA',
+            'cta_description' => 'CTA description.',
+            'cta_button_text' => 'Contact ZIPROH',
+            'cta_button_url' => '/contact',
+            'is_published' => '1',
+            'robots' => 'index,follow',
+        ];
+
+        $this->put(route('admin.ziproh-way.update'), $payload)
+            ->assertSessionHasNoErrors();
+
+        $this->put(route('admin.ziproh-way.update'), $payload + ['hero_accessible_label' => null])
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('ziproh_way_pages', [
+            'page_key' => 'the-ziproh-way',
+            'hero_accessible_label' => null,
+        ]);
+
+        $this->get(route('way.index'))
+            ->assertOk()
+            ->assertSee('aria-label="The ZIPROH Way"', false);
     }
 
     public function test_admin_can_create_and_disable_journey_steps(): void

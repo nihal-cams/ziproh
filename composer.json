@@ -34,10 +34,7 @@
     "autoload-dev": {
         "psr-4": {
             "Tests\\": "tests/"
-        },
-        "files": [
-            "app/Helper.php"
-        ]
+        }
     },
     "scripts": {
         "setup": [

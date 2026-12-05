@@ -28,6 +28,7 @@
         #app .card-header { padding: 17px 24px; border: 0; background: #202123; color: #fff; font-size: 1.1rem; font-weight: 700; }
         #app .card-body { padding: clamp(20px, 4vw, 34px); }
         #app .form-label, #app .col-form-label { color: #343a40; font-weight: 650; }
+        #app .required-indicator { color: #dc3545; margin-left: .2em; font-weight: 750; }
         #app .form-control { min-height: 44px; border-color: #dce1e8; border-radius: 8px; }
         #app .form-control:focus { border-color: #2e6fff; box-shadow: 0 0 0 3px rgb(46 111 255 / 15%); }
         #app .btn-primary, #app .loginbtn { min-height: 42px; padding: 9px 18px; border-color: #1f55f0; border-radius: 8px; background: #1f55f0; color: #fff; font-weight: 650; }
