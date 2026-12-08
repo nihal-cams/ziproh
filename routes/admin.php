@@ -8,6 +8,12 @@ use App\Http\Controllers\Admin\ZiprohWayJourneyStepController;
 use App\Http\Controllers\Admin\RoadmapController;
 use App\Http\Controllers\Admin\RoadmapStageController;
 use App\Http\Controllers\Admin\RoadmapItemController;
+use App\Http\Controllers\Admin\OfferController;
+use App\Http\Controllers\Admin\OfferCardController;
+use App\Http\Controllers\Admin\ServicePageController;
+use App\Http\Controllers\Admin\ServiceSectionController;
+use App\Http\Controllers\Admin\ServiceSectionItemController;
+use App\Http\Controllers\Admin\AcademyCourseController;
 use Illuminate\Support\Facades\Route;
 
 // ✅ LOGIN ROUTES (no auth middleware)
@@ -42,4 +48,30 @@ Route::middleware('auth')->group(function () {
     Route::resource('/roadmap/items', RoadmapItemController::class)
         ->parameters(['items' => 'item'])->except(['show'])->names('roadmap.items');
     Route::patch('/roadmap/items/{item}/toggle', [RoadmapItemController::class, 'toggle'])->name('roadmap.items.toggle');
+
+    Route::get('/offer', [OfferController::class, 'edit'])->name('offer.edit');
+    Route::put('/offer', [OfferController::class, 'update'])->name('offer.update');
+    Route::get('/offer/cards', [OfferCardController::class, 'index'])->name('offer.cards.index');
+    Route::get('/offer/cards/{card}/edit', [OfferCardController::class, 'edit'])->name('offer.cards.edit');
+    Route::put('/offer/cards/{card}', [OfferCardController::class, 'update'])->name('offer.cards.update');
+
+    Route::get('/services/{pageKey}', [ServicePageController::class, 'edit'])->name('services.edit');
+    Route::put('/services/{pageKey}', [ServicePageController::class, 'update'])->name('services.update');
+    Route::get('/services/{pageKey}/sections', [ServiceSectionController::class, 'index'])->name('services.sections.index');
+    Route::get('/services/{pageKey}/sections/{section}/edit', [ServiceSectionController::class, 'edit'])->name('services.sections.edit');
+    Route::put('/services/{pageKey}/sections/{section}', [ServiceSectionController::class, 'update'])->name('services.sections.update');
+
+    foreach ([
+        ['services/{pageKey}/sections/{section}/items', 'services.items', ServiceSectionItemController::class],
+        ['academy/courses', 'academy.courses', AcademyCourseController::class],
+    ] as [$path, $name, $controller]) {
+        Route::get($path, [$controller, 'index'])->name($name.'.index');
+        Route::get($path.'/create', [$controller, 'create'])->name($name.'.create');
+        Route::post($path, [$controller, 'store'])->name($name.'.store');
+        Route::put($path.'/reorder', [$controller, 'reorder'])->name($name.'.reorder');
+        Route::get($path.'/{record}/edit', [$controller, 'edit'])->name($name.'.edit');
+        Route::put($path.'/{record}', [$controller, 'update'])->name($name.'.update');
+        Route::delete($path.'/{record}', [$controller, 'destroy'])->name($name.'.destroy');
+        Route::patch($path.'/{record}/toggle', [$controller, 'toggle'])->name($name.'.toggle');
+    }
 });

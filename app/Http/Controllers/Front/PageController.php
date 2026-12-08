@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
 use App\Models\PageSeo;
+use App\Models\OfferPage;
+use App\Models\ServicePage;
 use App\Models\RoadmapPage;
 use App\Models\ZiprohWayPage;
 use Illuminate\View\View;
@@ -58,6 +60,21 @@ class PageController extends Controller
             $seo = $roadmap->seo;
 
             return view(self::PAGES[$page], compact('roadmap', 'seo'));
+        }
+
+        if ($page === 'the-ziproh-offer' || array_key_exists($page, config('offer_services'))) {
+            $model = $page === 'the-ziproh-offer' ? OfferPage::class : ServicePage::class;
+            $relations = $page === 'the-ziproh-offer' ? ['seo', 'cards'] : [
+                'seo', 'sections.items' => fn ($query) => $query->where('is_enabled', true),
+                'courses' => fn ($query) => $query->where('is_enabled', true),
+            ];
+            $cmsPage = $model::where('page_key', $page)->with($relations)->firstOrFail();
+            abort_unless($cmsPage->is_published, 404);
+            $seo = $cmsPage->seo;
+            $sections = $page === 'the-ziproh-offer' ? collect() : $cmsPage->sections->keyBy('section_key');
+            $offerCards = $page === 'the-ziproh-offer' ? $cmsPage->cards->keyBy('card_key') : collect();
+
+            return view(self::PAGES[$page], compact('cmsPage', 'seo', 'sections', 'offerCards'));
         }
 
         return view(self::PAGES[$page]);

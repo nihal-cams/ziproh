@@ -74,14 +74,17 @@
         .then(function () { if (btn) btn.disabled = false; });
     });
   });
-  /* Pre-select "What would you like help with?" from ?enquiry=<option text> (CTA buttons on service pages). */
+  /* Accept stable service keys and existing option-text enquiry links. */
   var helpWith = document.getElementById("help_with");
   var enquiry = null;
   try { enquiry = new URLSearchParams(window.location.search).get("enquiry"); } catch (e) { /* ignore */ }
   if (helpWith && enquiry) {
     var want = enquiry.trim().toLowerCase();
     Array.prototype.some.call(helpWith.options, function (o) {
-      if (o.value !== "" && o.text.trim().toLowerCase() === want) { helpWith.value = o.value || o.text; return true; }
+      if (o.value !== "" && ((o.getAttribute("data-enquiry-key") || "").toLowerCase() === want || o.text.trim().toLowerCase() === want)) {
+        helpWith.value = o.value || o.text;
+        return true;
+      }
       return false;
     });
   }

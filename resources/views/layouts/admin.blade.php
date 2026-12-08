@@ -471,6 +471,10 @@
                     </a>
                 </li>
 
+                <li class="nav-item mt-2"><a href="{{ route('admin.offer.edit') }}" class="nav-link {{ request()->routeIs('admin.offer.*') ? 'active' : '' }}"><i class="fas fa-layer-group"></i> The ZIPROH Offer</a></li>
+                @foreach(config('offer_services') as $serviceKey => $definition)
+                    <li class="nav-item mt-2"><a href="{{ route('admin.services.edit', $serviceKey) }}" class="nav-link {{ request()->route('pageKey') === $serviceKey || ($serviceKey === 'ziproh-academy' && request()->routeIs('admin.academy.*')) ? 'active' : '' }}"><i class="fas fa-circle-nodes"></i> {{ $definition['title'] }}</a></li>
+                @endforeach
             </ul>
         </nav>
 

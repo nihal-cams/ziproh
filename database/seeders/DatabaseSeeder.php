@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             ZiprohWaySeeder::class,
             RoadmapSeeder::class,
+            OfferServicesSeeder::class,
         ]);
     }
 }

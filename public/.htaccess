@@ -1,3 +1,9 @@
+# Allow the CMS's validated 5 MB documents and illustrations under Apache mod_php.
+<IfModule php_module>
+    php_value upload_max_filesize 5M
+    php_value post_max_size 16M
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes

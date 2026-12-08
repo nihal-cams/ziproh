@@ -77,10 +77,13 @@
                 <div class="col-12"><label class="form-label" for="help_with">What would you like help with?<span
                       class="req">*</span></label><select class="form-select" id="help_with" name="help_with" required>
                     <option value="">Select an option...</option>
-                    <option>Quality &amp; Compliance</option>
-                    <option>ZIPROH Academy</option>
-                    <option>ZIPROH Compliance Centre</option>
-                    <option>ZIPROH Digital Transformation</option>
+                    @php
+                        $enquiryValue = request()->query('enquiry');
+                        $selectedEnquiry = is_string($enquiryValue) ? strtolower(trim($enquiryValue)) : '';
+                    @endphp
+                    @foreach(config('offer_services') as $enquiryKey => $enquiryService)
+                        <option value="{{ $enquiryService['title'] }}" data-enquiry-key="{{ $enquiryKey }}" @selected(in_array($selectedEnquiry, [$enquiryKey, strtolower($enquiryService['title'])], true))>{{ $enquiryService['title'] }}</option>
+                    @endforeach
                     <option>Mock inspection or regulatory readiness</option>
                     <option>Turnaround, recovery or enforcement support</option>
                     <option>Registration and regulatory applications</option>

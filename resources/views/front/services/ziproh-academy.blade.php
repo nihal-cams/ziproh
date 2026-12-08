@@ -1,109 +1,79 @@
 @extends('layouts.front')
 
-@section('title', 'ZIPROH Academy')
-@section('meta_description', 'A capability institution helping health and social care leaders and professionals turn learning into better practice.')
+@section('title', $cmsPage->hero_title)
+@section('meta_title', $seo?->meta_title ?: $cmsPage->hero_title.' | ZIPROH')
+@section('meta_description', $seo?->meta_description ?: 'A capability institution helping health and social care leaders and professionals turn learning into better practice.')
 @section('body_class', '')
 
 @section('content')
-<section class="page-hero" style="background-image:url('{{ asset('assets/img/hero-way.jpg') }}')" aria-label="ZIPROH Academy">
-      <h1>ZIPROH Academy</h1>
+<section class="page-hero" style="background-image:url('{{ asset($cmsPage->hero_image_path) }}')" aria-label="{{ $cmsPage->hero_accessible_label ?: $cmsPage->hero_title }}">
+      <h1>{{ $cmsPage->hero_title }}</h1>
     </section>
     <section class="section pb-0">
       <div class="container">
-        <div class="section-head reveal" style="max-width:820px">
-          <h2>Developing the people who make better care possible.</h2>
-          <p>ZIPROH Academy is a capability institution, not a training catalogue. It helps health and social care
-            leaders and professionals turn learning into better practice through diagnostics, practical learning,
-            coaching, mentoring, action learning, workplace improvement and evidence of application.</p>
+        @if($sections['introduction']->is_enabled)
+<div class="section-head reveal" style="max-width:820px">
+          <h2>{{ $sections['introduction']->heading }}</h2>
+          <p>{{ $sections['introduction']->body_paragraphs[0] }}</p>
         </div>
+@endif
       </div>
     </section>
     <section class="pb-4">
       <div class="container">
-        <div class="svc-panel reveal">
-          <h2>Learning pathways</h2>
+        @if($sections['pathways']->is_enabled)
+<div class="svc-panel reveal">
+          <h2>{{ $sections['pathways']->heading }}</h2>
           <ul class="check-list check-list--lg">
-            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            @foreach($sections['pathways']->items as $item)
+<li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
                 <path d="M7.8 12.4l2.9 2.9 5.5-5.8" stroke="#fff" stroke-width="2.2" />
-              </svg><span>Emerging Leader</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
-                <path d="M7.8 12.4l2.9 2.9 5.5-5.8" stroke="#fff" stroke-width="2.2" />
-              </svg><span>Aspiring Registered Manager</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
-                <path d="M7.8 12.4l2.9 2.9 5.5-5.8" stroke="#fff" stroke-width="2.2" />
-              </svg><span>Registered Manager Excellence</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
-                <path d="M7.8 12.4l2.9 2.9 5.5-5.8" stroke="#fff" stroke-width="2.2" />
-              </svg><span>Senior Registered Manager</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
-                <path d="M7.8 12.4l2.9 2.9 5.5-5.8" stroke="#fff" stroke-width="2.2" />
-              </svg><span>Responsible Individual</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
-                <path d="M7.8 12.4l2.9 2.9 5.5-5.8" stroke="#fff" stroke-width="2.2" />
-              </svg><span>Executive Leadership</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
-                <path d="M7.8 12.4l2.9 2.9 5.5-5.8" stroke="#fff" stroke-width="2.2" />
-              </svg><span>Coaching Network</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
-                <path d="M7.8 12.4l2.9 2.9 5.5-5.8" stroke="#fff" stroke-width="2.2" />
-              </svg><span>Leadership Alumni and communities of practice</span></li>
+              </svg><span>{{ $item->text }}</span></li>
+@endforeach
           </ul>
         </div>
-        <div class="svc-text reveal">
-          <h2>Care learning and workforce development</h2>
-          <p>Alongside management and leadership development, ZIPROH Academy will provide mandatory, core and specialist
-            learning for the delivery of care, including Care Certificate-related provision. Programmes will connect
-            knowledge, competence and workplace application so learning supports safer, more consistent practice.</p>
+@endif
+        @if($sections['workforce']->is_enabled)
+<div class="svc-text reveal">
+          <h2>{{ $sections['workforce']->heading }}</h2>
+          <p>{{ $sections['workforce']->body_paragraphs[0] }}</p>
         </div>
+@endif
 
-        <div class="row align-items-center">
+        @if($sections['more-than-a-course']->is_enabled)
+<div class="row align-items-center">
           <div class="col-lg-6">
             <div class="svc-text reveal">
-              <h2>More than a course</h2>
-              <p>A certificate records participation. Stronger care depends on what people understand, apply and
-                sustain.
-                ZIPROH Academy connects learning to real organisational priorities, supports reflection and
-                accountability
-                and helps leaders build confidence in the decisions they make.</p>
+              <h2>{{ $sections['more-than-a-course']->heading }}</h2>
+              <p>{{ $sections['more-than-a-course']->body_paragraphs[0] }}</p>
             </div>
           </div>
           <div class="col-lg-6 d-flex justify-content-center justify-content-lg-center mb-4 acadamy-present">
-            <img src="{{ asset('assets/img/Presentation.png') }}" alt="Presenter showing a rising chart to an audience"
+            <img src="{{ asset($sections['more-than-a-course']->image_path) }}" alt="{{ $sections['more-than-a-course']->image_alt }}"
               class="vector-style">
           </div>
         </div>
+@endif
 
-        <div class="course-section reveal" id="academy-courses" aria-labelledby="courses-h">
-          <h2 id="courses-h">Explore Our Academy Courses</h2>
-          <p class="course-intro">Select a programme to view its full details.</p>
+        @if($sections['courses']->is_enabled)
+<div class="course-section reveal" id="academy-courses" aria-labelledby="courses-h">
+          <h2 id="courses-h">{{ $sections['courses']->heading }}</h2>
+          <p class="course-intro">{{ $sections['courses']->body_paragraphs[0] }}</p>
           <ul class="course-grid">
-            <li class="course-item reveal" data-delay="1">
-              <button type="button" class="course-card" data-pdf="{{ asset('assets/docs/aspiring-registered-manager-programme.pdf') }}"
-                data-pdf-title="Aspiring Registered Manager Programme" aria-haspopup="dialog"
-                aria-label="View Aspiring Registered Manager Programme details (PDF)">
-                <span class="course-thumb"><img src="{{ asset('assets/img/course-aspiring-registered-manager.jpg') }}"
-                    alt="Flyer for the Aspiring Registered Manager Programme" width="910" height="682" loading="lazy"
+@foreach($cmsPage->courses as $course)
+<li class="course-item reveal" data-delay="{{ ($loop->index % 2) + 1 }}">
+              <button type="button" class="course-card" data-pdf="{{ asset($course->pdf_path) }}"
+                data-pdf-title="{{ $course->title }}" aria-haspopup="dialog"
+                aria-label="View {{ $course->title }} details (PDF)">
+                <span class="course-thumb"><img src="{{ asset($course->thumbnail_path) }}"
+                    alt="{{ $course->thumbnail_alt }}" width="910" height="682" loading="lazy"
                     decoding="async"></span>
                 <span class="course-body">
-                  <span class="course-title">Aspiring Registered Manager Programme</span>
-                  <span class="course-tag">Confidence for the step into registered management</span>
-                  <span class="btn-pill course-btn">View programme details<span class="chip"><svg class="ico"
+                  <span class="course-title">{{ $course->title }}</span>
+                  <span class="course-tag">{{ $course->tagline }}</span>
+                  <span class="btn-pill course-btn">{{ $course->button_text }}<span class="chip"><svg class="ico"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                         stroke-linejoin="round" aria-hidden="true" focusable="false">
                         <path d="M5 12h14M13 6l6 6-6 6" />
@@ -111,35 +81,19 @@
                 </span>
               </button>
             </li>
-            <li class="course-item reveal" data-delay="2">
-              <button type="button" class="course-card"
-                data-pdf="{{ asset('assets/docs/registered-manager-excellence-programme.pdf') }}"
-                data-pdf-title="Registered Manager Excellence Programme" aria-haspopup="dialog"
-                aria-label="View Registered Manager Excellence Programme details (PDF)">
-                <span class="course-thumb"><img src="{{ asset('assets/img/course-registered-manager-excellence.jpg') }}"
-                    alt="Flyer for the Registered Manager Excellence Programme" width="910" height="682" loading="lazy"
-                    decoding="async"></span>
-                <span class="course-body">
-                  <span class="course-title">Registered Manager Excellence Programme</span>
-                  <span class="course-tag">Leadership development for stronger service performance</span>
-                  <span class="btn-pill course-btn">View programme details<span class="chip"><svg class="ico"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true" focusable="false">
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                      </svg></span></span>
-                </span>
-              </button>
-            </li>
-          </ul>
+@endforeach
+</ul>
 
-          <div class="course-evolve reveal">
+          @if($sections['platform-notice']->is_enabled)
+<div class="course-evolve reveal">
             <span class="course-evolve__badge"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/></svg></span>
-            <p class="course-evolve__text">ZIPROH Academy platform: the online home for our courses. Additional courses will follow.</p>
+            <p class="course-evolve__text">{{ $sections['platform-notice']->body_paragraphs[0] }}</p>
             <span class="course-evolve__track" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
+@endif
 
           <div class="d-flex justify-content-center mt-5">
-            <a class="btn-pill" href="{{ route('contact.index', ['enquiry' => 'ZIPROH Academy']) }}">Courses Enquiry<span class="chip"><svg class="ico"
+            <a class="btn-pill" href="{{ \App\Support\WebDestination::toUrl($cmsPage->enquiry_button_url) }}">{{ $cmsPage->enquiry_button_text }}<span class="chip"><svg class="ico"
                   viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <path d="M5 12h14M13 6l6 6-6 6" />
@@ -149,6 +103,7 @@
 
 
         </div>
+@endif
         <div class="pdf-modal" id="pdfModal" role="dialog" aria-modal="true" aria-label="Programme details" hidden>
           <div class="pdf-modal__box">
             <button type="button" class="pdf-modal__close" aria-label="Close programme details"><svg class="ico"
@@ -180,13 +135,9 @@
     <section class="cta-wrap">
       <div class="container">
         <div class="cta reveal">
-          <h2>ZIPROH Community</h2>
-          <p>ZIPROH Community is being developed as a membership and
-            subscription offer: a continuing space for peer learning, practical resources, sector updates and
-            professional development beyond individual programmes. Members will be able to access fuller ZIPROH
-            Insights, learning opportunities and community activity through the external platform as the offer is
-            launched.</p>
-          <a class="btn-pill btn-pill--light" href="{{ route('contact.community') }}">Join the ZIPROH Community<span class="chip"><svg
+          <h2>{{ $cmsPage->cta_heading }}</h2>
+          <p>{{ $cmsPage->cta_description }}</p>
+          <a class="btn-pill btn-pill--light" href="{{ \App\Support\WebDestination::toUrl($cmsPage->cta_button_url) }}">{{ $cmsPage->cta_button_text }}<span class="chip"><svg
                 class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M5 12h14M13 6l6 6-6 6" />
