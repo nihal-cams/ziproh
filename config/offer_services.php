@@ -24,7 +24,7 @@ return [
                 'heading' => true,
                 'paragraphs' => 1,
                 'checklist' => false,
-                'image' => [520, 300, 500],
+                'image' => 'quality_illustration',
             ],
             'expectations' => [
                 'label' => 'What you can expect',
@@ -72,7 +72,7 @@ return [
                 'heading' => true,
                 'paragraphs' => 1,
                 'checklist' => false,
-                'image' => [520, 408, 300],
+                'image' => 'academy_illustration',
             ],
             'courses' => [
                 'label' => 'Explore Our Academy Courses',
@@ -133,7 +133,7 @@ return [
                 'heading' => true,
                 'paragraphs' => 1,
                 'checklist' => false,
-                'image' => [4361, 6725, 5120],
+                'image' => 'digital_illustration',
             ],
             'diagnostic' => [
                 'label' => 'Start with your organisation—not the technology',

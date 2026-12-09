@@ -7,7 +7,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AcademyCourse extends Model
 {
-    protected $fillable = ['service_page_id', 'title', 'tagline', 'thumbnail_path', 'thumbnail_alt', 'pdf_path', 'button_text', 'display_order', 'is_enabled'];
+    protected $fillable = [
+        'service_page_id',
+        'title',
+        'tagline',
+        'thumbnail_path',
+        'thumbnail_alt',
+        'pdf_path',
+        'button_text',
+        'display_order',
+        'is_enabled',
+    ];
 
     protected function casts(): array
     {

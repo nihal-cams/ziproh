@@ -2,14 +2,21 @@
 
 namespace App\Support;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use RuntimeException;
 
 class OfferServiceUpload
 {
     private const DIRECTORIES = ['offer', 'quality-compliance', 'academy', 'compliance-centre', 'digital-transformation'];
+
+    private array $newPaths = [];
+
+    private array $oldPaths = [];
+
+    public function __construct(private readonly string $directory) {}
 
     public static function upload(UploadedFile $file, string $directory, bool $pdf = false): string
     {
@@ -36,40 +43,37 @@ class OfferServiceUpload
             ! preg_match('#^uploads/'.preg_quote($directory, '#').'/[a-f0-9-]{36}\.(jpg|jpeg|png|webp|pdf)$#i', $path)) {
             return;
         }
-        if (is_file(public_path($path))) {
-            unlink(public_path($path));
+        if (is_file(public_path($path)) && ! @unlink(public_path($path))) {
+            Log::warning('CMS upload cleanup failed.', ['path' => $path]);
         }
     }
 
-    /** Keep file changes and database updates consistent, including failed transactions. */
-    public static function save(string $directory, callable $callback): mixed
+    public function replace(Model $record, string $field, ?UploadedFile $file, bool $remove = false, bool $pdf = false): void
     {
-        $new = [];
-        $old = [];
-        $replace = function ($record, string $field, ?UploadedFile $file, bool $remove = false, bool $pdf = false) use ($directory, &$new, &$old) {
-            if (! $file && ! $remove) {
-                return;
-            }
-            $old[] = $record->$field;
-            $record->$field = $file ? self::upload($file, $directory, $pdf) : null;
-            if ($record->$field) {
-                $new[] = $record->$field;
-            }
-        };
-        try {
-            $result = DB::transaction(fn () => $callback($replace));
-        } catch (\Throwable $exception) {
-            foreach ($new as $path) {
-                self::delete($path, $directory);
-            }
-            throw $exception;
+        if (! $file && ! $remove) {
+            return;
         }
-        foreach ($old as $path) {
-            if (! in_array($path, $new, true)) {
-                self::delete($path, $directory);
-            }
+        $this->oldPaths[] = $record->$field;
+        $record->$field = $file ? self::upload($file, $this->directory, $pdf) : null;
+        if ($record->$field) {
+            $this->newPaths[] = $record->$field;
         }
+    }
 
-        return $result;
+    // Only remove replaced files after the database transaction succeeds.
+    public function commit(): void
+    {
+        foreach (array_unique($this->oldPaths) as $path) {
+            if (! in_array($path, $this->newPaths, true)) {
+                self::delete($path, $this->directory);
+            }
+        }
+    }
+
+    public function rollback(): void
+    {
+        foreach ($this->newPaths as $path) {
+            self::delete($path, $this->directory);
+        }
     }
 }

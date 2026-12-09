@@ -8,7 +8,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ServiceSection extends Model
 {
-    protected $fillable = ['service_page_id', 'section_key', 'heading', 'body_paragraphs', 'image_path', 'image_alt', 'display_order', 'is_enabled'];
+    protected $fillable = [
+        'service_page_id',
+        'section_key',
+        'heading',
+        'body_paragraphs',
+        'image_path',
+        'image_alt',
+        'display_order',
+        'is_enabled',
+    ];
 
     protected function casts(): array
     {

@@ -5,12 +5,18 @@ namespace Tests\Feature;
 use App\Models\AcademyCourse;
 use App\Models\OfferCard;
 use App\Models\OfferPage;
+use App\Models\PageSeo;
 use App\Models\ServicePage;
 use App\Models\ServiceSection;
 use App\Models\ServiceSectionItem;
 use App\Models\User;
 use App\Support\OfferServiceUpload;
+use Database\Seeders\AcademySeeder;
+use Database\Seeders\ComplianceCentreSeeder;
+use Database\Seeders\DigitalTransformationSeeder;
+use Database\Seeders\OfferSeeder;
 use Database\Seeders\OfferServicesSeeder;
+use Database\Seeders\QualityComplianceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Event;
@@ -38,7 +44,7 @@ class OfferServicesCmsTest extends TestCase
 
     public function test_all_five_pages_seed_exact_content_and_existing_public_structure(): void
     {
-        $seed = json_decode(file_get_contents(database_path('seeders/data/offer-services.json')), true);
+        $seed = json_decode(file_get_contents(base_path('tests/Fixtures/offer-services.json')), true);
         $this->assertSame(1, OfferPage::count());
         $this->assertSame(4, OfferCard::count());
         $this->assertSame(4, ServicePage::count());
@@ -75,6 +81,57 @@ class OfferServicesCmsTest extends TestCase
         }
         $academy = $this->get('/ziproh-academy')->assertSee('id="pdfModal"', false)->assertSee('data-pdf-title="Aspiring Registered Manager Programme"', false);
         $this->assertSame(2, substr_count($academy->getContent(), 'class="course-card"'));
+    }
+
+    public function test_seeders_preserve_every_original_content_field(): void
+    {
+        $seed = json_decode(file_get_contents(base_path('tests/Fixtures/offer-services.json')), true, 512, JSON_THROW_ON_ERROR);
+
+        foreach ($seed as $key => $content) {
+            $page = $key === 'the-ziproh-offer'
+                ? OfferPage::where('page_key', $key)->firstOrFail()
+                : ServicePage::where('page_key', $key)->firstOrFail();
+
+            foreach ($content['page'] as $field => $value) {
+                $this->assertSame($value, $page->getAttribute($field), $key.'.'.$field);
+            }
+
+            foreach ($content['cards'] ?? [] as $cardData) {
+                $card = $page->cards()->where('card_key', $cardData['card_key'])->firstOrFail();
+                foreach ($cardData as $field => $value) {
+                    $this->assertSame($value, $card->getAttribute($field), $key.'.cards.'.$field);
+                }
+            }
+
+            foreach ($content['sections'] ?? [] as $sectionData) {
+                $section = $page->sections()->where('section_key', $sectionData['section_key'])->firstOrFail();
+                $items = $sectionData['items'];
+                unset($sectionData['items']);
+
+                foreach ($sectionData as $field => $value) {
+                    $this->assertSame($value, $section->getAttribute($field), $key.'.sections.'.$field);
+                }
+
+                $this->assertSame($items, $section->items()->pluck('text')->all());
+                foreach ($section->items as $index => $item) {
+                    $this->assertSame($index + 1, $item->display_order);
+                    $this->assertTrue($item->is_enabled);
+                }
+            }
+
+            foreach ($content['courses'] ?? [] as $courseData) {
+                $course = $page->courses()->where('display_order', $courseData['display_order'])->firstOrFail();
+                foreach ($courseData as $field => $value) {
+                    $this->assertSame($value, $course->getAttribute($field), $key.'.courses.'.$field);
+                }
+            }
+
+            $seo = PageSeo::where('page_key', $key)->firstOrFail();
+            $this->assertSame($page->hero_title.' | ZIPROH', $seo->meta_title);
+            $this->assertSame($content['meta_description'], $seo->meta_description);
+            $this->assertSame('/'.$key, $seo->canonical_url);
+            $this->assertSame('index,follow', $seo->robots);
+        }
     }
 
     public function test_admin_forms_and_scoped_routes_render_and_require_login(): void
@@ -151,6 +208,64 @@ class OfferServicesCmsTest extends TestCase
         $page = OfferPage::first();
         $this->put(route('admin.offer.update'), array_replace($this->payload($page), ['intro_heading' => 'Editable offer heading']))->assertSessionHasNoErrors();
         $this->get('/the-ziproh-offer')->assertSee('Editable offer heading');
+    }
+
+    public function test_offer_hub_description_matches_the_existing_database_limit(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $page = OfferPage::first();
+        $this->put(route('admin.offer.update'), array_replace($this->payload($page), ['hub_description' => str_repeat('x', 255)]))
+            ->assertSessionHasNoErrors();
+        $this->assertSame(255, strlen($page->fresh()->hub_description));
+        $this->put(route('admin.offer.update'), array_replace($this->payload($page), ['hub_description' => str_repeat('x', 256)]))
+            ->assertSessionHasErrors('hub_description');
+        $this->assertSame(255, strlen($page->fresh()->hub_description));
+        $response = $this->get(route('admin.offer.edit'))->assertOk()->assertSee('Introduction')->assertDontSee('Introductionn');
+        $document = new \DOMDocument;
+        @$document->loadHTML($response->getContent());
+        $xpath = new \DOMXPath($document);
+        $this->assertSame('255', $xpath->query('//textarea[@name="hub_description"]')->item(0)->getAttribute('maxlength'));
+    }
+
+    public function test_only_academy_loads_programmes_on_the_public_side(): void
+    {
+        foreach (ServicePage::all() as $page) {
+            $this->get('/'.$page->page_key)->assertOk()->assertViewHas('cmsPage',
+                fn (ServicePage $loaded) => $loaded->relationLoaded('courses') === ($page->page_key === 'ziproh-academy'));
+        }
+    }
+
+    public function test_page_and_seo_failure_preserves_previous_uploads_and_database_content(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $page = ServicePage::where('page_key', 'ziproh-academy')->first();
+        $url = route('admin.services.update', $page->page_key);
+        $this->put($url, $this->payload($page) + ['hero_image' => $this->png(1920, 480, 100), 'og_image' => $this->png(1200, 630, 100)])
+            ->assertSessionHasNoErrors();
+        $page->refresh()->load('seo');
+        $this->uploads = [[$page->hero_image_path, 'academy'], [$page->seo->og_image_path, 'academy']];
+        $beforeFiles = glob(public_path('uploads/academy/*')) ?: [];
+        $beforePage = $page->getAttributes();
+        $beforeSeo = $page->seo->getAttributes();
+        $event = 'eloquent.saving: '.PageSeo::class;
+        Event::listen($event, fn () => throw new \RuntimeException('Simulated SEO failure'));
+        $this->withoutExceptionHandling();
+        try {
+            $this->put($url, array_replace($this->payload($page), [
+                'hero_title' => 'Must roll back', 'hero_image' => $this->png(1920, 480, 90), 'og_image' => $this->png(1200, 630, 90),
+            ]));
+            $this->fail('Expected the simulated SEO failure.');
+        } catch (\RuntimeException $exception) {
+            $this->assertSame('Simulated SEO failure', $exception->getMessage());
+        } finally {
+            Event::forget($event);
+        }
+        $this->assertSame($beforeFiles, glob(public_path('uploads/academy/*')) ?: []);
+        $this->assertSame($beforePage, $page->fresh()->getAttributes());
+        $this->assertSame($beforeSeo, $page->fresh()->seo->getAttributes());
+        foreach ($this->uploads as [$path]) {
+            $this->assertFileExists(public_path($path));
+        }
     }
 
     public function test_section_illustration_dimensions_alt_and_replacement(): void
@@ -246,19 +361,87 @@ class OfferServicesCmsTest extends TestCase
 
     public function test_seeder_reruns_preserve_edits_disabled_and_deleted_records(): void
     {
-        ServicePage::first()->update(['hero_title' => 'Edited hero']);
-        $item = ServiceSectionItem::first();
-        $item->update(['text' => 'Edited item', 'is_enabled' => false]);
+        OfferPage::first()->update([
+            'hero_title' => 'Edited offer', 'hero_image_path' => 'uploads/offer/custom.jpg',
+            'hero_accessible_label' => null, 'intro_heading' => 'Edited introduction',
+            'intro_paragraph_1' => 'Edited first paragraph', 'intro_paragraph_2' => 'Edited second paragraph',
+            'hub_title' => 'Edited hub', 'hub_description' => 'Edited hub description',
+            'connection_heading' => 'Edited connection', 'connection_paragraph' => 'Edited connection description',
+            'logic_heading' => 'Edited logic', 'logic_paragraph' => 'Edited logic description',
+            'cta_heading' => 'Edited CTA', 'cta_description' => 'Edited CTA description',
+            'cta_button_text' => 'Edited button', 'cta_button_url' => '/custom-offer', 'is_published' => false,
+        ]);
+        foreach (ServicePage::all() as $index => $page) {
+            $page->update([
+                'hero_title' => 'Edited '.$page->page_key, 'hero_image_path' => 'uploads/services/custom.jpg',
+                'hero_accessible_label' => null, 'is_published' => false,
+                'cta_heading' => 'Edited CTA', 'cta_description' => 'Edited CTA description',
+                'cta_button_text' => 'Edited CTA button', 'cta_button_url' => '/custom-cta',
+                'enquiry_button_text' => 'Edited enquiry',
+                'enquiry_button_url' => $index % 2 === 0 ? '/custom/'.$page->page_key : 'https://example.com/'.$page->page_key,
+            ]);
+            $section = $page->sections()->first();
+            $section->update([
+                'heading' => 'Edited section', 'body_paragraphs' => ['Edited paragraph'],
+                'image_path' => 'uploads/services/section.jpg', 'image_alt' => 'Edited alt',
+                'display_order' => 99, 'is_enabled' => false,
+            ]);
+            $page->sections()->where('section_key', 'support')->first()?->delete();
+        }
+        ServiceSectionItem::first()->update(['text' => 'Edited item', 'display_order' => 99, 'is_enabled' => false]);
         ServiceSectionItem::orderByDesc('id')->first()->delete();
-        AcademyCourse::first()->delete();
-        OfferCard::first()->update(['description' => 'Edited offer']);
-        $this->seed(OfferServicesSeeder::class);
-        $this->assertSame('Edited hero', ServicePage::first()->hero_title);
-        $this->assertSame('Edited item', $item->fresh()->text);
-        $this->assertFalse($item->fresh()->is_enabled);
-        $this->assertSame(49, ServiceSectionItem::count());
-        $this->assertSame(1, AcademyCourse::count());
-        $this->assertSame('Edited offer', OfferCard::first()->description);
+        OfferCard::first()->update([
+            'title' => 'Edited card', 'tagline' => 'Edited tagline', 'description' => 'Edited card description',
+            'button_text' => 'Edited button', 'button_url' => '/custom-card', 'display_order' => 99,
+        ]);
+        OfferCard::orderByDesc('id')->first()->delete();
+        AcademyCourse::first()->update([
+            'title' => 'Edited course', 'tagline' => 'Edited tagline', 'thumbnail_path' => 'uploads/academy/custom.jpg',
+            'thumbnail_alt' => 'Edited alt', 'pdf_path' => 'uploads/academy/custom.pdf',
+            'button_text' => 'Edited button', 'display_order' => 99, 'is_enabled' => false,
+        ]);
+        AcademyCourse::orderByDesc('id')->first()->delete();
+        foreach (PageSeo::all() as $seo) {
+            $seo->update([
+                'meta_title' => 'Edited SEO', 'meta_description' => 'Edited description', 'meta_keywords' => 'edited,keywords',
+                'canonical_url' => 'https://example.com/'.$seo->page_key, 'robots' => 'noindex,nofollow',
+                'og_title' => 'Edited OG title', 'og_description' => 'Edited OG description',
+                'og_image_path' => 'uploads/services/og.jpg',
+            ]);
+        }
+
+        $models = [OfferPage::class, OfferCard::class, ServicePage::class, ServiceSection::class,
+            ServiceSectionItem::class, AcademyCourse::class, PageSeo::class];
+        $before = [];
+        foreach ($models as $model) {
+            $before[$model] = $model::orderBy('id')->get()->toJson();
+        }
+        $this->travel(1)->days();
+
+        foreach ([OfferSeeder::class, QualityComplianceSeeder::class, AcademySeeder::class,
+            ComplianceCentreSeeder::class, DigitalTransformationSeeder::class,
+            OfferServicesSeeder::class, OfferServicesSeeder::class] as $seeder) {
+            $this->seed($seeder);
+            foreach ($models as $model) {
+                $this->assertSame($before[$model], $model::orderBy('id')->get()->toJson(), $seeder.' changed '.$model);
+            }
+        }
+    }
+
+    public function test_seeder_reruns_do_not_repopulate_empty_collections(): void
+    {
+        OfferCard::query()->delete();
+        AcademyCourse::query()->delete();
+        ServiceSectionItem::query()->delete();
+        ServiceSection::query()->delete();
+
+        for ($run = 0; $run < 2; $run++) {
+            $this->seed(OfferServicesSeeder::class);
+            $this->assertSame(0, OfferCard::count());
+            $this->assertSame(0, AcademyCourse::count());
+            $this->assertSame(0, ServiceSection::count());
+            $this->assertSame(0, ServiceSectionItem::count());
+        }
     }
 
     public function test_image_upload_limits_replacement_and_safe_cleanup(): void

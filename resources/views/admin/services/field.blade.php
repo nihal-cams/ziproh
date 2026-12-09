@@ -1,6 +1,5 @@
 @php
     $errorKey = str_replace(['][', '[', ']'], ['.', '.', ''], $name);
-    $label = $label ?? ucfirst(str_replace('_', ' ', $name));
     $required = $required ?? true;
     $type = $type ?? 'text';
 @endphp

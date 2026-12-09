@@ -6,28 +6,27 @@ use App\Http\Controllers\Controller;
 use App\Models\OfferCard;
 use App\Models\OfferPage;
 use App\Support\OfferServiceValidation;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class OfferCardController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $page = OfferPage::where('page_key', 'the-ziproh-offer')->firstOrFail();
 
-        return view('admin.services.offer-cards', ['page' => $page, 'cards' => $page->cards]);
+        return view('admin.offer.cards.index', ['page' => $page, 'cards' => $page->cards]);
     }
 
-    public function edit(OfferCard $card)
+    public function edit(OfferCard $card): View
     {
         abort_unless($card->page->page_key === 'the-ziproh-offer', 404);
-        $fields = ['title', 'tagline', 'description', 'button_text', 'button_url'];
-        $action = route('admin.offer.cards.update', $card);
-        $back = route('admin.offer.cards.index');
 
-        return view('admin.services.record-form', ['record' => $card, 'title' => 'Edit offer card', 'fields' => $fields, 'action' => $action, 'back' => $back, 'course' => false, 'ordered' => false]);
+        return view('admin.offer.cards.form', compact('card'));
     }
 
-    public function update(Request $request, OfferCard $card)
+    public function update(Request $request, OfferCard $card): RedirectResponse
     {
         abort_unless($card->page->page_key === 'the-ziproh-offer', 404);
         $card->update($request->validate([

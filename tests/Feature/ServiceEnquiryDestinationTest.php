@@ -49,7 +49,7 @@ class ServiceEnquiryDestinationTest extends TestCase
         $this->assertSame(1, OfferPage::count());
     }
 
-    public function test_corresponding_seeders_update_only_the_default_destination_in_existing_records(): void
+    public function test_corresponding_seeders_preserve_custom_destinations_and_existing_records(): void
     {
         $seeders = [
             'quality-compliance' => QualityComplianceSeeder::class,
@@ -65,21 +65,13 @@ class ServiceEnquiryDestinationTest extends TestCase
         foreach (['offer_pages', 'offer_cards', 'service_sections', 'service_section_items', 'academy_courses', 'page_seos'] as $table) {
             $related[$table] = DB::table($table)->orderBy('id')->get()->toJson();
         }
-        foreach ($seeders as $key => $seeder) {
-            $before = ServicePage::all()->keyBy('page_key');
+        $before = ServicePage::orderBy('id')->get()->toJson();
+        foreach ($seeders as $seeder) {
             $this->seed($seeder);
-            foreach (ServicePage::all() as $page) {
-                $expected = $before[$page->page_key]->getAttributes();
-                if ($page->page_key === $key) {
-                    $expected['enquiry_button_url'] = '/contact?enquiry='.$key;
-                }
-                unset($expected['updated_at']);
-                $this->assertSame($expected, collect($page->getAttributes())->except('updated_at')->all());
-            }
-            // Re-running the same seeder is idempotent once the default has been applied.
-            $beforeRerun = ServicePage::orderBy('id')->get()->toJson();
+            $this->assertSame($before, ServicePage::orderBy('id')->get()->toJson());
+
             $this->seed($seeder);
-            $this->assertSame($beforeRerun, ServicePage::orderBy('id')->get()->toJson());
+            $this->assertSame($before, ServicePage::orderBy('id')->get()->toJson());
         }
         foreach ($related as $table => $before) {
             $this->assertSame($before, DB::table($table)->orderBy('id')->get()->toJson());

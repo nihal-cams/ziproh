@@ -7,7 +7,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ServiceSectionItem extends Model
 {
-    protected $fillable = ['service_section_id', 'text', 'display_order', 'is_enabled'];
+    protected $fillable = [
+        'service_section_id',
+        'text',
+        'display_order',
+        'is_enabled',
+    ];
 
     protected function casts(): array
     {

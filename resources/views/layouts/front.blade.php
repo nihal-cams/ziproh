@@ -10,7 +10,7 @@
     @if(isset($seo) && $seo?->robots)<meta name="robots" content="{{ $seo->robots }}">@endif
     @if(isset($seo) && $seo?->og_title)<meta property="og:title" content="{{ $seo->og_title }}">@endif
     @if(isset($seo) && $seo?->og_description)<meta property="og:description" content="{{ $seo->og_description }}">@endif
-    @if(isset($seo) && $seo?->og_image_path)<meta property="og:image" content="{{ str_starts_with($seo->og_image_path, 'uploads/') ? asset($seo->og_image_path) : asset($seo->og_image_path) }}">@endif
+    @if(isset($seo) && $seo?->og_image_path)<meta property="og:image" content="{{ asset($seo->og_image_path) }}">@endif
     <meta name="theme-color" content="#2e6fff">
     <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">

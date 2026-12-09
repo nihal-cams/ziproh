@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
-use App\Models\PageSeo;
 use App\Models\OfferPage;
-use App\Models\ServicePage;
+use App\Models\PageSeo;
 use App\Models\RoadmapPage;
+use App\Models\ServicePage;
 use App\Models\ZiprohWayPage;
 use Illuminate\View\View;
 
@@ -45,7 +45,7 @@ class PageController extends Controller
                 'journeySteps' => fn ($query) => $query->where('is_enabled', true),
                 'feelCards' => fn ($query) => $query->where('is_enabled', true),
             ])->first();
-            abort_if($way && !$way->is_published, 404);
+            abort_if($way && ! $way->is_published, 404);
             $seo = $way?->seo ?? PageSeo::where('page_key', $page)->first();
 
             return view(self::PAGES[$page], compact('way', 'seo'));
@@ -66,8 +66,10 @@ class PageController extends Controller
             $model = $page === 'the-ziproh-offer' ? OfferPage::class : ServicePage::class;
             $relations = $page === 'the-ziproh-offer' ? ['seo', 'cards'] : [
                 'seo', 'sections.items' => fn ($query) => $query->where('is_enabled', true),
-                'courses' => fn ($query) => $query->where('is_enabled', true),
             ];
+            if ($page === 'ziproh-academy') {
+                $relations['courses'] = fn ($query) => $query->where('is_enabled', true);
+            }
             $cmsPage = $model::where('page_key', $page)->with($relations)->firstOrFail();
             abort_unless($cmsPage->is_published, 404);
             $seo = $cmsPage->seo;

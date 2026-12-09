@@ -7,45 +7,30 @@ use App\Models\ServicePage;
 use App\Models\ServiceSection;
 use App\Support\OfferServiceUpload;
 use App\Support\OfferServiceValidation;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
 
 class ServiceSectionController extends Controller
 {
-    public static function page(string $pageKey): ServicePage
+    public function index(string $pageKey): View
     {
-        abort_unless(array_key_exists($pageKey, config('offer_services')), 404);
-
-        return ServicePage::where('page_key', $pageKey)->firstOrFail();
-    }
-
-    public static function section(string $pageKey, ServiceSection $section): array
-    {
-        $page = self::page($pageKey);
-        abort_unless($section->service_page_id === $page->id, 404);
-        $definition = config("offer_services.{$pageKey}.sections.{$section->section_key}");
-        abort_unless($definition, 404);
-
-        return [$page, $definition];
-    }
-
-    public function index(string $pageKey)
-    {
-        $page = self::page($pageKey);
+        $page = ServicePage::forPageKey($pageKey)->firstOrFail();
 
         return view('admin.services.sections', ['page' => $page, 'sections' => $page->sections()->withCount('items')->get()]);
     }
 
-    public function edit(string $pageKey, ServiceSection $section)
+    public function edit(string $pageKey, ServiceSection $section): View
     {
-        [$page, $definition] = self::section($pageKey, $section);
+        [$page, $definition] = $this->section($pageKey, $section);
 
         return view('admin.services.section-form', compact('page', 'section', 'definition'));
     }
 
-    public function update(Request $request, string $pageKey, ServiceSection $section)
+    public function update(Request $request, string $pageKey, ServiceSection $section): RedirectResponse
     {
-        [$page, $definition] = self::section($pageKey, $section);
+        [$page, $definition] = $this->section($pageKey, $section);
         $rules = [
             'heading' => [$definition['heading'] ? 'required' : 'prohibited', 'string', 'max:255'],
             'body_paragraphs' => [$definition['paragraphs'] ? 'required' : 'nullable', 'array', 'list', 'size:'.$definition['paragraphs']],
@@ -53,27 +38,39 @@ class ServiceSectionController extends Controller
             'is_enabled' => ['nullable', 'boolean'],
         ];
         if ($definition['image']) {
-            [$width, $height, $size] = $definition['image'];
-            $rules['image'] = OfferServiceValidation::image($width, $height, $size);
-            if ($pageKey === 'digital-transformation') {
-                $rules['image'] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.$size,
-                    Rule::dimensions()->ratio($width / $height)];
-            }
+            $rules['image'] = OfferServiceValidation::configuredImage($definition['image']);
             $rules['image_alt'] = ['required', 'string', 'max:255'];
         } else {
             $rules['image'] = ['prohibited'];
             $rules['image_alt'] = ['prohibited'];
         }
         $validated = $request->validate($rules);
-        OfferServiceUpload::save(config("offer_services.{$pageKey}.directory"), function ($replace) use ($request, $section, $validated, $page) {
-            ServicePage::whereKey($page->id)->lockForUpdate()->firstOrFail();
-            $section->refresh();
-            $section->fill(collect($validated)->only(['heading', 'body_paragraphs', 'image_alt'])->all());
-            $section->is_enabled = $request->boolean('is_enabled');
-            $replace($section, 'image_path', $request->file('image'));
-            $section->save();
-        });
+        $uploads = new OfferServiceUpload(config("offer_services.{$pageKey}.directory"));
+        try {
+            DB::transaction(function () use ($request, $section, $validated, $page, $uploads) {
+                ServicePage::whereKey($page->id)->lockForUpdate()->firstOrFail();
+                $section->refresh();
+                $section->fill(collect($validated)->only(['heading', 'body_paragraphs', 'image_alt'])->all());
+                $section->is_enabled = $request->boolean('is_enabled');
+                $uploads->replace($section, 'image_path', $request->file('image'));
+                $section->save();
+            });
+        } catch (\Throwable $exception) {
+            $uploads->rollback();
+            throw $exception;
+        }
+        $uploads->commit();
 
         return to_route('admin.services.sections.index', $pageKey)->with('success', 'Section updated.');
+    }
+
+    private function section(string $pageKey, ServiceSection $section): array
+    {
+        $page = ServicePage::forPageKey($pageKey)->firstOrFail();
+        abort_unless($section->service_page_id === $page->id, 404);
+        $definition = config("offer_services.{$pageKey}.sections.{$section->section_key}");
+        abort_unless($definition, 404);
+
+        return [$page, $definition];
     }
 }
