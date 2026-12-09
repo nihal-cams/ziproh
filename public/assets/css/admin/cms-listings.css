@@ -1,32 +1,270 @@
-.listing-page{--listing-ink:#202123;--listing-muted:#707784;--listing-line:#e8ebf0;--listing-accent:#1f55f0;--listing-tint:#e8eefc;color:var(--listing-ink)}
-    .listing-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:4px 0 26px}
-    .listing-heading h1{font-size:clamp(1.65rem,2vw,2rem);font-weight:750;letter-spacing:-.04em;margin:7px 0}
-    .listing-heading p,.listing-card-heading p{color:var(--listing-muted);margin:0}
-    .listing-eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--listing-accent);font-weight:750}
-    .listing-heading-actions{display:flex;flex-wrap:wrap;gap:10px}
-    .listing-heading-actions .btn{padding:10px 15px;border-radius:9px;font-weight:650}
-    .listing-heading-actions .btn-light{background:#fff;border:1px solid var(--listing-line);color:#343a40}
-    .listing-heading-actions .btn-primary{background:var(--listing-accent);border-color:var(--listing-accent)}
-    .listing-card{background:#fff;border:1px solid var(--listing-line);border-radius:14px;box-shadow:0 8px 28px #1f29370a;overflow:hidden}
-    .listing-card-heading{display:flex;justify-content:space-between;align-items:center;padding:21px 24px;border-bottom:1px solid var(--listing-line)}
-    .listing-card-heading h2{font-size:1.05rem;font-weight:750;margin:0 0 5px}
-    .listing-card-heading p{font-size:.88rem}
-    .listing-card-icon{width:42px;height:42px;border-radius:12px;background:var(--listing-tint);color:var(--listing-accent);display:grid;place-items:center}
-    .listing-table-wrap{padding:0 16px 16px}
-    .listing-table{border-collapse:collapse!important}
-    .listing-table thead th{background:#f8fafc;color:#727b88;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;border:0;border-bottom:1px solid var(--listing-line);padding:14px 13px;white-space:nowrap}
-    .listing-table tbody td{padding:15px 13px;border-color:#eef0f3;color:#343a40}
-    .listing-table tbody tr:hover{background:#f3f6ff}
-    .listing-table .dataTables_empty{padding:36px 12px!important;color:var(--listing-muted)}
-    .listing-page .dataTables_wrapper{padding-top:16px}
-    .listing-page .dataTables_wrapper .row:first-child{align-items:center;margin-bottom:14px}
-    .listing-page .dataTables_wrapper .dataTables_length,.listing-page .dataTables_wrapper .dataTables_filter{color:var(--listing-muted);font-size:.88rem}
-    .listing-page .dataTables_wrapper select,.listing-page .dataTables_wrapper input{border:1px solid #dce1e8;border-radius:8px;padding:7px 10px;background:#fff;outline:none}
-    .listing-page .dataTables_wrapper select:focus,.listing-page .dataTables_wrapper input:focus{border-color:#2e6fff;box-shadow:0 0 0 3px #2e6fff26}
-    .listing-page .dataTables_wrapper .dataTables_info{color:var(--listing-muted);font-size:.84rem}
-    .listing-page .dataTables_wrapper .pagination .page-link{border-radius:7px;margin-left:4px;color:#454c56}
-    .listing-page .dataTables_wrapper .pagination .active .page-link{background:var(--listing-accent);border-color:var(--listing-accent);color:#fff}
-    .listing-page .listing-table td:last-child{min-width:210px}
-    .listing-page .listing-table td:last-child form{display:inline-block!important;margin:2px}
-    .listing-page .listing-table td:last-child .btn{border-radius:7px;padding:5px 9px;font-weight:600}
-    @media(max-width:767.98px){.listing-heading{align-items:flex-start;flex-direction:column;margin-bottom:20px}.listing-heading-actions{width:100%}.listing-heading-actions .btn{flex:1}.listing-card-heading{padding:17px}.listing-table-wrap{padding:0 10px 12px}.listing-page .dataTables_wrapper .dataTables_filter{text-align:left;margin-top:10px}.listing-page .dataTables_wrapper .dataTables_filter label{display:flex;align-items:center;gap:7px}.listing-page .dataTables_wrapper .dataTables_filter input{min-width:0;max-width:58vw}.listing-page .dataTables_wrapper .dataTables_info{text-align:center;margin:10px 0}.listing-page .listing-table td:last-child{min-width:200px}}
+/* Shared CMS listing headings, cards, tables, and DataTables controls. */
+.listing-page {
+    --listing-ink: #202123;
+    --listing-muted: #707784;
+    --listing-line: #e8ebf0;
+    --listing-accent: #1f55f0;
+    --listing-tint: #e8eefc;
+    color: var(--listing-ink);
+}
+
+.listing-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin: 4px 0 26px;
+}
+
+.listing-heading h1 {
+    font-size: clamp(1.65rem, 2vw, 2rem);
+    font-weight: 750;
+    letter-spacing: -.04em;
+    margin: 7px 0;
+}
+
+.listing-heading p,
+.listing-card-heading p {
+    color: var(--listing-muted);
+    margin: 0;
+}
+
+.listing-eyebrow {
+    font-size: .75rem;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--listing-accent);
+    font-weight: 750;
+}
+
+.listing-heading-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.listing-heading-actions .btn {
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-weight: 650;
+}
+
+.listing-heading-actions .btn-light {
+    background: #fff;
+    border: 1px solid var(--listing-line);
+    color: #343a40;
+}
+
+.listing-heading-actions .btn-primary {
+    background: var(--listing-accent);
+    border-color: var(--listing-accent);
+}
+
+.listing-card {
+    background: #fff;
+    border: 1px solid var(--listing-line);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px #1f29370a;
+    overflow: hidden;
+}
+
+.listing-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 21px 24px;
+    border-bottom: 1px solid var(--listing-line);
+}
+
+.listing-card-heading h2 {
+    font-size: 1.05rem;
+    font-weight: 750;
+    margin: 0 0 5px;
+}
+
+.listing-card-heading p {
+    font-size: .88rem;
+}
+
+.listing-card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--listing-tint);
+    color: var(--listing-accent);
+    display: grid;
+    place-items: center;
+}
+
+.listing-table-wrap {
+    padding: 0 16px 16px;
+}
+
+.listing-table {
+    border-collapse: collapse !important;
+}
+
+.listing-table thead th {
+    background: #f8fafc;
+    color: #727b88;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    border: 0;
+    border-bottom: 1px solid var(--listing-line);
+    padding: 14px 13px;
+    white-space: nowrap;
+}
+
+.listing-table tbody td {
+    padding: 15px 13px;
+    border-color: #eef0f3;
+    color: #343a40;
+}
+
+.listing-table tbody tr:hover {
+    background: #f3f6ff;
+}
+
+.listing-table .dataTables_empty {
+    padding: 36px 12px !important;
+    color: var(--listing-muted);
+}
+
+/* DataTables controls and pagination. */
+.listing-page .dataTables_wrapper {
+    padding-top: 16px;
+}
+
+.listing-page .dataTables_wrapper .row:first-child {
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.listing-page .dataTables_wrapper .dataTables_length,
+.listing-page .dataTables_wrapper .dataTables_filter {
+    color: var(--listing-muted);
+    font-size: .88rem;
+}
+
+.listing-page .dataTables_wrapper select,
+.listing-page .dataTables_wrapper input {
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    padding: 7px 10px;
+    background: #fff;
+    outline: none;
+}
+
+.listing-page .dataTables_wrapper select:focus,
+.listing-page .dataTables_wrapper input:focus {
+    border-color: #2e6fff;
+    box-shadow: 0 0 0 3px #2e6fff26;
+}
+
+.listing-page .dataTables_wrapper .dataTables_info {
+    color: var(--listing-muted);
+    font-size: .84rem;
+}
+
+.listing-page .dataTables_wrapper .pagination .page-link {
+    border-radius: 7px;
+    margin-left: 4px;
+    color: #454c56;
+}
+
+.listing-page .dataTables_wrapper .pagination .active .page-link {
+    background: var(--listing-accent);
+    border-color: var(--listing-accent);
+    color: #fff;
+}
+
+/* Record action buttons. */
+.listing-page .listing-table td:last-child {
+    min-width: 210px;
+}
+
+.listing-page .listing-table td:last-child form {
+    display: inline-block !important;
+    margin: 2px;
+}
+
+.listing-page .listing-table td:last-child .btn {
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-weight: 600;
+}
+
+/* Mobile listing layout. */
+@media (max-width: 767.98px) {
+    .listing-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 20px;
+    }
+
+    .listing-heading-actions {
+        width: 100%;
+    }
+
+    .listing-heading-actions .btn {
+        flex: 1;
+    }
+
+    .listing-card-heading {
+        padding: 17px;
+    }
+
+    .listing-table-wrap {
+        padding: 0 10px 12px;
+    }
+
+    .listing-page .dataTables_wrapper .dataTables_filter {
+        text-align: left;
+        margin-top: 10px;
+    }
+
+    .listing-page .dataTables_wrapper .dataTables_filter label {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .listing-page .dataTables_wrapper .dataTables_filter input {
+        min-width: 0;
+        max-width: 58vw;
+    }
+
+    .listing-page .dataTables_wrapper .dataTables_info {
+        text-align: center;
+        margin: 10px 0;
+    }
+
+    .listing-page .listing-table td:last-child {
+        min-width: 200px;
+    }
+}
+
+/* Preserve ZIPROH Way listing details without affecting other CMS listings. */
+.listing-page--ziproh-way .listing-table tbody tr:hover {
+    background: #fffaf5;
+}
+
+/* Feel Cards uses compact rows and a fixed image column. */
+.listing-page--feel-cards .listing-table tbody td {
+    padding: 13px;
+}
+
+.listing-page--feel-cards .listing-table td:nth-child(2) {
+    width: 78px;
+}
+
+.listing-page--feel-cards .listing-table td:nth-child(2) img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    padding: 5px;
+    border: 1px solid var(--listing-line);
+    border-radius: 9px;
+    background: #fff;
+}
