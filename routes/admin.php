@@ -3,6 +3,9 @@
 use App\Http\Controllers\Admin\AcademyCourseController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\InsightArticleController;
+use App\Http\Controllers\Admin\InsightCategoryController;
+use App\Http\Controllers\Admin\InsightsController;
 use App\Http\Controllers\Admin\OfferCardController;
 use App\Http\Controllers\Admin\OfferController;
 use App\Http\Controllers\Admin\RoadmapController;
@@ -82,5 +85,14 @@ Route::middleware('auth')->group(function () {
         Route::delete('/{record}', 'destroy')->name('destroy');
         Route::patch('/{record}/toggle', 'toggle')->name('toggle');
     });
+
+    Route::get('/insights', [InsightsController::class, 'edit'])->name('insights.edit');
+    Route::put('/insights', [InsightsController::class, 'update'])->name('insights.update');
+    Route::put('/insights/articles/reorder', [InsightArticleController::class, 'reorder'])->name('insights.articles.reorder');
+    Route::resource('/insights/articles', InsightArticleController::class)->except('show')->names('insights.articles');
+    Route::patch('/insights/articles/{article}/toggle', [InsightArticleController::class, 'toggle'])->name('insights.articles.toggle');
+    Route::put('/insights/categories/reorder', [InsightCategoryController::class, 'reorder'])->name('insights.categories.reorder');
+    Route::resource('/insights/categories', InsightCategoryController::class)->except('show')->names('insights.categories');
+    Route::patch('/insights/categories/{category}/toggle', [InsightCategoryController::class, 'toggle'])->name('insights.categories.toggle');
 
 });

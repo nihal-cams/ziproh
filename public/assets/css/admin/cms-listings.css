@@ -268,3 +268,11 @@
     border-radius: 9px;
     background: #fff;
 }
+
+/* Insights thumbnails do not affect other listing image columns. */
+.listing-page--insights .insight-admin-thumbnail {
+    width: 70px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 7px;
+}

@@ -27,8 +27,6 @@ class GenerateSitemap extends Command
             [
                 'url' => '/',
                 'view' => 'client/home',
-                // 'priority' => 1.0,
-                // 'frequency' => Url::CHANGE_FREQUENCY_DAILY,
             ],
             [
                 'url' => '/about',
@@ -85,8 +83,6 @@ class GenerateSitemap extends Command
             $viewPath = resource_path("views/{$page['view']}.blade.php");
 
             $url = Url::create($page['url'])
-                // ->setPriority($page['priority'])
-                // ->setChangeFrequency($page['frequency'])
             ;
 
             if (file_exists($viewPath)) {

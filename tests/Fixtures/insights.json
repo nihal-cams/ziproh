@@ -1,0 +1,1410 @@
+{
+  "index": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "Practical thinking for better care, stronger governance and confident leadership."
+      },
+      {
+        "tag": "p",
+        "text": "ZIPROH Insights shares practical guidance, learning and perspectives from our work across health and social care. We focus on the issues provider leaders are managing now: regulation, governance, workforce, leadership, improvement, digital transformation and the evidence behind better outcomes."
+      },
+      {
+        "tag": "h3",
+        "text": "CQC’s next inspection framework: What should adult social care providers do now?"
+      },
+      {
+        "tag": "p",
+        "text": "CQC has been testing a new way to assess adult social care. Here’s what it has published so far and what registered managers can review in their own services today."
+      },
+      {
+        "tag": "h3",
+        "text": "What CQC’s State of Care report means for your next governance meeting"
+      },
+      {
+        "tag": "p",
+        "text": "CQC’s latest State of Care report raises questions about leadership in care homes. Use its findings to sharpen the questions you ask at your next quality meeting."
+      },
+      {
+        "tag": "h3",
+        "text": "A missed call at 7 a.m.: Who notices, who acts and what gets recorded?"
+      },
+      {
+        "tag": "p",
+        "text": "A missed homecare visit tests the whole service. Follow a fictional early-morning call and see what managers can learn from how it was picked up, covered and reviewed."
+      },
+      {
+        "tag": "h3",
+        "text": "What does a blank entry in your medicines record actually tell you?"
+      },
+      {
+        "tag": "p",
+        "text": "A blank medicines entry leaves the next worker with a question they need answered. Here’s how a manager can investigate what happened and learn from recurring gaps."
+      },
+      {
+        "tag": "h3",
+        "text": "Would your care plan make sense to a carer on their first visit?"
+      },
+      {
+        "tag": "p",
+        "text": "Try reading a care plan through the eyes of someone new to the service. This simple check can reveal where care plans, risk assessments and visit notes give staff different messages."
+      },
+      {
+        "tag": "h3",
+        "text": "From paper to digital care records without losing what matters"
+      },
+      {
+        "tag": "p",
+        "text": "A practical guide for care providers moving to digital records. Learn what to check before transferring care plans, how to support staff and how to test the system on a real shift."
+      },
+      {
+        "tag": "h3",
+        "text": "Can AI help write care notes? What care managers need to check first"
+      },
+      {
+        "tag": "p",
+        "text": "AI can turn rough observations into fluent sentences. Before using it for care notes, decide what staff will check, where the information will go and who will approve the final record."
+      },
+      {
+        "tag": "p",
+        "text": "No insights in this topic yet. Please check back soon."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insight-cqc-next-inspection-framework.html",
+      "insight-state-of-care-governance-meeting.html",
+      "insight-missed-call-7am.html",
+      "insight-blank-medicines-entries.html",
+      "insight-care-plan-first-visit.html",
+      "insight-paper-to-digital-care-records.html",
+      "insight-ai-care-notes.html",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "src": "assets/img/insight-cqc-next-inspection-framework.jpg",
+        "alt": "Two adult social care managers review a folder together in a care service office.",
+        "loading": "lazy",
+        "width": "335",
+        "height": "180"
+      },
+      {
+        "src": "assets/img/insight-state-of-care-governance-meeting.jpg",
+        "alt": "Care service leaders discuss quality findings around a table in a care home office.",
+        "loading": "lazy",
+        "width": "335",
+        "height": "180"
+      },
+      {
+        "src": "assets/img/insight-missed-call-7am.jpg",
+        "alt": "A homecare worker approaches a brick terraced house in the early morning.",
+        "loading": "lazy",
+        "width": "335",
+        "height": "180"
+      },
+      {
+        "src": "assets/img/insight-blank-medicines-entries.jpg",
+        "alt": "A blank-grid record, a pen and blister packaging sit together on a wooden desk.",
+        "loading": "lazy",
+        "width": "335",
+        "height": "180"
+      },
+      {
+        "src": "assets/img/insight-care-plan-first-visit.jpg",
+        "alt": "An older woman shows a family photograph to a care worker who is listening beside her.",
+        "loading": "lazy",
+        "width": "335",
+        "height": "180"
+      },
+      {
+        "src": "assets/img/insight-paper-to-digital-care-records.jpg",
+        "alt": "Two care colleagues compare a paper care folder with a tablet in a care service office.",
+        "loading": "lazy",
+        "width": "335",
+        "height": "180"
+      },
+      {
+        "src": "assets/img/insight-ai-care-notes.jpg",
+        "alt": "A care manager and a colleague review a computer screen together in a care service office.",
+        "loading": "lazy",
+        "width": "335",
+        "height": "180"
+      }
+    ]
+  },
+  "ai-care-notes": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "p",
+        "text": "Back to Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "Can AI help write care notes? What care managers need to check first"
+      },
+      {
+        "tag": "p",
+        "text": "AI can turn rough observations into fluent sentences. Before using it for care notes, decide what staff will check, where the information will go and who will approve the final record."
+      },
+      {
+        "tag": "p",
+        "text": "Imagine a care worker records that someone left most of their lunch and said they felt tired. A tool rewrites it as “poor appetite and lethargy”. The wording has changed the meaning and may affect how the next worker responds. Before trialling AI for care notes, decide how staff will catch that kind of change and who will approve the final entry."
+      },
+      {
+        "tag": "h3",
+        "text": "Define what the tool is allowed to do"
+      },
+      {
+        "tag": "p",
+        "text": "Start with one narrow use, such as tidying the wording of fictional examples. Ask whether the tool keeps the facts, preserves the person’s own words where they matter and leaves uncertainty visible. Test whether it invents details or silently removes information that someone on the next shift would need."
+      },
+      {
+        "tag": "p",
+        "text": "CQC’s published position on AI emphasises safe and reliable use, security, transparency and accountability. Providers remain responsible for the quality of care and for how records are made and used."
+      },
+      {
+        "tag": "h3",
+        "text": "Know where the information goes"
+      },
+      {
+        "tag": "p",
+        "text": "Before using any real care information, work with your data protection lead to understand what the supplier receives, where it is stored, who can access it, whether it may be reused and how long it is retained. Establish the lawful basis and the condition for using health information, and assess whether a data protection impact assessment is required before processing. Keep real care information in approved systems and out of public chatbots or personal accounts."
+      },
+      {
+        "tag": "p",
+        "text": "Inform people appropriately about how their information will be used. Check the arrangements for deletion, access and correction before deciding whether the tool is suitable."
+      },
+      {
+        "tag": "h3",
+        "text": "Give the final record a named owner"
+      },
+      {
+        "tag": "p",
+        "text": "Require a member of staff with direct knowledge of the visit, or access to the source record and authority to verify it, to check the entry before it is saved. Make sure they can confirm what was observed, what the person said, what action was taken and what remains uncertain. Agree how to report and correct errors so there is a clear record of any changes."
+      },
+      {
+        "tag": "h3",
+        "text": "Set a test the team can repeat"
+      },
+      {
+        "tag": "p",
+        "text": "Try a small set of fictional notes covering an ordinary visit, a change in someone’s condition and a disagreement about what happened. Compare each result with the original. Track omissions, added details and changes in meaning alongside any time saved. Use the results to decide whether the tool is ready for a governed trial."
+      },
+      {
+        "tag": "h3",
+        "text": "Sources and further reading"
+      },
+      {
+        "tag": "li",
+        "text": "CQC position on artificial intelligence in health and social care"
+      },
+      {
+        "tag": "li",
+        "text": "ICO guidance on artificial intelligence and data protection"
+      },
+      {
+        "tag": "li",
+        "text": "CQC guidance on Regulation 17 and good governance"
+      },
+      {
+        "tag": "h3",
+        "text": "Want more practical insight?"
+      },
+      {
+        "tag": "p",
+        "text": "Join ZIPROH Community to access the full insights library, practical resources and sector updates."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insights.html",
+      "https://www.cqc.org.uk/about-us/transparency/artificial-intelligence-health-social-care-cqcs-role-expectations-plans",
+      "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/",
+      "https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/health-social-care-act/regulation-17",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "class": "rounded-img mb-4 w-100",
+        "style": "border-radius:var(--z-radius);aspect-ratio:335/160;object-fit:cover",
+        "src": "assets/img/insight-ai-care-notes.jpg",
+        "alt": "A care manager and a colleague review a computer screen together in a care service office.",
+        "width": "1024",
+        "height": "504"
+      }
+    ]
+  },
+  "blank-medicines-entries": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "p",
+        "text": "Back to Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "What does a blank entry in your medicines record actually tell you?"
+      },
+      {
+        "tag": "p",
+        "text": "A blank medicines entry leaves the next worker with a question they need answered. Here’s how a manager can investigate what happened and learn from recurring gaps."
+      },
+      {
+        "tag": "p",
+        "text": "A care worker opens the electronic medicines administration record (eMAR) and finds a blank entry for the previous visit. The person may have taken the medicine, declined it or received no support at that visit. Before anyone makes a decision about the next dose, the team needs to establish what happened and act on any immediate risk."
+      },
+      {
+        "tag": "h3",
+        "text": "Check the person’s safety first"
+      },
+      {
+        "tag": "p",
+        "text": "Use your medicines escalation procedure promptly. Where there is uncertainty about whether a dose was given, seek advice from an appropriate healthcare professional, such as the pharmacist or prescriber. Staff should follow the advice received and record it. A blank box on its own gives staff too little information to make a safe decision about a dose."
+      },
+      {
+        "tag": "p",
+        "text": "CQC guidance says homecare workers should provide the medicines support agreed in the care plan and record the support for each medicine on each occasion. The record should make clear what happened, including if the person declined the medicine."
+      },
+      {
+        "tag": "h3",
+        "text": "Work out what the records can confirm"
+      },
+      {
+        "tag": "p",
+        "text": "Check the agreed level of support, the visit notes and, where available, the electronic audit trail. Speak to the worker who attended. If a family member normally provides some support, check the agreed recording arrangements. Ask open questions and record where uncertainty remains."
+      },
+      {
+        "tag": "p",
+        "text": "If there is a confirmed recording error, follow the service’s correction process and preserve the original record or audit trail. A late entry should show who made it, when it was made and what it is based on. Where the evidence remains unclear, record the uncertainty and what was done about it."
+      },
+      {
+        "tag": "h3",
+        "text": "Look for gaps that repeat"
+      },
+      {
+        "tag": "p",
+        "text": "A run of blank entries after shift changes could point to a handover problem. Gaps linked to a specific device may indicate a recording or connectivity issue. Repeated gaps involving the same task may mean the care plan is unclear or that staff need further supervision and a competency review."
+      },
+      {
+        "tag": "p",
+        "text": "Sample a few entries after you make a change. Check whether records are complete, whether staff can explain what to do when something is unclear and whether the same issue has stopped recurring. That follow-up helps you see whether your action made care safer."
+      },
+      {
+        "tag": "h3",
+        "text": "Sources and further reading"
+      },
+      {
+        "tag": "li",
+        "text": "CQC guidance on medicines administration records in adult social care"
+      },
+      {
+        "tag": "li",
+        "text": "CQC guidance on managing medicines for homecare providers"
+      },
+      {
+        "tag": "li",
+        "text": "CQC guidance on medicines training and competence"
+      },
+      {
+        "tag": "li",
+        "text": "NICE recommendations on managing medicines for adults receiving social care in the community"
+      },
+      {
+        "tag": "h3",
+        "text": "Want more practical insight?"
+      },
+      {
+        "tag": "p",
+        "text": "Join ZIPROH Community to access the full insights library, practical resources and sector updates."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insights.html",
+      "https://www.cqc.org.uk/guidance-regulation/adult-social-care/medicines-information-adult-social-care-services/medicines-administration-records-adult-social-care",
+      "https://www.cqc.org.uk/guidance-regulation/adult-social-care/medicines-information-adult-social-care-services/managing-medicines-home-care-providers",
+      "https://www.cqc.org.uk/guidance-regulation/adult-social-care/medicines-information-adult-social-care-services/training-competence-medicines-optimisation-adult-social-care",
+      "https://www.nice.org.uk/guidance/ng67/chapter/Recommendations",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "class": "rounded-img mb-4 w-100",
+        "style": "border-radius:var(--z-radius);aspect-ratio:335/160;object-fit:cover",
+        "src": "assets/img/insight-blank-medicines-entries.jpg",
+        "alt": "A blank-grid record, a pen and blister packaging sit together on a wooden desk.",
+        "width": "1024",
+        "height": "504"
+      }
+    ]
+  },
+  "care-plan-first-visit": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "p",
+        "text": "Back to Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "Would your care plan make sense to a carer on their first visit?"
+      },
+      {
+        "tag": "p",
+        "text": "Try reading a care plan through the eyes of someone new to the service. This simple check can reveal where care plans, risk assessments and visit notes give staff different messages."
+      },
+      {
+        "tag": "p",
+        "text": "Imagine a care worker is covering a visit for a colleague. They have a few minutes before knocking on the door. Can they find out how the person likes to be greeted, what support has been agreed and who to call if something has changed? That is a practical test of how well your care records work together."
+      },
+      {
+        "tag": "h3",
+        "text": "Read the three records together"
+      },
+      {
+        "tag": "p",
+        "text": "Start with the current care plan, a relevant risk assessment and the last few visit notes. The plan should explain what matters to the person and how they want support. The risk assessment should make clear what staff need to look out for and what action to take. The visit notes should show what actually happened and whether anything needs to be followed up."
+      },
+      {
+        "tag": "p",
+        "text": "Regulation 9 requires care to meet people’s needs and reflect their preferences. For a manager reviewing records, one way to test this is to ask a care worker to explain how they would use the information on an ordinary visit."
+      },
+      {
+        "tag": "h3",
+        "text": "Take a morning visit as an example"
+      },
+      {
+        "tag": "p",
+        "text": "In this fictional example, Jean’s care plan describes how she likes to get ready for breakfast. Her risk assessment says she has recently felt unsteady when standing. Two visit notes also say she felt dizzy, but there’s no record of what happened after staff noticed the change. The manager needs to see whether the concern was escalated, check what advice or decisions were recorded and make sure staff have up-to-date instructions for the next visit."
+      },
+      {
+        "tag": "h3",
+        "text": "Give the dementia passport a clear purpose"
+      },
+      {
+        "tag": "p",
+        "text": "A dementia passport, such as Alzheimer’s Society’s This is me profile, can help someone new understand what helps the person feel comfortable. Jean’s might explain how she prefers staff to introduce themselves, how she shows she is worried and what usually helps her settle. Involve the person as much as possible, include people they want involved and make agreed information available securely to staff who need it."
+      },
+      {
+        "tag": "p",
+        "text": "Review the profile when preferences or communication needs change. Check the care plan and risk assessment at the same time if the change affects how staff should provide support."
+      },
+      {
+        "tag": "h3",
+        "text": "Try it at your next spot check"
+      },
+      {
+        "tag": "p",
+        "text": "Ask a member of staff to read one set of records and explain the first five minutes of the visit: how would they greet the person, what would they ask and what would they do if they spotted a change? Fix the instructions they couldn’t find, then ask a colleague to try the same exercise."
+      },
+      {
+        "tag": "h3",
+        "text": "Sources and further reading"
+      },
+      {
+        "tag": "li",
+        "text": "CQC guidance on Regulation 9 and person-centred care"
+      },
+      {
+        "tag": "li",
+        "text": "Alzheimer’s Society This is me profile"
+      },
+      {
+        "tag": "h3",
+        "text": "Want more practical insight?"
+      },
+      {
+        "tag": "p",
+        "text": "Join ZIPROH Community to access the full insights library, practical resources and sector updates."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insights.html",
+      "https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/health-social-care-act/regulation-9",
+      "https://www.alzheimers.org.uk/get-support/publications-factsheets/this-is-me",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "class": "rounded-img mb-4 w-100",
+        "style": "border-radius:var(--z-radius);aspect-ratio:335/160;object-fit:cover",
+        "src": "assets/img/insight-care-plan-first-visit.jpg",
+        "alt": "An older woman shows a family photograph to a care worker who is listening beside her.",
+        "width": "1024",
+        "height": "504"
+      }
+    ]
+  },
+  "cqc-next-inspection-framework": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "p",
+        "text": "Back to Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "CQC’s next inspection framework: What should adult social care providers do now?"
+      },
+      {
+        "tag": "p",
+        "text": "CQC has been testing a new way to assess adult social care. Here’s what it has published so far and what registered managers can review in their own services today."
+      },
+      {
+        "tag": "p",
+        "text": "If you manage an adult social care service, you may be wondering whether to change how you prepare for your next CQC assessment. The most useful work now is to see whether your existing records tell a clear story about the care people receive, how your team spots problems and what changes as a result."
+      },
+      {
+        "tag": "h3",
+        "text": "What CQC has published"
+      },
+      {
+        "tag": "p",
+        "text": "Under its Better regulation, better care programme, CQC published a draft assessment framework specifically for adult social care. The draft keeps the five key questions: safe, effective, caring, responsive and well-led. CQC also proposed supporting key lines of enquiry and descriptions of what care looks like at each rating level."
+      },
+      {
+        "tag": "p",
+        "text": "CQC scheduled pilots from June to October 2026, with evaluation planned for November. The pilots ran alongside routine inspections. As of 24 November 2026, CQC’s published provider guidance still describes assessment against quality statements. Keep using the current guidance and check CQC’s updates before changing your audit tools or inspection preparation."
+      },
+      {
+        "tag": "h3",
+        "text": "Start with three records about one person"
+      },
+      {
+        "tag": "p",
+        "text": "Choose someone whose needs have changed recently. Read their latest care plan, the risk assessment that relates to the change and the visit notes or daily records from the following week. Can you tell when the change was spotted, who made a decision and what staff did differently?"
+      },
+      {
+        "tag": "p",
+        "text": "For example, if someone has fallen and now needs a different level of support with transfers, the updated instructions should be easy for staff to find. The records should also show how staff were briefed and whether the new arrangements worked for the person."
+      },
+      {
+        "tag": "h3",
+        "text": "Ask staff and people receiving care what changed"
+      },
+      {
+        "tag": "p",
+        "text": "Ask a member of staff to explain what they would do on the next visit or shift. Then ask the person receiving care, or someone they want involved, how the change has affected them. If their accounts differ from the paperwork, follow up. That difference gives you a specific issue to explore at supervision or in your next quality meeting."
+      },
+      {
+        "tag": "h3",
+        "text": "Make the next audit count"
+      },
+      {
+        "tag": "p",
+        "text": "Pick one finding from your sample. Give it an owner, set a date for checking progress and agree what evidence would show the change is working. At the next review, look at a fresh example. You’ll have something concrete to talk about when someone asks how you improve care."
+      },
+      {
+        "tag": "h3",
+        "text": "Sources and further reading"
+      },
+      {
+        "tag": "li",
+        "text": "CQC draft sector-specific assessment frameworks"
+      },
+      {
+        "tag": "li",
+        "text": "CQC consultation response and proposed changes"
+      },
+      {
+        "tag": "li",
+        "text": "CQC pilot and evaluation plans"
+      },
+      {
+        "tag": "li",
+        "text": "CQC provider guidance on assessing quality and performance"
+      },
+      {
+        "tag": "h3",
+        "text": "Want more practical insight?"
+      },
+      {
+        "tag": "p",
+        "text": "Join ZIPROH Community to access the full insights library, practical resources and sector updates."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insights.html",
+      "https://www.cqc.org.uk/about-us/how-we-involve-you/consultations/give-your-views-draft-sector-specific-assessment-frameworks",
+      "https://www.cqc.org.uk/about-us/how-we-involve-you/consultations/initial-response-public-consultation-better-regulation-better-care",
+      "https://www.cqc.org.uk/about-us/improving-how-we-work/0626-update",
+      "https://www.cqc.org.uk/guidance-regulation/providers/assessment/assessing-quality-and-performance",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "class": "rounded-img mb-4 w-100",
+        "style": "border-radius:var(--z-radius);aspect-ratio:335/160;object-fit:cover",
+        "src": "assets/img/insight-cqc-next-inspection-framework.jpg",
+        "alt": "Two adult social care managers review a folder together in a care service office.",
+        "width": "1024",
+        "height": "458"
+      }
+    ]
+  },
+  "digital-oversight": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "p",
+        "text": "Back to Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "Digital Oversight: Seeing Risk Earlier"
+      },
+      {
+        "tag": "p",
+        "text": "How connected information helps leaders spot emerging risk sooner and act with confidence."
+      },
+      {
+        "tag": "p",
+        "text": "Most providers hold the information they need to see risk early. The difficulty is that it sits in different places: rotas, training records, care plans, incident logs and audit trackers."
+      },
+      {
+        "tag": "h3",
+        "text": "Connect before you collect"
+      },
+      {
+        "tag": "p",
+        "text": "Before adding new tools, map which questions leaders need answered each week and where that information lives. Connecting existing data often gives more value than gathering more."
+      },
+      {
+        "tag": "h3",
+        "text": "Design for the people using it"
+      },
+      {
+        "tag": "p",
+        "text": "Systems succeed when frontline teams find them quicker than the alternative. Involving staff in workflow design keeps records accurate and trusted."
+      },
+      {
+        "tag": "h3",
+        "text": "Turn visibility into action"
+      },
+      {
+        "tag": "p",
+        "text": "Dashboards are only useful when someone owns the response. Agree thresholds, owners and escalation routes so that earlier visibility leads to earlier action."
+      },
+      {
+        "tag": "h3",
+        "text": "Want more practical insight?"
+      },
+      {
+        "tag": "p",
+        "text": "Join ZIPROH Community to access the full insights library, practical resources and sector updates."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insights.html",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "class": "rounded-img mb-4 w-100",
+        "style": "border-radius:var(--z-radius);aspect-ratio:335/160;object-fit:cover",
+        "src": "assets/img/insight-2.jpg",
+        "alt": "",
+        "width": "335",
+        "height": "160"
+      }
+    ]
+  },
+  "governance-that-enables-care": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "p",
+        "text": "Back to Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "Governance That Enables Care"
+      },
+      {
+        "tag": "p",
+        "text": "How good governance makes responsibility, learning and accountability visible across a service."
+      },
+      {
+        "tag": "p",
+        "text": "Governance is sometimes seen as paperwork that sits above the service. At its best it is how leaders make responsibility, learning and accountability visible."
+      },
+      {
+        "tag": "h3",
+        "text": "Clarify who owns what"
+      },
+      {
+        "tag": "p",
+        "text": "Clear roles and decision routes help issues reach the right person quickly. Ambiguity about ownership is one of the most common root causes of repeated problems."
+      },
+      {
+        "tag": "h3",
+        "text": "Make learning routine"
+      },
+      {
+        "tag": "p",
+        "text": "Meetings and audits earn their place when they lead to action. Tracking actions to completion and testing impact turns governance into improvement."
+      },
+      {
+        "tag": "h3",
+        "text": "Keep it proportionate"
+      },
+      {
+        "tag": "p",
+        "text": "Governance should match the size and risk of the service. Simple, well-used systems outperform complex ones that nobody has time to maintain."
+      },
+      {
+        "tag": "h3",
+        "text": "Want more practical insight?"
+      },
+      {
+        "tag": "p",
+        "text": "Join ZIPROH Community to access the full insights library, practical resources and sector updates."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insights.html",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "class": "rounded-img mb-4 w-100",
+        "style": "border-radius:var(--z-radius);aspect-ratio:335/160;object-fit:cover",
+        "src": "assets/img/case-2.jpg",
+        "alt": "",
+        "width": "335",
+        "height": "160"
+      }
+    ]
+  },
+  "leading-improvement-that-lasts": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "p",
+        "text": "Back to Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "Leading Improvement That Lasts"
+      },
+      {
+        "tag": "p",
+        "text": "Why sustained improvement depends on leaders who own the change, not just the plan."
+      },
+      {
+        "tag": "p",
+        "text": "Improvement plans are easy to write and hard to sustain. What separates plans that stick from those that fade is rarely the quality of the document; it is whether leaders own the change."
+      },
+      {
+        "tag": "h3",
+        "text": "Own the why"
+      },
+      {
+        "tag": "p",
+        "text": "Teams follow leaders who can explain why a change matters to the people receiving care. Clear purpose helps people through the inevitable difficult weeks."
+      },
+      {
+        "tag": "h3",
+        "text": "Coach before you criticise"
+      },
+      {
+        "tag": "p",
+        "text": "Constructive challenge works best alongside practical support. Leaders who coach build capability and avoid the dependency that comes from being told what to do."
+      },
+      {
+        "tag": "h3",
+        "text": "Check that it is embedded"
+      },
+      {
+        "tag": "p",
+        "text": "Revisit improvements after the pressure has passed. Spot checks, supervision conversations and audit trends show whether practice has genuinely changed."
+      },
+      {
+        "tag": "h3",
+        "text": "Want more practical insight?"
+      },
+      {
+        "tag": "p",
+        "text": "Join ZIPROH Community to access the full insights library, practical resources and sector updates."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insights.html",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "class": "rounded-img mb-4 w-100",
+        "style": "border-radius:var(--z-radius);aspect-ratio:335/160;object-fit:cover",
+        "src": "assets/img/insight-3.jpg",
+        "alt": "",
+        "width": "335",
+        "height": "160"
+      }
+    ]
+  },
+  "learning-from-practice": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "p",
+        "text": "Back to Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "Learning from Practice: Turning Findings into Action"
+      },
+      {
+        "tag": "p",
+        "text": "What provider turnaround work teaches us about moving from findings to embedded change."
+      },
+      {
+        "tag": "p",
+        "text": "Findings from audits, inspections and incidents only matter if they change practice. Turnaround work shows that the gap between a finding and embedded change is where most improvement efforts stall."
+      },
+      {
+        "tag": "h3",
+        "text": "Agree deliverables and owners"
+      },
+      {
+        "tag": "p",
+        "text": "Every finding needs a named owner, a clear outcome and a timescale. Without them, actions drift."
+      },
+      {
+        "tag": "h3",
+        "text": "Test whether change is real"
+      },
+      {
+        "tag": "p",
+        "text": "Evidence that a document exists is not evidence that practice has changed. Observation, feedback and audit trends show what is actually happening."
+      },
+      {
+        "tag": "h3",
+        "text": "Leave capability behind"
+      },
+      {
+        "tag": "p",
+        "text": "The aim of any support is a provider that can continue improving alone. Involving your own people throughout keeps confidence and capability in the service."
+      },
+      {
+        "tag": "h3",
+        "text": "Want more practical insight?"
+      },
+      {
+        "tag": "p",
+        "text": "Join ZIPROH Community to access the full insights library, practical resources and sector updates."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insights.html",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "class": "rounded-img mb-4 w-100",
+        "style": "border-radius:var(--z-radius);aspect-ratio:335/160;object-fit:cover",
+        "src": "assets/img/insight-6.jpg",
+        "alt": "",
+        "width": "335",
+        "height": "160"
+      }
+    ]
+  },
+  "missed-call-7am": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "p",
+        "text": "Back to Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "A missed call at 7 a.m.: Who notices, who acts and what gets recorded?"
+      },
+      {
+        "tag": "p",
+        "text": "A missed homecare visit tests the whole service. Follow a fictional early-morning call and see what managers can learn from how it was picked up, covered and reviewed."
+      },
+      {
+        "tag": "p",
+        "text": "It’s just after 7 a.m. and the system shows no check-in for Mr Patel’s first visit of the day. He lives alone and relies on support to get up safely. The person on call has to find out whether the worker is delayed, whether Mr Patel is safe and how quickly cover can reach him. This fictional example shows what a back-up plan needs to make clear."
+      },
+      {
+        "tag": "h3",
+        "text": "Make the first decision easy"
+      },
+      {
+        "tag": "p",
+        "text": "Who checks an alert before the office opens? Who contacts the worker and the person receiving care? Which arrangements apply if there is no answer? The on-call lead should be able to find these details quickly, including the individual’s agreed back-up plan and how to escalate if they are concerned for the person’s welfare."
+      },
+      {
+        "tag": "p",
+        "text": "NICE homecare guidance for older people recommends putting in place a back-up plan for missed or late visits. It also recommends making clear in each person’s risk assessment what should happen if a visit is missed. The response should reflect the person’s circumstances and what the visit is needed for."
+      },
+      {
+        "tag": "h3",
+        "text": "Record the response while it is happening"
+      },
+      {
+        "tag": "p",
+        "text": "For Mr Patel, a useful record would show when the alert was seen, who tried to reach him and the care worker, what was known about his welfare, who arranged cover and when the replacement worker arrived. It would also note who was informed and any further action. Once cover is arranged, the manager still needs confirmation that the visit took place and the person’s immediate needs were met."
+      },
+      {
+        "tag": "h3",
+        "text": "Check the pattern across a week of visits"
+      },
+      {
+        "tag": "p",
+        "text": "One missed check-in might turn out to be a recording problem. Three alerts on the same early shift could point to a gap in cover, an unrealistic journey time or a handover problem. Compare the rota with actual arrival records, the on-call log and what people receiving care say. Include late visits and resolved alerts so you can see where staff regularly have to intervene."
+      },
+      {
+        "tag": "p",
+        "text": "Where appropriate, review the incident under your safeguarding, reporting and notification procedures. The outcome for the person and the circumstances of the incident should inform that decision."
+      },
+      {
+        "tag": "h3",
+        "text": "Run a short test with the on-call team"
+      },
+      {
+        "tag": "p",
+        "text": "Choose a visit that would be difficult to cover at short notice. Ask the on-call worker to find the back-up plan and talk through who they would contact first and how they would confirm cover. If the information is hard to find at a desk during the day, fix it before someone needs it at 7 a.m."
+      },
+      {
+        "tag": "h3",
+        "text": "Sources and further reading"
+      },
+      {
+        "tag": "li",
+        "text": "NICE homecare recommendations including missed and late visits"
+      },
+      {
+        "tag": "li",
+        "text": "CQC guidance on Regulation 17 and good governance"
+      },
+      {
+        "tag": "h3",
+        "text": "Want more practical insight?"
+      },
+      {
+        "tag": "p",
+        "text": "Join ZIPROH Community to access the full insights library, practical resources and sector updates."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insights.html",
+      "https://www.nice.org.uk/guidance/ng21/chapter/Recommendations",
+      "https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/health-social-care-act/regulation-17",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "class": "rounded-img mb-4 w-100",
+        "style": "border-radius:var(--z-radius);aspect-ratio:335/160;object-fit:cover",
+        "src": "assets/img/insight-missed-call-7am.jpg",
+        "alt": "A homecare worker approaches a brick terraced house in the early morning.",
+        "width": "1024",
+        "height": "504"
+      }
+    ]
+  },
+  "paper-to-digital-care-records": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "p",
+        "text": "Back to Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "From paper to digital care records without losing what matters"
+      },
+      {
+        "tag": "p",
+        "text": "A practical guide for care providers moving to digital records. Learn what to check before transferring care plans, how to support staff and how to test the system on a real shift."
+      },
+      {
+        "tag": "p",
+        "text": "A care worker is about to cover a visit. The person’s support needs changed yesterday, and the worker needs to find the latest instructions before going in. If the paper folder and the app tell them different things, the service has a problem. Use situations like this to plan the move to digital records and test whether it makes care safer and easier to deliver."
+      },
+      {
+        "tag": "h3",
+        "text": "Start with the information staff need on shift"
+      },
+      {
+        "tag": "p",
+        "text": "Ask care workers and coordinators to show you what they use today. Which details are hard to find? Where are staff recording the same information twice? Use an everyday task, such as finding an updated moving and handling plan, when trying out a system. Include staff with different levels of digital confidence and ask people receiving care what matters to them about how their information is used."
+      },
+      {
+        "tag": "p",
+        "text": "CQC’s guidance links good record keeping to Regulation 17. Records need to be accurate, complete and up to date in either format. When CQC looks at records, it considers what they contain, how staff use them and how the information is kept secure."
+      },
+      {
+        "tag": "h3",
+        "text": "Check the records as you move them"
+      },
+      {
+        "tag": "p",
+        "text": "Decide which information the team needs in the active digital record and which historical records need to be retained securely and remain accessible. Compare transferred records with the originals and resolve any conflicting instructions. Prioritise details where an error could affect someone’s care, such as allergies or how staff should support a transfer."
+      },
+      {
+        "tag": "p",
+        "text": "If both systems are in use temporarily, tell staff where to find the current version of each record, where to enter updates and who checks those updates have reached the right people. Give someone responsibility for resolving discrepancies before each stage goes live."
+      },
+      {
+        "tag": "h3",
+        "text": "Rehearse a shift before widening the rollout"
+      },
+      {
+        "tag": "p",
+        "text": "Start with one team or a small group of records. Ask staff to practise the tasks they will do on shift using training records. Can they find a changed instruction, record what happened and alert the right person when something needs follow-up? Include an evening or weekend scenario so the on-call team can test what they need too."
+      },
+      {
+        "tag": "p",
+        "text": "Practise what happens when a device runs out of battery or the system is unavailable. Agree how staff will reach essential information securely, record care while the system is down and reconcile those entries when access returns."
+      },
+      {
+        "tag": "h3",
+        "text": "Measure what improved for staff and people"
+      },
+      {
+        "tag": "p",
+        "text": "Before rolling out further, sample recent visits or shifts. Can staff find current plans quickly? Are changes reaching the next worker? Are there fewer duplicate or incomplete entries? Use what you learn to adjust the process before the next team switches over. Getting everyone logged in is a milestone. The result that matters is whether staff can find and use the right information when someone needs care."
+      },
+      {
+        "tag": "h3",
+        "text": "Sources and further reading"
+      },
+      {
+        "tag": "li",
+        "text": "CQC guidance on good digital social care records"
+      },
+      {
+        "tag": "li",
+        "text": "DHSC guidance on choosing and implementing digital social care records"
+      },
+      {
+        "tag": "h3",
+        "text": "Want more practical insight?"
+      },
+      {
+        "tag": "p",
+        "text": "Join ZIPROH Community to access the full insights library, practical resources and sector updates."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insights.html",
+      "https://www.cqc.org.uk/guidance-providers/adult-social-care/digital-record-systems-adult-social-care-services/what-good-records-look-like",
+      "https://www.gov.uk/guidance/digital-social-care-records-choosing-and-implementing-solutions",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "class": "rounded-img mb-4 w-100",
+        "style": "border-radius:var(--z-radius);aspect-ratio:335/160;object-fit:cover",
+        "src": "assets/img/insight-paper-to-digital-care-records.jpg",
+        "alt": "Two care colleagues compare a paper care folder with a tablet in a care service office.",
+        "width": "1440",
+        "height": "700"
+      }
+    ]
+  },
+  "preparing-for-inspection": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "p",
+        "text": "Back to Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "Preparing for Inspection: Beyond Compliance"
+      },
+      {
+        "tag": "p",
+        "text": "How provider leaders can turn inspection readiness into a continuous approach to quality, evidence and improvement."
+      },
+      {
+        "tag": "p",
+        "text": "Inspection readiness is often treated as an event: a flurry of audits, document checks and reminders in the weeks before a visit. Providers who feel most confident treat it differently. They see readiness as the by-product of ordinary good management."
+      },
+      {
+        "tag": "h3",
+        "text": "Start with the real position"
+      },
+      {
+        "tag": "p",
+        "text": "Leaders who know their true position do not need to wait for a regulator to reveal it. Triangulating records, observed practice and feedback from people using the service shows where the gaps are before anyone else does."
+      },
+      {
+        "tag": "h3",
+        "text": "Make evidence part of the day job"
+      },
+      {
+        "tag": "p",
+        "text": "Evidence is strongest when it is generated by normal governance—supervision, audits, learning from incidents and action tracking—rather than assembled afterwards. Clear owners and review points keep it current."
+      },
+      {
+        "tag": "h3",
+        "text": "Keep improvement visible"
+      },
+      {
+        "tag": "p",
+        "text": "A good inspection narrative explains what has changed and how you know. Showing that actions are owned, tested and embedded demonstrates a service that learns, whatever the finding on the day."
+      },
+      {
+        "tag": "h3",
+        "text": "Want more practical insight?"
+      },
+      {
+        "tag": "p",
+        "text": "Join ZIPROH Community to access the full insights library, practical resources and sector updates."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insights.html",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "class": "rounded-img mb-4 w-100",
+        "style": "border-radius:var(--z-radius);aspect-ratio:335/160;object-fit:cover",
+        "src": "assets/img/insight-1.jpg",
+        "alt": "",
+        "width": "335",
+        "height": "160"
+      }
+    ]
+  },
+  "state-of-care-governance-meeting": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "p",
+        "text": "Back to Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "What CQC’s State of Care report means for your next governance meeting"
+      },
+      {
+        "tag": "p",
+        "text": "CQC’s latest State of Care report raises questions about leadership in care homes. Use its findings to sharpen the questions you ask at your next quality meeting."
+      },
+      {
+        "tag": "p",
+        "text": "At your next governance meeting, pick one issue that has come up more than once and ask what has improved for the people affected. It could be repeated complaints about rushed mornings or delays in updating care plans after a hospital discharge. The answer tells you whether your action plan is making a difference."
+      },
+      {
+        "tag": "h3",
+        "text": "What the report found"
+      },
+      {
+        "tag": "p",
+        "text": "CQC’s State of Care 2025/26 report, published in October 2026, found that around a third of the care homes it assessed were rated either Requires Improvement or Inadequate for Well-led. CQC highlighted governance, accountability and clarity about who is responsible for what."
+      },
+      {
+        "tag": "p",
+        "text": "The figures describe the care homes CQC assessed. Homecare and supported living leaders can still use the same questions to test their own oversight. Start with an issue your service has already identified, so the discussion leads to a decision you can follow up."
+      },
+      {
+        "tag": "h3",
+        "text": "Who is responsible for making the change"
+      },
+      {
+        "tag": "p",
+        "text": "Give the issue to someone with the authority to act. If the problem is late care plan reviews after discharge, agree who receives the discharge information, who updates the plan and who checks staff have seen it. Decide who takes over when the usual lead is away."
+      },
+      {
+        "tag": "h3",
+        "text": "How will we know the action worked"
+      },
+      {
+        "tag": "p",
+        "text": "Suppose an audit found staff were still using old instructions after people came home from hospital. At the next meeting, bring a small sample of recent discharges. Compare the time the discharge information arrived, the time the plan was updated and the first visit record. Ask whether the person received the support they expected. That will tell you more than the date the action was marked complete."
+      },
+      {
+        "tag": "h3",
+        "text": "Which issues need to come back to the next meeting"
+      },
+      {
+        "tag": "p",
+        "text": "Keep an issue open when there’s too little evidence to judge the result or when the same problem continues. Agree a follow-up date and what to review. Under Regulation 17, providers need systems that monitor and improve quality and safety, manage risk and act on feedback. A clear decision and a later check give you a record of how those systems are working."
+      },
+      {
+        "tag": "p",
+        "text": "Try ending the meeting with one question: if someone receiving care asked what had changed, what would we tell them?"
+      },
+      {
+        "tag": "h3",
+        "text": "Sources and further reading"
+      },
+      {
+        "tag": "li",
+        "text": "CQC State of Care 2025/26 adult social care findings"
+      },
+      {
+        "tag": "li",
+        "text": "CQC guidance on Regulation 17 and good governance"
+      },
+      {
+        "tag": "h3",
+        "text": "Want more practical insight?"
+      },
+      {
+        "tag": "p",
+        "text": "Join ZIPROH Community to access the full insights library, practical resources and sector updates."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insights.html",
+      "https://www.cqc.org.uk/publications/major-report/state-care/2025-2026/asc",
+      "https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/health-social-care-act/regulation-17",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "class": "rounded-img mb-4 w-100",
+        "style": "border-radius:var(--z-radius);aspect-ratio:335/160;object-fit:cover",
+        "src": "assets/img/insight-state-of-care-governance-meeting.jpg",
+        "alt": "Care service leaders discuss quality findings around a table in a care home office.",
+        "width": "1024",
+        "height": "504"
+      }
+    ]
+  },
+  "workforce-confidence-and-competence": {
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Insights"
+      },
+      {
+        "tag": "p",
+        "text": "Back to Insights"
+      },
+      {
+        "tag": "h2",
+        "text": "Workforce Confidence and Competence"
+      },
+      {
+        "tag": "p",
+        "text": "Practical ways to build staff capability that shows up in everyday practice."
+      },
+      {
+        "tag": "p",
+        "text": "Training records show what has been completed. They do not always show whether people are confident and competent in the moment that matters."
+      },
+      {
+        "tag": "h3",
+        "text": "Link learning to practice"
+      },
+      {
+        "tag": "p",
+        "text": "Short, focused learning tied to real situations is more likely to change behaviour than long, generic courses. Follow-up in supervision helps it stick."
+      },
+      {
+        "tag": "h3",
+        "text": "Observe and give feedback"
+      },
+      {
+        "tag": "p",
+        "text": "Competence is best assessed in the workplace. Structured observation and honest feedback build confidence and surface support needs early."
+      },
+      {
+        "tag": "h3",
+        "text": "Support the people who lead"
+      },
+      {
+        "tag": "p",
+        "text": "Managers set the tone for learning. Investing in their coaching skills multiplies the benefit across the whole team."
+      },
+      {
+        "tag": "h3",
+        "text": "Want more practical insight?"
+      },
+      {
+        "tag": "p",
+        "text": "Join ZIPROH Community to access the full insights library, practical resources and sector updates."
+      },
+      {
+        "tag": "h2",
+        "text": "Talk to us about where your organisation stands today"
+      },
+      {
+        "tag": "p",
+        "text": "Start with an honest, evidence-led conversation about quality, compliance, leadership and digital oversight"
+      }
+    ],
+    "links": [
+      "insights.html",
+      "join-community.html",
+      "contact.html"
+    ],
+    "images": [
+      {
+        "class": "rounded-img mb-4 w-100",
+        "style": "border-radius:var(--z-radius);aspect-ratio:335/160;object-fit:cover",
+        "src": "assets/img/insight-4.jpg",
+        "alt": "",
+        "width": "335",
+        "height": "160"
+      }
+    ]
+  }
+}

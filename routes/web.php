@@ -35,12 +35,14 @@ Route::get('/case-studies/{slug}', [CaseStudyController::class, 'show'])
 
 Route::get('/insights', [InsightsController::class, 'index'])->name('insights.index');
 Route::get('/insights/{slug}', [InsightsController::class, 'show'])
-    ->whereIn('slug', ['ai-care-notes', 'blank-medicines-entries', 'care-plan-first-visit', 'cqc-next-inspection-framework', 'digital-oversight', 'governance-that-enables-care', 'leading-improvement-that-lasts', 'learning-from-practice', 'missed-call-7am', 'paper-to-digital-care-records', 'preparing-for-inspection', 'state-of-care-governance-meeting', 'workforce-confidence-and-competence'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
     ->name('insights.show');
 
 Route::redirect('/index.html', '/', 301);
 Route::redirect('/case-studies.html', '/case-studies', 301);
 Route::redirect('/insights.html', '/insights', 301);
+Route::get('/insight-{slug}.html', [InsightsController::class, 'legacy'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('insights.legacy');
 Route::redirect('/about.html', '/about', 301);
 Route::redirect('/the-ziproh-way.html', '/the-ziproh-way', 301);
 Route::redirect('/our-roadmap.html', '/our-roadmap', 301);
@@ -65,18 +67,5 @@ Route::redirect('/case-study-cqc-registration.html', '/case-studies/cqc-registra
 Route::redirect('/case-study-inspection-readiness.html', '/case-studies/inspection-readiness', 301);
 Route::redirect('/case-study-safeguarding-assurance.html', '/case-studies/safeguarding-assurance', 301);
 Route::redirect('/case-study-service-turnaround.html', '/case-studies/service-turnaround', 301);
-Route::redirect('/insight-ai-care-notes.html', '/insights/ai-care-notes', 301);
-Route::redirect('/insight-blank-medicines-entries.html', '/insights/blank-medicines-entries', 301);
-Route::redirect('/insight-care-plan-first-visit.html', '/insights/care-plan-first-visit', 301);
-Route::redirect('/insight-cqc-next-inspection-framework.html', '/insights/cqc-next-inspection-framework', 301);
-Route::redirect('/insight-digital-oversight.html', '/insights/digital-oversight', 301);
-Route::redirect('/insight-governance-that-enables-care.html', '/insights/governance-that-enables-care', 301);
-Route::redirect('/insight-leading-improvement-that-lasts.html', '/insights/leading-improvement-that-lasts', 301);
-Route::redirect('/insight-learning-from-practice.html', '/insights/learning-from-practice', 301);
-Route::redirect('/insight-missed-call-7am.html', '/insights/missed-call-7am', 301);
-Route::redirect('/insight-paper-to-digital-care-records.html', '/insights/paper-to-digital-care-records', 301);
-Route::redirect('/insight-preparing-for-inspection.html', '/insights/preparing-for-inspection', 301);
-Route::redirect('/insight-state-of-care-governance-meeting.html', '/insights/state-of-care-governance-meeting', 301);
-Route::redirect('/insight-workforce-confidence-and-competence.html', '/insights/workforce-confidence-and-competence', 301);
 
 Route::fallback(fn () => response()->view('front.404', [], 404));
