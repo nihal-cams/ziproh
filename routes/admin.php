@@ -1,10 +1,26 @@
 <?php
 
+use App\Http\Controllers\Admin\HomeController;
+use App\Http\Controllers\Admin\AboutController;
+use App\Http\Controllers\Admin\HomeHeroSlideController;
+use App\Http\Controllers\Admin\HomeProviderCardController;
+use App\Http\Controllers\Admin\HomeClarityItemController;
+use App\Http\Controllers\Admin\HomeSupportItemController;
+use App\Http\Controllers\Admin\HomeOfferCardController;
+use App\Http\Controllers\Admin\HomeCaseStudyController;
+use App\Http\Controllers\Admin\AboutValueController;
+use App\Http\Controllers\Admin\AboutBringItemController;
+use App\Http\Controllers\Admin\AboutWorkingPrincipleController;
+use App\Http\Controllers\Admin\AboutAccreditationController;
+use App\Http\Controllers\Admin\AboutSocialInitiativeController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\AcademyCourseController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InsightArticleController;
 use App\Http\Controllers\Admin\InsightCategoryController;
+use App\Http\Controllers\Admin\CaseStudyController;
+use App\Http\Controllers\Admin\CaseStudiesController;
 use App\Http\Controllers\Admin\InsightsController;
 use App\Http\Controllers\Admin\OfferCardController;
 use App\Http\Controllers\Admin\OfferController;
@@ -27,6 +43,47 @@ Route::middleware('guest')->group(function () {
 
 // ✅ PROTECTED ROUTES (auth middleware)
 Route::middleware('auth')->group(function () {
+    Route::get('/home', [HomeController::class, 'edit'])->name('home.edit');
+    Route::put('/home', [HomeController::class, 'update'])->name('home.update');
+    Route::get('/about', [AboutController::class, 'edit'])->name('about.edit');
+    Route::put('/about', [AboutController::class, 'update'])->name('about.update');
+    Route::put('/home/slides/reorder', [HomeHeroSlideController::class, 'reorder'])->name('home.slides.reorder');
+    Route::patch('/home/slides/{record}/toggle', [HomeHeroSlideController::class, 'toggle'])->name('home.slides.toggle');
+    Route::resource('/home/slides', HomeHeroSlideController::class)->parameters(['slides' => 'record'])->except(['show'])->names('home.slides');
+    Route::put('/home/provider-cards/reorder', [HomeProviderCardController::class, 'reorder'])->name('home.provider-cards.reorder');
+    Route::patch('/home/provider-cards/{record}/toggle', [HomeProviderCardController::class, 'toggle'])->name('home.provider-cards.toggle');
+    Route::resource('/home/provider-cards', HomeProviderCardController::class)->parameters(['provider-cards' => 'record'])->except(['show'])->names('home.provider-cards');
+    Route::put('/home/clarity-items/reorder', [HomeClarityItemController::class, 'reorder'])->name('home.clarity-items.reorder');
+    Route::patch('/home/clarity-items/{record}/toggle', [HomeClarityItemController::class, 'toggle'])->name('home.clarity-items.toggle');
+    Route::resource('/home/clarity-items', HomeClarityItemController::class)->parameters(['clarity-items' => 'record'])->except(['show'])->names('home.clarity-items');
+    Route::put('/home/support-items/reorder', [HomeSupportItemController::class, 'reorder'])->name('home.support-items.reorder');
+    Route::patch('/home/support-items/{record}/toggle', [HomeSupportItemController::class, 'toggle'])->name('home.support-items.toggle');
+    Route::resource('/home/support-items', HomeSupportItemController::class)->parameters(['support-items' => 'record'])->except(['show'])->names('home.support-items');
+    Route::put('/home/offer-cards/reorder', [HomeOfferCardController::class, 'reorder'])->name('home.offer-cards.reorder');
+    Route::patch('/home/offer-cards/{record}/toggle', [HomeOfferCardController::class, 'toggle'])->name('home.offer-cards.toggle');
+    Route::resource('/home/offer-cards', HomeOfferCardController::class)->parameters(['offer-cards' => 'record'])->except(['show'])->names('home.offer-cards');
+    Route::put('/home/case-studies/reorder', [HomeCaseStudyController::class, 'reorder'])->name('home.case-studies.reorder');
+    Route::patch('/home/case-studies/{record}/toggle', [HomeCaseStudyController::class, 'toggle'])->name('home.case-studies.toggle');
+    Route::resource('/home/case-studies', HomeCaseStudyController::class)->parameters(['case-studies' => 'record'])->except(['show'])->names('home.case-studies');
+    Route::put('/about/values/reorder', [AboutValueController::class, 'reorder'])->name('about.values.reorder');
+    Route::patch('/about/values/{record}/toggle', [AboutValueController::class, 'toggle'])->name('about.values.toggle');
+    Route::resource('/about/values', AboutValueController::class)->parameters(['values' => 'record'])->except(['show'])->names('about.values');
+    Route::put('/about/bring-items/reorder', [AboutBringItemController::class, 'reorder'])->name('about.bring-items.reorder');
+    Route::patch('/about/bring-items/{record}/toggle', [AboutBringItemController::class, 'toggle'])->name('about.bring-items.toggle');
+    Route::resource('/about/bring-items', AboutBringItemController::class)->parameters(['bring-items' => 'record'])->except(['show'])->names('about.bring-items');
+    Route::put('/about/working-principles/reorder', [AboutWorkingPrincipleController::class, 'reorder'])->name('about.working-principles.reorder');
+    Route::patch('/about/working-principles/{record}/toggle', [AboutWorkingPrincipleController::class, 'toggle'])->name('about.working-principles.toggle');
+    Route::resource('/about/working-principles', AboutWorkingPrincipleController::class)->parameters(['working-principles' => 'record'])->except(['show'])->names('about.working-principles');
+    Route::put('/about/accreditations/reorder', [AboutAccreditationController::class, 'reorder'])->name('about.accreditations.reorder');
+    Route::patch('/about/accreditations/{record}/toggle', [AboutAccreditationController::class, 'toggle'])->name('about.accreditations.toggle');
+    Route::resource('/about/accreditations', AboutAccreditationController::class)->parameters(['accreditations' => 'record'])->except(['show'])->names('about.accreditations');
+    Route::put('/about/social-initiatives/reorder', [AboutSocialInitiativeController::class, 'reorder'])->name('about.social-initiatives.reorder');
+    Route::patch('/about/social-initiatives/{record}/toggle', [AboutSocialInitiativeController::class, 'toggle'])->name('about.social-initiatives.toggle');
+    Route::resource('/about/social-initiatives', AboutSocialInitiativeController::class)->parameters(['social-initiatives' => 'record'])->except(['show'])->names('about.social-initiatives');
+    Route::put('/testimonials/reorder', [TestimonialController::class, 'reorder'])->name('testimonials.reorder');
+    Route::patch('/testimonials/{record}/toggle', [TestimonialController::class, 'toggle'])->name('testimonials.toggle');
+    Route::resource('/testimonials', TestimonialController::class)->parameters(['testimonials' => 'record'])->except(['show'])->names('testimonials');
+
     // Logout route
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
     // Dashboard
@@ -85,6 +142,12 @@ Route::middleware('auth')->group(function () {
         Route::delete('/{record}', 'destroy')->name('destroy');
         Route::patch('/{record}/toggle', 'toggle')->name('toggle');
     });
+
+    Route::get('/case-studies', [CaseStudiesController::class, 'edit'])->name('case-studies.edit');
+    Route::put('/case-studies', [CaseStudiesController::class, 'update'])->name('case-studies.update');
+    Route::put('/case-studies/studies/reorder', [CaseStudyController::class, 'reorder'])->name('case-studies.studies.reorder');
+    Route::resource('/case-studies/studies', CaseStudyController::class)->except('show')->names('case-studies.studies');
+    Route::patch('/case-studies/studies/{study}/toggle', [CaseStudyController::class, 'toggle'])->name('case-studies.studies.toggle');
 
     Route::get('/insights', [InsightsController::class, 'edit'])->name('insights.edit');
     Route::put('/insights', [InsightsController::class, 'update'])->name('insights.update');

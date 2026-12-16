@@ -27,6 +27,9 @@ class DatabaseSeeder extends Seeder
             RoadmapSeeder::class,
             OfferServicesSeeder::class,
             InsightsSeeder::class,
+            CaseStudySeeder::class,
+            HomeSeeder::class,
+            AboutSeeder::class,
         ]);
     }
 }

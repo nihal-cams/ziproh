@@ -276,3 +276,15 @@
     object-fit: cover;
     border-radius: 7px;
 }
+
+/* White transparent icons need the same blue contrast as form previews. */
+.listing-page .cms-icon-thumbnail {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    padding: 5px;
+    object-fit: contain;
+    border: 1px solid var(--listing-line);
+    border-radius: 6px;
+    background: #174b86;
+}

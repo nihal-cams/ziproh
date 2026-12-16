@@ -32,7 +32,7 @@
     @include('partials.front.footer')
     <script src="{{ asset('assets/vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/js/config.js') }}"></script>
-    <script src="{{ asset('assets/js/main.js') }}"></script>
+    <script src="{{ asset('assets/js/main.js') }}?v={{ filemtime(public_path('assets/js/main.js')) }}"></script>
     <script src="{{ asset('assets/js/forms.js') }}"></script>
     <script src="{{ asset('assets/js/careers.js') }}"></script>
     @stack('scripts')

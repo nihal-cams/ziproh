@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
+use App\Models\AboutPage;
 use App\Models\OfferPage;
 use App\Models\PageSeo;
 use App\Models\RoadmapPage;
 use App\Models\ServicePage;
+use App\Models\Testimonial;
 use App\Models\ZiprohWayPage;
 use Illuminate\View\View;
 
@@ -38,6 +40,22 @@ class PageController extends Controller
     public function show(string $page): View
     {
         abort_unless(isset(self::PAGES[$page]), 404);
+
+        if ($page === 'about') {
+            $page = AboutPage::where('page_key', 'about')->with([
+                'seo',
+                'values' => fn ($query) => $query->where('is_enabled', true),
+                'bringItems' => fn ($query) => $query->where('is_enabled', true),
+                'workingPrinciples' => fn ($query) => $query->where('is_enabled', true),
+                'accreditations' => fn ($query) => $query->where('is_enabled', true),
+                'socialInitiatives' => fn ($query) => $query->where('is_enabled', true),
+            ])->firstOrFail();
+            abort_unless($page->is_published, 404);
+            $seo = $page->seo;
+            $testimonials = Testimonial::where('is_enabled', true)->orderBy('display_order')->orderBy('id')->get();
+
+            return view('front.pages.about', compact('page', 'seo', 'testimonials'));
+        }
 
         if ($page === 'the-ziproh-way') {
             $way = ZiprohWayPage::query()->where('page_key', $page)->with([

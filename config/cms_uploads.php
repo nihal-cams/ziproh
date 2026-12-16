@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'case_study' => ['width' => 682, 'height' => 362, 'max_kb' => 200, 'mode' => 'exact'],
+    'case_hero' => ['width' => 1920, 'height' => 480, 'max_kb' => 250, 'mode' => 'exact'],
     'insights_article' => ['width' => 1440, 'height' => 700, 'max_kb' => 500, 'mode' => 'exact'],
     'hero' => ['width' => 1920, 'height' => 480, 'max_kb' => 200, 'mode' => 'exact'],
     'og' => ['width' => 1200, 'height' => 630, 'max_kb' => 200, 'mode' => 'exact'],

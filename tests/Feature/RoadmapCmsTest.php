@@ -88,6 +88,7 @@ class RoadmapCmsTest extends TestCase
             ->assertSee('name="keywords" content="care, roadmap"', false);
         $this->assertSame($waySeo, PageSeo::where('page_key', 'the-ziproh-way')->first()->toArray());
         $this->get(route('way.index'))->assertOk()->assertDontSee('<title>Roadmap SEO</title>', false);
+        $this->seed(\Database\Seeders\HomeSeeder::class);
         $this->get(route('home.index'))->assertOk()->assertDontSee('Roadmap social');
     }
 

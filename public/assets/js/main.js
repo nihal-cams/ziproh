@@ -133,20 +133,21 @@
   /* case-study summaries: open the card named in the URL hash */
   function openCaseFromHash() {
     var h = location.hash; if (!h || h.indexOf("#case-") !== 0) return;
-    var col = $(h); if (!col) return;
+    var col = document.getElementById(h.slice(1)); if (!col) return;
     var panel = $(".collapse", col);
     if (panel && window.bootstrap) { window.bootstrap.Collapse.getOrCreateInstance(panel, { toggle: false }).show(); }
     setTimeout(function () { col.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150);
   }
-  openCaseFromHash(); window.addEventListener("hashchange", openCaseFromHash);
 
   /* keep the toggle button state in sync with Bootstrap collapse */
   $$(".case-toggle").forEach(function (btn) {
     var label = $("span", btn), target = $(btn.getAttribute("data-bs-target"));
     if (!target) return;
-    target.addEventListener("show.bs.collapse", function () { if (label) label.textContent = "Collapse Summary"; });
-    target.addEventListener("hide.bs.collapse", function () { if (label) label.textContent = "Expand Summary"; });
+    target.addEventListener("show.bs.collapse", function () { if (label) label.textContent = btn.dataset.collapseLabel || "Collapse Summary"; });
+    target.addEventListener("hide.bs.collapse", function () { if (label) label.textContent = btn.dataset.expandLabel || "Expand Summary"; });
   });
+  openCaseFromHash(); window.addEventListener("hashchange", openCaseFromHash);
+
   /* home hero carousel */
   (function () {
     var root = $("#heroCarousel"); if (!root) return;

@@ -30,7 +30,7 @@ Route::get('/accessibility', [PageController::class, 'show'])->defaults('page', 
 
 Route::get('/case-studies', [CaseStudyController::class, 'index'])->name('case-studies.index');
 Route::get('/case-studies/{slug}', [CaseStudyController::class, 'show'])
-    ->whereIn('slug', ['complex-care-growth', 'cqc-registration', 'inspection-readiness', 'safeguarding-assurance', 'service-turnaround'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
     ->name('case-studies.show');
 
 Route::get('/insights', [InsightsController::class, 'index'])->name('insights.index');
@@ -62,10 +62,7 @@ Route::redirect('/become-associate.html', '/become-associate', 301);
 Route::redirect('/privacy-policy.html', '/privacy-policy', 301);
 Route::redirect('/terms-and-conditions.html', '/terms-and-conditions', 301);
 Route::redirect('/accessibility.html', '/accessibility', 301);
-Route::redirect('/case-study-complex-care-growth.html', '/case-studies/complex-care-growth', 301);
-Route::redirect('/case-study-cqc-registration.html', '/case-studies/cqc-registration', 301);
-Route::redirect('/case-study-inspection-readiness.html', '/case-studies/inspection-readiness', 301);
-Route::redirect('/case-study-safeguarding-assurance.html', '/case-studies/safeguarding-assurance', 301);
-Route::redirect('/case-study-service-turnaround.html', '/case-studies/service-turnaround', 301);
+Route::get('/case-study-{slug}.html', [CaseStudyController::class, 'legacy'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('case-studies.legacy');
 
 Route::fallback(fn () => response()->view('front.404', [], 404));

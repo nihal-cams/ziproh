@@ -337,6 +337,10 @@
             background: #fff;
         }
 
+        .image-field-preview--icon {
+            background: #174b86;
+        }
+
         .image-field-preview.is-empty {
             background: #f8fafc;
         }
@@ -458,6 +462,9 @@
                     </a>
                 </li>
 
+                <li class="nav-item mt-2"><a href="{{ route('admin.home.edit') }}" class="nav-link {{ request()->routeIs('admin.home.*') ? 'active' : '' }}"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+                <li class="nav-item mt-2"><a href="{{ route('admin.about.edit') }}" class="nav-link {{ request()->routeIs('admin.about.*') ? 'active' : '' }}"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> About</a></li>
+
                 <li class="nav-item mt-2">
                     <a href="{{ route('admin.ziproh-way.edit') }}"
                         class="nav-link {{ request()->routeIs('admin.ziproh-way.*') ? 'active' : '' }}">
@@ -472,6 +479,7 @@
                 </li>
 
                 <li class="nav-item mt-2"><a href="{{ route('admin.offer.edit') }}" class="nav-link {{ request()->routeIs('admin.offer.*') ? 'active' : '' }}"><i class="fas fa-layer-group"></i> The ZIPROH Offer</a></li>
+                <li class="nav-item mt-2"><a href="{{ route('admin.case-studies.edit') }}" class="nav-link {{ request()->routeIs('admin.case-studies.*') ? 'active' : '' }}"><i class="fas fa-briefcase" aria-hidden="true"></i> Case Studies</a></li>
                 <li class="nav-item mt-2"><a href="{{ route('admin.insights.edit') }}" class="nav-link {{ request()->routeIs('admin.insights.*') ? 'active' : '' }}"><i class="fas fa-newspaper" aria-hidden="true"></i> Insights</a></li>
                 @foreach(config('offer_services') as $serviceKey => $definition)
                     <li class="nav-item mt-2"><a href="{{ route('admin.services.edit', $serviceKey) }}" class="nav-link {{ request()->route('pageKey') === $serviceKey || ($serviceKey === 'ziproh-academy' && request()->routeIs('admin.academy.*')) ? 'active' : '' }}"><i class="fas fa-circle-nodes"></i> {{ $definition['title'] }}</a></li>
