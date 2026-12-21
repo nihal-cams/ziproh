@@ -26,9 +26,9 @@
             <button class="nav-caret" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Show Contact Us pages"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
             <ul class="dropdown-menu">
               <li><a class="dropdown-item" href="{{ route('contact.index') }}">Contact Us</a></li>
-              <li><a class="dropdown-item" href="{{ route('contact.community') }}">Join ZIPROH Community</a></li>
+              <li><a class="dropdown-item" href="{{ route('contact.community') }}">Join the ZIPROH Community</a></li>
               <li><a class="dropdown-item" href="{{ route('contact.partner') }}">Partner with ZIPROH</a></li>
-              <li><a class="dropdown-item" href="{{ route('careers.index') }}">Join Us</a></li>
+              <li><a class="dropdown-item" href="{{ route('careers.index') }}">Careers at Ziproh</a></li>
               <li><a class="dropdown-item" href="{{ route('careers.associate') }}">Become a ZIPROH Associate</a></li>
             </ul>
           </li>

@@ -1,0 +1,110 @@
+/* Scoped to the admin login so other authentication forms retain their styles. */
+body.admin-login {
+    background: #f8fafc;
+    color: #202123;
+}
+
+.admin-login .admin-login-panel {
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+}
+
+.admin-login .login-logo {
+    margin-bottom: 28px;
+}
+
+.admin-login .login-logo img {
+    width: min(170px, 55vw);
+}
+
+.admin-login #app .admin-login-card {
+    border-color: #e0e7f2;
+    border-top: 4px solid #1f55f0;
+    border-radius: 14px;
+    box-shadow: 0 12px 36px rgb(31 41 55 / 7%);
+}
+
+.admin-login #app .card-body {
+    padding: clamp(24px, 5vw, 36px);
+}
+
+.admin-login .admin-login-heading {
+    margin-bottom: 28px;
+}
+
+.admin-login .admin-login-eyebrow {
+    color: #1f55f0;
+    font-size: .75rem;
+    font-weight: 750;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+.admin-login h1 {
+    margin: 6px 0 0;
+    font-size: clamp(1.6rem, 4vw, 1.85rem);
+    font-weight: 750;
+    letter-spacing: -.04em;
+}
+
+.admin-login #app .form-label {
+    margin-bottom: 8px;
+    font-size: .9rem;
+}
+
+.admin-login #app .form-control {
+    min-height: 46px;
+    padding: 10px 13px;
+}
+
+.admin-login .form-check {
+    font-size: .9rem;
+    color: #4b5563;
+}
+
+.admin-login .form-check-input:checked {
+    background-color: #1f55f0;
+    border-color: #1f55f0;
+}
+
+.admin-login .form-check-input:focus {
+    border-color: #2e6fff;
+    box-shadow: 0 0 0 3px rgb(46 111 255 / 15%);
+}
+
+.admin-login #app .loginbtn {
+    min-height: 46px;
+}
+
+.admin-login #app .loginbtn:focus-visible,
+.admin-login #app .btn-link:focus-visible {
+    outline: 3px solid rgb(46 111 255 / 35%);
+    outline-offset: 3px;
+}
+
+.admin-login #app .loginbtn:active {
+    background: #1847d1;
+    border-color: #1847d1;
+    color: #fff;
+}
+
+.admin-login .admin-login-recovery {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.admin-login #app .admin-login-recovery .btn-link {
+    padding: 8px;
+    font-size: .88rem;
+    white-space: normal;
+}
+
+.admin-login .admin-login-footer {
+    margin-top: 24px;
+    padding-inline: 12px;
+    color: #687286;
+    font-size: .82rem;
+    line-height: 1.6;
+    text-align: center;
+}

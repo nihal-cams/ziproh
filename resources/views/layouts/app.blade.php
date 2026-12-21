@@ -8,10 +8,8 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    {{--  <title>{{ config('app.name', 'Laravel') }}</title>  --}}
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/emh-fav-32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/emh-fav-16.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+    <title>@yield('title', config('app.name', 'ZIPROH'))</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}">
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">
@@ -45,6 +43,7 @@
             #app .row.mb-0 .btn-link { padding-left: 0; }
         }
     </style>
+    @stack('styles')
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-GH2TGNV28H"></script>
     <script>
@@ -60,7 +59,7 @@
     {{-- @vite(['resources/sass/app.scss', 'resources/js/app.js']) --}}
 </head>
 
-<body>
+<body class="@yield('body_class')">
     <div id="app">
         {{-- <nav class="bg-white shadow-sm navbar navbar-expand-md navbar-light">
             <div class="container">

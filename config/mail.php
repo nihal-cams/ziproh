@@ -38,14 +38,16 @@ return [
     'mailers' => [
 
         'smtp' => [
-            'transport' => 'smtp',
-            'scheme' => env('MAIL_SCHEME'),
+            'transport' => env('MAIL_ENCRYPTION') === 'tls' ? 'authenticated-smtp' : 'smtp',
+            'scheme' => env('MAIL_ENCRYPTION') === 'tls' ? 'smtp' : env('MAIL_SCHEME'),
+            'require_tls' => env('MAIL_ENCRYPTION') === 'tls',
+            'auto_tls' => true,
             'url' => env('MAIL_URL'),
             'host' => env('MAIL_HOST', '127.0.0.1'),
             'port' => env('MAIL_PORT', 2525),
             'username' => env('MAIL_USERNAME'),
             'password' => env('MAIL_PASSWORD'),
-            'timeout' => null,
+            'timeout' => 30,
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 

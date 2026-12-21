@@ -107,27 +107,41 @@
         .admin-content { flex: 1 0 auto; min-width: 0; }
         .admin-footer { margin-top: 28px; padding: 15px 4px 2px; border-top: 1px solid #e6eaf4; color: #687286; font-size: .82rem; text-align: right; }
 
-        .admin-logout-form { margin-left: auto; }
+        .admin-logout-form { margin: 0 0 0 auto; }
         .admin-logout-btn {
             display: inline-flex;
-            min-height: 40px;
+            min-height: 44px;
             align-items: center;
             justify-content: center;
-            gap: 9px;
-            padding: 8px 13px;
-            border: 1px solid #dce3ed;
-            border-radius: 8px;
+            gap: 10px;
+            padding: 5px 15px 5px 5px;
+            border: 1px solid #ccd9f8;
+            border-radius: 10px;
             background: #fff;
-            color: #3f4a5a;
+            color: var(--ziproh-blue-hover);
             font-size: .9rem;
             font-weight: 650;
+            line-height: 1.4;
+            white-space: nowrap;
+            cursor: pointer;
             transition: color .18s ease, background-color .18s ease, border-color .18s ease;
         }
+        .admin-logout-btn > i {
+            display: inline-flex;
+            width: 32px;
+            height: 32px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            background: var(--ziproh-blue-tint);
+            font-size: .95rem;
+        }
         .admin-logout-btn:hover, .admin-logout-btn:focus-visible {
-            border-color: #b8c9f8;
+            border-color: var(--ziproh-blue);
             background: var(--ziproh-blue-tint);
             color: var(--ziproh-blue-hover);
         }
+        .admin-logout-btn:active { background: #dce6fc; }
         .admin-logout-btn:focus-visible { outline: 3px solid rgb(46 111 255 / 22%); outline-offset: 2px; }
 
         .admin-form {
@@ -479,6 +493,12 @@
                 </li>
 
                 <li class="nav-item mt-2"><a href="{{ route('admin.offer.edit') }}" class="nav-link {{ request()->routeIs('admin.offer.*') ? 'active' : '' }}"><i class="fas fa-layer-group"></i> The ZIPROH Offer</a></li>
+                @foreach(['Contact' => ['contact','join-community','partner-with-ziproh'], 'Careers' => ['careers','career-application','become-associate']] as $group => $keys)
+                    <li class="nav-item mt-3 small px-2 text-uppercase">{{ $group }}</li>
+                    @foreach($keys as $key)
+                        <li class="nav-item mt-2"><a href="{{ route('admin.contact-pages.edit',$key) }}" class="nav-link {{ (request()->route('pageKey') ?? request()->route('type')) === $key ? 'active' : '' }}"><i class="fas {{ $group === 'Careers' ? 'fa-briefcase' : 'fa-envelope' }}" aria-hidden="true"></i> {{ config("contact_careers.$key.title") }}</a></li>
+                    @endforeach
+                @endforeach
                 <li class="nav-item mt-2"><a href="{{ route('admin.case-studies.edit') }}" class="nav-link {{ request()->routeIs('admin.case-studies.*') ? 'active' : '' }}"><i class="fas fa-briefcase" aria-hidden="true"></i> Case Studies</a></li>
                 <li class="nav-item mt-2"><a href="{{ route('admin.insights.edit') }}" class="nav-link {{ request()->routeIs('admin.insights.*') ? 'active' : '' }}"><i class="fas fa-newspaper" aria-hidden="true"></i> Insights</a></li>
                 @foreach(config('offer_services') as $serviceKey => $definition)

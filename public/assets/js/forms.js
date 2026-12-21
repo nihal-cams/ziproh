@@ -1,10 +1,9 @@
 /* ZIPROH – form validation and submission. Forms opt in with data-ziproh-form. */
 (function () {
   "use strict";
-  var cfg = window.ZIPROH_CONFIG || {};
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var phoneRe = /^[+()\d][\d\s().+-]{6,}$/;
-  var MAX = 5 * 1024 * 1024, OK_EXT = /\.(pdf|doc|docx)$/i;
+  var OK_EXT = /\.(pdf|doc|docx)$/i;
 
   function msg(el, text) {
     var fb = el.parentNode.querySelector(".invalid-feedback");
@@ -15,10 +14,15 @@
     var v = (el.value || "").trim(), t = el.type, err = "";
     if (t === "checkbox") { if (el.required && !el.checked) err = "Please tick this box to continue."; }
     else if (t === "file") {
-      var f = el.files && el.files[0];
-      if (el.required && !f) err = "Please upload your CV.";
-      else if (f && !OK_EXT.test(f.name)) err = "Accepted formats: PDF, DOC, DOCX.";
-      else if (f && f.size > MAX) err = "File is larger than 5MB.";
+      var files = el.files || [];
+      var maxMB = Number(el.dataset.maxMb) || 5;
+      var maxFiles = Number(el.dataset.maxFiles);
+      if (el.required && !files.length) err = "Please upload your CV.";
+      else if (maxFiles && files.length > maxFiles) err = "Please select up to " + maxFiles + " documents.";
+      for (var i = 0; i < files.length && !err; i++) {
+        if (!OK_EXT.test(files[i].name)) err = "Accepted formats: PDF, DOC, DOCX.";
+        else if (files[i].size > maxMB * 1024 * 1024) err = "File is larger than " + maxMB + " MB.";
+      }
     }
     else if (el.required && !v) err = "This field is required.";
     else if (v && t === "email" && !emailRe.test(v)) err = "Enter a valid email address.";
@@ -61,24 +65,47 @@
       });
       if (!ok) { status(form, "err", "Please correct the highlighted fields and try again."); if (first) first.focus(); return; }
 
-      var kind = form.dataset.ziprohForm, btn = form.querySelector("[type=submit]");
-      var data = new FormData(form); data.append("_form", kind);
-
-      var success = form.dataset.success || "Thank you. Your message has been received and the right ZIPROH team will be in touch.";
-      var finish = function () { status(form, "ok", success); form.reset(); };
-      if (!cfg.formEndpoint) { finish(); return; }
-      if (btn) btn.disabled = true;
-      fetch(cfg.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); finish(); })
-        .catch(function () { status(form, "err", "Sorry, we could not send your message. Please email " + (cfg.adminEmail || "admin@ziproh.com") + " instead."); })
-        .then(function () { if (btn) btn.disabled = false; });
+      var btn = form.querySelector("[type=submit]");
+      if (btn.disabled) return;
+      btn.disabled = true;
+      fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(async function (response) {
+          if (response.status === 422) {
+            var errors = (await response.json()).errors || {};
+            var firstInvalid = null;
+            Object.keys(errors).forEach(function (key) {
+              var field = form.elements.namedItem(key) || (key.startsWith("supporting_documents") && form.elements.namedItem("supporting_documents[]"));
+              if (field && !field.classList) field = field[0];
+              if (field && field.type !== 'hidden') {
+                field.classList.add('is-invalid');
+                msg(field, errors[key][0]);
+                firstInvalid = firstInvalid || field;
+              }
+            });
+            if (firstInvalid) firstInvalid.focus();
+            throw new Error(Object.values(errors)[0]?.[0] || "Please check the highlighted fields.");
+          }
+          if (!response.ok) throw new Error(response.status === 413 ? "The request is too large. Please reduce the attachment sizes." :
+            response.status === 429 ? "Please wait a minute before trying again." :
+            response.status === 419 ? "Your session expired. Refresh the page and try again." :
+            "We could not confirm receipt. Please try again.");
+          return response.json();
+        })
+        .then(function (receipt) {
+          form.reset();
+          form.elements.submission_key.defaultValue = receipt.submission_key;
+          form.elements.submission_signature.defaultValue = receipt.submission_signature;
+          status(form, "ok", receipt.message);
+        })
+        .catch(function (error) { status(form, "err", error.message); })
+        .finally(function () { btn.disabled = false; });
     });
   });
   /* Accept stable service keys and existing option-text enquiry links. */
   var helpWith = document.getElementById("help_with");
   var enquiry = null;
   try { enquiry = new URLSearchParams(window.location.search).get("enquiry"); } catch (e) { /* ignore */ }
-  if (helpWith && enquiry) {
+  if (helpWith && enquiry && !helpWith.value) {
     var want = enquiry.trim().toLowerCase();
     Array.prototype.some.call(helpWith.options, function (o) {
       if (o.value !== "" && ((o.getAttribute("data-enquiry-key") || "").toLowerCase() === want || o.text.trim().toLowerCase() === want)) {

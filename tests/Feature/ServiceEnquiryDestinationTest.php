@@ -21,7 +21,7 @@ class ServiceEnquiryDestinationTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->seed(OfferServicesSeeder::class);
+        $this->seed([OfferServicesSeeder::class, \Database\Seeders\ContactSeeder::class]);
         $this->actingAs(User::factory()->create());
     }
 

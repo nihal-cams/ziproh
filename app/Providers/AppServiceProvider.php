@@ -23,6 +23,26 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        \Illuminate\Support\Facades\Mail::extend('authenticated-smtp', function (array $config) {
+            $transport = new \App\Mail\AuthenticatedSmtpTransport($config['host'], (int) $config['port'], false);
+            $transport->setAutoTls(true)->setRequireTls(true);
+            $transport->setUsername((string) $config['username'])->setPassword((string) $config['password']);
+            $transport->getStream()->setTimeout($config['timeout'] ?? 30);
+            if (! empty($config['local_domain'])) {
+                $transport->setLocalDomain($config['local_domain']);
+            }
+            return $transport;
+        });
+
+        \Illuminate\Support\Facades\RateLimiter::for('public-submissions', function (\Illuminate\Http\Request $request) {
+            $route = $request->route()->getName();
+            $email = $request->input('email');
+            return [
+                \Illuminate\Cache\RateLimiting\Limit::perMinute(10)->by($route.':ip:'.$request->ip()),
+                \Illuminate\Cache\RateLimiting\Limit::perMinute(5)->by($route.':email:'.hash('sha256', is_string($email) ? strtolower(trim($email)) : '')),
+            ];
+        });
+
         View::composer('includes.website.footer', function ($view) {
 
             $cookiePage = CookiePreferencePage::where('published', 1)->first();

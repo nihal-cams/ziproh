@@ -224,10 +224,6 @@
     grid-template-columns: 1fr
   }
 
-  .careers-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .values-row>div {
     flex: 0 0 calc(50% - .6rem)
   }
@@ -264,10 +260,6 @@
 
   .page-hero h1 {
     font-size: 1.7rem
-  }
-
-  .careers-grid {
-    grid-template-columns: 1fr;
   }
 
   .panel,

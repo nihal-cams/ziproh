@@ -30,6 +30,12 @@ class DatabaseSeeder extends Seeder
             CaseStudySeeder::class,
             HomeSeeder::class,
             AboutSeeder::class,
+            ContactSeeder::class,
+            CommunitySeeder::class,
+            PartnershipSeeder::class,
+            CareersSeeder::class,
+            CareerApplicationSeeder::class,
+            AssociateSeeder::class,
         ]);
     }
 }

@@ -61,11 +61,12 @@ window.createCmsListing = function (element, options = {}) {
     const deleteModal = new bootstrap.Modal(document.getElementById('contentRecordDeleteModal'));
     let deleteUrl = null;
     const confirmDelete = document.getElementById('confirmContentRecordDelete');
+    const confirmDeleteContent = confirmDelete.innerHTML;
 
     $(element).on('click', '.js-delete-record', function () {
         deleteUrl = this.dataset.deleteUrl;
         confirmDelete.disabled = false;
-        confirmDelete.innerHTML = '<i class="fa-regular fa-trash-can"></i> Delete item';
+        confirmDelete.innerHTML = confirmDeleteContent;
         deleteModal.show();
     });
 
@@ -88,7 +89,7 @@ window.createCmsListing = function (element, options = {}) {
             toastr.error(message);
         }).always(function () {
             confirmDelete.disabled = false;
-            confirmDelete.innerHTML = '<i class="fa-regular fa-trash-can"></i> Delete item';
+            confirmDelete.innerHTML = confirmDeleteContent;
         });
     });
 

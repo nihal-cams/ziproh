@@ -2496,53 +2496,6 @@ img {
   gap: .2rem;
 }
 
-.career-type {
-  color: var(--z-blue);
-  font-family: var(--font-head);
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-
-/* Legacy Join Us listing keeps its original card layout. */
-.careers-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-top: 2rem;
-}
-
-.career-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 250px;
-  padding: 1.6rem;
-  background: #fff;
-  border: 1px solid var(--z-line);
-  border-radius: 16px;
-  box-shadow: var(--z-shadow);
-}
-
-.career-card .career-type {
-  margin-bottom: .7rem;
-}
-
-.career-card h3 {
-  font-size: 1.2rem;
-  margin-bottom: .7rem;
-}
-
-.career-card p {
-  font-size: .9rem;
-  margin-bottom: 1.2rem;
-}
-
-.career-card .btn-line {
-  margin-top: auto;
-}
-
 .career-accordion__heading strong {
   color: var(--z-ink);
   font-family: var(--font-head);

@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\ContactCareerPageController;
+use App\Http\Controllers\Admin\ContactCareerItemController;
+use App\Http\Controllers\Admin\SubmissionController;
 use App\Http\Controllers\Admin\HomeController;
 use App\Http\Controllers\Admin\AboutController;
 use App\Http\Controllers\Admin\HomeHeroSlideController;
@@ -43,6 +46,24 @@ Route::middleware('guest')->group(function () {
 
 // ✅ PROTECTED ROUTES (auth middleware)
 Route::middleware('auth')->group(function () {
+    $pageKeys = array_keys(config('contact_careers'));
+    Route::get('/submissions/{type}', [SubmissionController::class, 'index'])->whereIn('type', $pageKeys)->name('submissions.index');
+    Route::get('/submissions/{type}/{record}', [SubmissionController::class, 'show'])->whereIn('type', $pageKeys)->whereNumber('record')->name('submissions.show');
+    Route::delete('/submissions/{type}/{record}', [SubmissionController::class, 'destroy'])->whereIn('type', $pageKeys)->whereNumber('record')->name('submissions.destroy');
+    Route::prefix('{pageKey}')->where(['pageKey' => implode('|', $pageKeys)])->group(function () {
+        Route::get('/', [ContactCareerPageController::class,'edit'])->name('contact-pages.edit');
+        Route::put('/', [ContactCareerPageController::class,'update'])->name('contact-pages.update');
+        Route::prefix('items')->controller(ContactCareerItemController::class)->name('contact-content.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/create', 'form')->name('create');
+            Route::post('/', 'save')->name('store');
+            Route::get('/{record}/edit', 'form')->whereNumber('record')->name('edit');
+            Route::put('/{record}', 'save')->whereNumber('record')->name('update');
+            Route::patch('/{record}/toggle', 'toggle')->whereNumber('record')->name('toggle');
+            Route::delete('/{record}', 'destroy')->whereNumber('record')->name('destroy');
+        });
+    });
+
     Route::get('/home', [HomeController::class, 'edit'])->name('home.edit');
     Route::put('/home', [HomeController::class, 'update'])->name('home.update');
     Route::get('/about', [AboutController::class, 'edit'])->name('about.edit');
