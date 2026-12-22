@@ -78,5 +78,6 @@ England, CM8 3QD',
                 $page->items()->create($record + ['display_order' => $order + 1]);
             }
         });
+        app(\App\Support\WebsiteSettings::class)->forget();
     }
 }

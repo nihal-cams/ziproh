@@ -36,6 +36,10 @@ class DatabaseSeeder extends Seeder
             CareersSeeder::class,
             CareerApplicationSeeder::class,
             AssociateSeeder::class,
+            PrivacyPolicySeeder::class,
+            TermsAndConditionsSeeder::class,
+            AccessibilitySeeder::class,
+            GeneralSettingsSeeder::class,
         ]);
     }
 }

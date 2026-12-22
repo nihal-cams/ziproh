@@ -14,6 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Mail\Transport\ArrayTransport;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -56,19 +57,30 @@ class ContactCareerCmsTest extends TestCase
     #[DataProvider('forms')]
     public function test_submission_receipt_email_and_admin_listing(string $key, array $fields): void
     {
+        Log::spy();
         config(['mail.mailers.smtp.username' => 'test', 'mail.mailers.smtp.password' => 'test', 'mail.mailers.smtp.require_tls' => true]);
         $transport = new ArrayTransport;
         Mail::mailer('smtp')->setSymfonyTransport($transport);
         $definition = config("contact_careers.$key");
         $fields += $this->credentials($key) + ['email' => 'applicant@example.test', 'phone' => '+44 123456789', 'consent' => 'on'];
-        $recruitment = $definition['recipient'] === 'jobs@ziproh.com';
+        $recruitment = in_array($key, ['career-application', 'become-associate'], true);
         if ($recruitment) {
             $fields['cv'] = UploadedFile::fake()->createWithContent('original.pdf', "%PDF-1.7\nsample\n%%EOF");
             $fields['supporting_documents'] = [UploadedFile::fake()->createWithContent('extra.pdf', "%PDF-1.7\nextra\n%%EOF")];
         }
         $this->get('/'.$key)->assertOk()->assertSee('submission_signature');
         $response = $this->postJson('/'.$key, $fields)->assertOk();
+        Log::shouldHaveReceived('info')->once()->with('Submission SMTP result.', \Mockery::on(
+            fn (array $context) => $context['reference'] === $response->json('reference')
+                && $context['recipient'] === $definition['recipient']
+                && $context['status'] === 'sent'
+                && is_string($context['message_id'])
+                && ! array_intersect(['password', 'username', 'fields', 'message', 'debug', 'exception'], array_keys($context))
+        ));
         $this->postJson('/'.$key, $fields)->assertOk()->assertJsonPath('reference', $response->json('reference'));
+        // A fresh form token must not bypass the content receipt, including attachment-bearing forms.
+        $duplicate = array_replace($fields, $this->credentials($key));
+        $this->postJson('/'.$key, $duplicate)->assertOk()->assertJsonPath('reference', $response->json('reference'));
         $this->assertCount(1, $transport->messages());
         $mail = $transport->messages()->first()->getOriginalMessage();
         $this->assertSame($definition['recipient'], $mail->getTo()[0]->getAddress());
@@ -131,8 +143,43 @@ class ContactCareerCmsTest extends TestCase
         $this->get('/admin/submissions/'.$key.'/'.$recordId)->assertNotFound();
     }
 
+    #[DataProvider('forms')]
+    public function test_honeypot_position_attributes_and_bot_rejection(string $key, array $fields): void
+    {
+        $credentials = $this->credentials($key);
+        $html = $this->get('/'.$key)->assertOk()->getContent();
+        $document = new \DOMDocument;
+        $document->loadHTML($html, LIBXML_NOERROR | LIBXML_NOWARNING);
+        $xpath = new \DOMXPath($document);
+        $inputs = $xpath->query('//form[@data-ziproh-form]//input[not(@type="hidden")]');
+        $this->assertSame(in_array($key, ['career-application', 'become-associate'], true) ? 'full_name' : 'name', $inputs->item(0)->getAttribute('name'));
+        $this->assertSame('email', $inputs->item(1)->getAttribute('name'));
+        $honeypot = $inputs->item(2);
+        $this->assertSame('website_check', $honeypot->getAttribute('name'));
+        $this->assertCount(1, $xpath->query('//form[@data-ziproh-form]//input[@name="website_check"]'));
+        $this->assertSame('-1', $honeypot->getAttribute('tabindex'));
+        $this->assertSame('off', $honeypot->getAttribute('autocomplete'));
+        $wrapper = $honeypot->parentNode->parentNode;
+        $this->assertTrue($wrapper->hasAttribute('hidden'));
+        $this->assertSame('true', $wrapper->getAttribute('aria-hidden'));
+
+        Mail::fake();
+        $data = $fields + $credentials + [
+            'email' => 'honeypot@example.test', 'phone' => '02012345678',
+            'consent' => 'on', 'website_check' => 'bot-filled-value',
+        ];
+        if (in_array($key, ['career-application', 'become-associate'], true)) {
+            $data['cv'] = UploadedFile::fake()->createWithContent('cv.pdf', "%PDF-1.7\n%%EOF");
+        }
+        $this->postJson('/'.$key, $data)->assertUnprocessable()->assertJsonValidationErrors('website_check');
+        $this->assertDatabaseCount(config('contact_careers.'.$key.'.table'), 0);
+        $this->assertDatabaseCount('submission_content_receipts', 0);
+        Mail::assertNothingSent();
+    }
+
     public function test_failed_mail_keeps_details_and_rejects_spam_forged_tokens_and_invalid_files(): void
     {
+        Log::spy();
         config(['mail.mailers.smtp.password' => null]);
         $data = $this->credentials('career-application') + self::forms()[3][1] + ['email' => 'candidate@example.test', 'phone' => '02012345678', 'consent' => 'on'];
         $data['cv'] = UploadedFile::fake()->createWithContent('wrong.pdf', 'Not a PDF');
@@ -145,6 +192,11 @@ class ContactCareerCmsTest extends TestCase
         $this->assertDatabaseCount('career_applications', 0);
         $this->postJson('/career-application', $data)->assertOk()->assertJsonFragment(['message' => 'Your details have been recorded. Reference: '.DB::table('career_applications')->value('reference').'. Document delivery is unconfirmed. Please contact jobs@ziproh.com with your reference.']);
         $this->assertDatabaseHas('career_applications', ['notification_status' => 'failed']);
+        Log::shouldHaveReceived('warning')->once()->with('Submission SMTP failed.', \Mockery::on(
+            fn (array $context) => $context['page'] === 'career-application'
+                && $context['exception_type'] === \RuntimeException::class
+                && array_keys($context) === ['reference', 'page', 'recipient', 'exception_type', 'smtp_code']
+        ));
         $this->postJson('/career-application', $data)->assertTooManyRequests();
     }
 
@@ -154,7 +206,7 @@ class ContactCareerCmsTest extends TestCase
         try {
             $zip = new \ZipArchive;
             $zip->open($path, \ZipArchive::OVERWRITE);
-            $zip->addFromString('word/document.xml', '<document/>');
+            $zip->addFromString('word/document.xml', '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body/></w:document>');
             $zip->addFromString('[Content_Types].xml', '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
             $zip->close();
             $data = $this->credentials('career-application') + self::forms()[3][1] + ['email' => 'candidate@example.test', 'phone' => '02012345678', 'consent' => 'on'];

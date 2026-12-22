@@ -63,6 +63,9 @@ class ContactCareerPageController extends Controller
             throw $e;
         }
         $uploads->commit();
+        if ($pageKey === 'contact') {
+            DB::afterCommit(fn () => app(\App\Support\WebsiteSettings::class)->forget());
+        }
 
         return back()->with('success', 'Page saved.');
     }

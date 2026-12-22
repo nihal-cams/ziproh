@@ -349,7 +349,19 @@
   }
 
   .site-footer {
-    padding-top: 3rem
+    padding-top: 3rem;
+  }
+
+  .site-footer > .container > .row {
+    --bs-gutter-y: 2.25rem;
+  }
+
+  .footer-title {
+    margin-bottom: 1rem;
+  }
+
+  .footer-bottom {
+    margin-top: 2rem;
   }
 
   .cred {
@@ -568,5 +580,12 @@
 
   .career-details__facts>div:nth-child(n+2) {
     border-top: 1px solid var(--z-line);
+  }
+}
+
+/* Keep custom footer page names readable on narrow phones. */
+@media (max-width: 359.98px) {
+  .footer-links {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

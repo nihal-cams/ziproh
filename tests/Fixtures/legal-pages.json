@@ -1,0 +1,49 @@
+{
+    "privacy-policy": {
+        "title": "Privacy Notice",
+        "description": "How ZIPROH collects, uses and protects your personal information.",
+        "body_sha256": "e2bddcd770a90028d21130c925e8a9de5acbae7f7e2ea698e333e1e440065cff",
+        "headings": [
+            "Who is responsible for your information?",
+            "Information we collect",
+            "Why we use information and our legal reasons",
+            "Information about other people",
+            "Who may receive information",
+            "How long we keep information",
+            "Your rights",
+            "Automated decisions and security",
+            "Changes and contact"
+        ],
+        "tables": 1
+    },
+    "terms-and-conditions": {
+        "title": "Website Terms of Use",
+        "description": "The terms that apply to your use of the ZIPROH website.",
+        "body_sha256": "8d7b3ee4c9e2b81dd6b159d0b1abb1c79c1cf346c017aa6efbdf6888ab423399",
+        "headings": [
+            "Who we are",
+            "Using the website",
+            "Website information and professional advice",
+            "Courses, bookings and paid services",
+            "Intellectual property",
+            "External links and third-party services",
+            "Our responsibility",
+            "Privacy and accessibility",
+            "Changes and law"
+        ],
+        "tables": 0
+    },
+    "accessibility": {
+        "title": "Accessibility Statement",
+        "description": "ZIPROH’s commitment to an accessible website.",
+        "body_sha256": "72e713c17934825bc9f1910e20fb54097a2739154012db20b3f113f335641fab",
+        "headings": [
+            "Our target",
+            "What we do",
+            "Tell us about an accessibility problem",
+            "If we cannot resolve the problem",
+            "Technical information"
+        ],
+        "tables": 0
+    }
+}

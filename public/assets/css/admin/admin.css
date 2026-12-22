@@ -1,0 +1,317 @@
+/* Shared ZIPROH admin theme, notifications, forms and image controls. */
+:root {
+    --ziproh-blue: #1f55f0;
+    --ziproh-blue-hover: #1847d1;
+    --ziproh-blue-bright: #2e6fff;
+    --ziproh-blue-tint: #e8eefc;
+}
+
+body {
+    margin: 0;
+    background: #f8fafc;
+}
+
+#toast-container {
+    z-index: 20000;
+    pointer-events: none;
+}
+
+#toast-container > .toast {
+    width: min(360px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+    padding: 15px 15px 15px 50px;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgb(15 23 42 / 18%);
+    opacity: 1;
+    pointer-events: auto;
+    background-position: 16px center;
+}
+
+#toast-container > .toast:hover {
+    box-shadow: 0 12px 34px rgb(15 23 42 / 24%);
+}
+
+@media (max-width: 480px) {
+    #toast-container.toast-top-right {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+    }
+
+    #toast-container > .toast {
+        width: 100%;
+        max-width: none;
+        margin: 0 0 8px;
+    }
+}
+
+a {
+    text-decoration: none !important;
+}
+
+.admin-form {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #e8ebf0;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgb(31 41 55 / 5%);
+}
+
+.admin-form > section {
+    padding: 20px 0 22px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.admin-form > section:first-child {
+    padding-top: 0;
+}
+
+.admin-form > section:last-of-type {
+    border-bottom: 0;
+}
+
+.admin-form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 15px;
+    font-size: 1.05rem;
+    font-weight: 750;
+    letter-spacing: -.02em;
+}
+
+.admin-form-section-title::before {
+    width: 4px;
+    height: 20px;
+    border-radius: 4px;
+    background: var(--ziproh-blue);
+    content: '';
+}
+
+.admin-form .form-label {
+    margin-bottom: 6px;
+    font-weight: 650;
+    color: #343a40;
+}
+
+.required-indicator {
+    color: #dc3545;
+    margin-left: .2em;
+    font-weight: 750;
+}
+
+.admin-form .form-control, .admin-form .form-select {
+    min-height: 44px;
+    border-color: #dce1e8;
+    border-radius: 8px;
+}
+
+.admin-form .form-control, .admin-form .form-select, .admin-form .form-check {
+    min-width: 0;
+}
+
+.admin-form textarea.form-control {
+    min-height: auto;
+}
+
+.admin-form .form-control:focus, .admin-form .form-select:focus {
+    border-color: var(--ziproh-blue-bright);
+    box-shadow: 0 0 0 3px rgb(46 111 255 / 15%);
+}
+
+.admin-form .form-text {
+    color: #737b87;
+}
+
+.admin-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.admin-form-actions .btn {
+    min-height: 42px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 650;
+}
+
+.admin-form-actions .btn-primary {
+    background: var(--ziproh-blue);
+    border-color: var(--ziproh-blue);
+}
+
+.admin-form-actions .btn-primary:hover {
+    background: var(--ziproh-blue-hover);
+    border-color: var(--ziproh-blue-hover);
+}
+
+.main-content .btn-primary {
+    --bs-btn-bg: var(--ziproh-blue);
+    --bs-btn-border-color: var(--ziproh-blue);
+    --bs-btn-hover-bg: var(--ziproh-blue-hover);
+    --bs-btn-hover-border-color: var(--ziproh-blue-hover);
+    --bs-btn-active-bg: var(--ziproh-blue-hover);
+    --bs-btn-active-border-color: var(--ziproh-blue-hover);
+}
+
+.main-content .btn-outline-primary {
+    --bs-btn-color: var(--ziproh-blue);
+    --bs-btn-border-color: var(--ziproh-blue);
+    --bs-btn-hover-bg: var(--ziproh-blue);
+    --bs-btn-hover-border-color: var(--ziproh-blue);
+    --bs-btn-active-bg: var(--ziproh-blue-hover);
+    --bs-btn-active-border-color: var(--ziproh-blue-hover);
+}
+
+.admin-page-heading {
+    margin: 4px 0 24px;
+}
+
+.admin-page-heading h1 {
+    margin: 5px 0 7px;
+    font-size: clamp(1.6rem, 2vw, 2rem);
+    font-weight: 750;
+    letter-spacing: -.04em;
+}
+
+.admin-page-heading p {
+    margin: 0;
+    color: #707784;
+}
+
+.admin-page-eyebrow {
+    color: var(--ziproh-blue);
+    font-size: .75rem;
+    font-weight: 750;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+.image-upload-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.uploaded-img {
+    width: 60px;
+    height: 50px;
+    border-radius: 10px;
+    padding: 10px;
+    position: absolute;
+    right: -7px;
+    z-index: 9;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.image-field-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.image-field-control input[type="file"] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.image-field-preview {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.image-field-preview--icon {
+    background: #174b86;
+}
+
+.image-field-preview.is-empty {
+    background: #f8fafc;
+}
+
+.image-field-preview img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .admin-form .row > [class*="col-md-"] {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .admin-form {
+        padding: 18px !important;
+    }
+
+    .admin-form > section {
+        padding: 17px 0 19px;
+    }
+
+    .admin-page-heading {
+        margin-bottom: 18px;
+    }
+
+    .admin-page-heading .d-flex {
+        width: 100%;
+    }
+
+    .admin-page-heading .d-flex .btn {
+        flex: 1 1 auto;
+    }
+
+    .admin-form-actions {
+        align-items: stretch;
+    }
+
+    .admin-form-actions .btn {
+        flex: 1 1 150px;
+    }
+
+    .main-content .modal-dialog {
+        margin: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .admin-form {
+        padding: 14px !important;
+        border-radius: 11px;
+    }
+
+    .admin-form-actions .btn {
+        flex-basis: 100%;
+    }
+
+    .image-field-control {
+        gap: 7px;
+    }
+
+    .image-field-preview {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .image-field-preview img {
+        width: 28px;
+        height: 28px;
+    }
+}

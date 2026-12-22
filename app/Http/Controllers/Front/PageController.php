@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
 use App\Models\AboutPage;
+use App\Models\LegalPage;
 use App\Models\OfferPage;
 use App\Models\PageSeo;
 use App\Models\RoadmapPage;
@@ -33,6 +34,13 @@ class PageController extends Controller
     public function show(string $page): View
     {
         abort_unless(isset(self::PAGES[$page]), 404);
+
+        if (array_key_exists($page, LegalPage::PAGES)) {
+            $legalPage = LegalPage::where('page_key', $page)->where('is_published', true)->with('seo')->firstOrFail();
+            $seo = $legalPage->seo;
+
+            return view(self::PAGES[$page], compact('legalPage', 'seo'));
+        }
 
         if ($page === 'about') {
             $page = AboutPage::where('page_key', 'about')->with([

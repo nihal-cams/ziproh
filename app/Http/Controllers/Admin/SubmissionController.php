@@ -16,6 +16,7 @@ class SubmissionController extends Controller
         $definition = config("contact_careers.$type");
         abort_unless(isset($definition['model']), 404);
         $model = 'App\\Models\\'.$definition['model'];
+        app(\App\Support\SubmissionNotificationMonitor::class)->check($type);
         $subject = match ($type) {
             'contact' => 'help_with', 'join-community' => 'interest', 'partner-with-ziproh' => 'partnership_type',
             'career-application' => 'area', 'become-associate' => 'specialisms',

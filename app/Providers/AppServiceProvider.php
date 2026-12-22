@@ -15,7 +15,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->scoped(\App\Support\WebsiteSettings::class);
     }
 
     /**
@@ -38,9 +38,24 @@ class AppServiceProvider extends ServiceProvider
             $route = $request->route()->getName();
             $email = $request->input('email');
             return [
-                \Illuminate\Cache\RateLimiting\Limit::perMinute(10)->by($route.':ip:'.$request->ip()),
-                \Illuminate\Cache\RateLimiting\Limit::perMinute(5)->by($route.':email:'.hash('sha256', is_string($email) ? strtolower(trim($email)) : '')),
+                \Illuminate\Cache\RateLimiting\Limit::perMinute(config('public_submissions.ip.minute'))->by($route.':ip:'.$request->ip()),
+                \Illuminate\Cache\RateLimiting\Limit::perMinute(config('public_submissions.email.minute'))->by($route.':email:'.hash('sha256', is_string($email) ? strtolower(trim($email)) : '')),
+                \Illuminate\Cache\RateLimiting\Limit::perHour(config('public_submissions.ip.hour'))->by($route.':ip-hour:'.$request->ip()),
+                \Illuminate\Cache\RateLimiting\Limit::perDay(config('public_submissions.ip.day'))->by($route.':ip-day:'.$request->ip()),
+                \Illuminate\Cache\RateLimiting\Limit::perHour(config('public_submissions.email.hour'))->by($route.':email-hour:'.hash('sha256', is_string($email) ? strtolower(trim($email)) : '')),
+                \Illuminate\Cache\RateLimiting\Limit::perDay(config('public_submissions.email.day'))->by($route.':email-day:'.hash('sha256', is_string($email) ? strtolower(trim($email)) : '')),
             ];
+        });
+
+        View::composer(['layouts.front', 'partials.front.header', 'partials.front.footer', 'layouts.admin', 'layouts.app'], function ($view) {
+            $view->with('websiteSettings', app(\App\Support\WebsiteSettings::class)->all());
+        });
+
+        View::composer('partials.front.footer', function ($view) {
+            $pages = \App\Models\AdditionalPage::where('is_published', true)
+                ->orderBy('display_order')->orderBy('id')->get(['id', 'name', 'slug'])
+                ->reject(fn ($page) => \App\Rules\AdditionalPageSlug::isReserved($page->slug));
+            $view->with('additionalFooterPages', $pages);
         });
 
         View::composer('includes.website.footer', function ($view) {

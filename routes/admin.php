@@ -27,6 +27,10 @@ use App\Http\Controllers\Admin\CaseStudiesController;
 use App\Http\Controllers\Admin\InsightsController;
 use App\Http\Controllers\Admin\OfferCardController;
 use App\Http\Controllers\Admin\OfferController;
+use App\Http\Controllers\Admin\GeneralSettingController;
+use App\Http\Controllers\Admin\LegalPageController;
+use App\Http\Controllers\Admin\AdditionalPageController;
+use App\Models\LegalPage;
 use App\Http\Controllers\Admin\RoadmapController;
 use App\Http\Controllers\Admin\RoadmapItemController;
 use App\Http\Controllers\Admin\RoadmapStageController;
@@ -46,6 +50,13 @@ Route::middleware('guest')->group(function () {
 
 // ✅ PROTECTED ROUTES (auth middleware)
 Route::middleware('auth')->group(function () {
+    Route::get('/general-settings', [GeneralSettingController::class, 'edit'])->name('general-settings.edit');
+    Route::put('/general-settings', [GeneralSettingController::class, 'update'])->name('general-settings.update');
+    Route::put('/additional-pages/reorder', [AdditionalPageController::class, 'reorder'])->name('additional-pages.reorder');
+    Route::patch('/additional-pages/{page}/toggle', [AdditionalPageController::class, 'toggle'])->whereNumber('page')->name('additional-pages.toggle');
+    Route::resource('/additional-pages', AdditionalPageController::class)->parameters(['additional-pages' => 'page'])->except('show')->whereNumber('page')->names('additional-pages');
+    Route::get('/{legalPageKey}', [LegalPageController::class, 'edit'])->whereIn('legalPageKey', array_keys(LegalPage::PAGES))->name('legal-pages.edit');
+    Route::put('/{legalPageKey}', [LegalPageController::class, 'update'])->whereIn('legalPageKey', array_keys(LegalPage::PAGES))->name('legal-pages.update');
     $pageKeys = array_keys(config('contact_careers'));
     Route::get('/submissions/{type}', [SubmissionController::class, 'index'])->whereIn('type', $pageKeys)->name('submissions.index');
     Route::get('/submissions/{type}/{record}', [SubmissionController::class, 'show'])->whereIn('type', $pageKeys)->whereNumber('record')->name('submissions.show');

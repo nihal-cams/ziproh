@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Front\CaseStudyController;
 use App\Http\Controllers\Front\HomeController;
+use App\Http\Controllers\Front\AdditionalPageController;
 use App\Http\Controllers\Front\ContactCareerController;
 use App\Http\Controllers\Front\SubmissionController;
 use App\Http\Controllers\Front\InsightsController;
@@ -69,5 +70,8 @@ Route::redirect('/terms-and-conditions.html', '/terms-and-conditions', 301);
 Route::redirect('/accessibility.html', '/accessibility', 301);
 Route::get('/case-study-{slug}.html', [CaseStudyController::class, 'legacy'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('case-studies.legacy');
+
+Route::get('/{additionalPageSlug}', [AdditionalPageController::class, 'show'])
+    ->where('additionalPageSlug', '(?!admin(?:/|$))[a-z0-9]+(?:-[a-z0-9]+)*')->name('additional-pages.show');
 
 Route::fallback(fn () => response()->view('front.404', [], 404));

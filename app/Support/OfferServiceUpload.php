@@ -10,7 +10,10 @@ use RuntimeException;
 
 class OfferServiceUpload
 {
-    private const DIRECTORIES = ['offer', 'quality-compliance', 'academy', 'contact-careers', 'compliance-centre', 'digital-transformation'];
+    private const DIRECTORIES = [
+        'offer', 'quality-compliance', 'academy', 'contact-careers', 'compliance-centre', 'digital-transformation',
+        'legal/privacy-policy', 'legal/terms-and-conditions', 'legal/accessibility', 'additional-pages', 'general-settings',
+    ];
 
     private array $newPaths = [];
 

@@ -101,7 +101,7 @@ window.createCmsListing = function (element, options = {}) {
 
 $(function () {
     const element = document.getElementById('contentRecordsTable');
-    if (element && !element.hasAttribute('data-insights-listing')) {
+    if (element && !element.hasAttribute('data-insights-listing') && !element.hasAttribute('data-custom-cms-listing')) {
         window.createCmsListing(element);
     }
 });

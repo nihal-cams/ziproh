@@ -66,6 +66,8 @@
                 <div class="col-md-6"><label class="form-label" for="email">Email <span
                       class="req">*</span></label><input class="form-control" type="email" id="email" name="email"
                     placeholder="Enter Email" autocomplete="email" required value="{{ is_string(old('email')) ? old('email') : '' }}"></div>
+                @include('partials.front.submission-honeypot')
+
                 <div class="col-md-6"><label class="form-label" for="phone">Telephone <span
                       class="req">*</span></label><input class="form-control" type="tel" id="phone" name="phone"
                     placeholder="Enter Phone Number" autocomplete="tel" required value="{{ is_string(old('phone')) ? old('phone') : '' }}"></div>

@@ -133,6 +133,7 @@
 
 /* DataTables controls and pagination. */
 .listing-page .dataTables_wrapper {
+    position: relative;
     padding-top: 16px;
 }
 
@@ -373,4 +374,25 @@
     border: 1px solid var(--listing-line);
     border-radius: 6px;
     background: #174b86;
+}
+
+/* Shared admin processing indicator. */
+.listing-page div.dataTables_wrapper div.dataTables_processing {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: max-content !important;
+    min-width: 190px;
+    max-width: calc(100% - 24px);
+    margin: 0 !important;
+    padding: 12px 18px !important;
+    transform: translate(-50%, -50%);
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 96%);
+    box-shadow: 0 8px 24px rgb(31 41 55 / 12%);
+    color: #344054;
+    text-align: center;
+    white-space: normal;
+    z-index: 10;
 }

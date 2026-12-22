@@ -29,9 +29,9 @@ class CareerApplicationSubmissionRequest extends FormRequest
             'motivation' => ['required', 'string', 'max:5000'],
             'linkedin' => ['nullable', 'string', 'max:2048', 'url:http,https'],
             'consent' => ['required', 'accepted'],
-            'cv' => ['bail', 'required', 'file', 'max:2048', new RecruitmentDocument],
+            'cv' => ['bail', 'required', 'file', 'max:2048', new RecruitmentDocument(allowImages: true)],
             'supporting_documents' => ['nullable', 'array', 'list', 'max:5'],
-            'supporting_documents.*' => ['bail', 'required', 'file', 'max:2048', new RecruitmentDocument],
+            'supporting_documents.*' => ['bail', 'required', 'file', 'max:2048', new RecruitmentDocument(allowImages: true)],
         ];
     }
 }

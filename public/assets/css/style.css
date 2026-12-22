@@ -3097,29 +3097,43 @@ body.cert-open {
 .site-footer {
   background: #2e6fff;
   color: #fff;
-  padding: 4.2rem 0 1.6rem
+  padding: 4rem 0 1.5rem
 }
 
 .site-footer a {
   color: #fff;
   font-size: 1rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color .18s ease, background-color .18s ease;
 }
 
 .site-footer a:hover {
   color: #dbe7ff
 }
 
+.site-footer a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.footer-brand {
+  display: inline-block;
+  margin-bottom: 1.4rem;
+}
+
 .footer-logo {
   height: 46px;
   width: auto;
-  margin-bottom: 1.8rem;
   display: block
 }
 
 .footer-about {
   font-size: 1rem;
   max-width: 360px;
-  margin-bottom: 1.8rem;
+  margin-bottom: 1.4rem;
+  line-height: 1.75;
   color: #fff;
 }
 
@@ -3127,7 +3141,8 @@ body.cert-open {
   color: #fff;
   font-size: 1.2rem;
   font-weight: 600;
-  margin-bottom: 1.2rem
+  margin-bottom: 1.25rem;
+  line-height: 1.4
 }
 
 .footer-links {
@@ -3135,29 +3150,70 @@ body.cert-open {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: .85rem;
-  font-size: .72rem
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.25rem;
+  row-gap: .35rem
+}
+
+.footer-links li {
+  min-width: 0;
+}
+
+.footer-links a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: .4rem .5rem;
+  margin-left: -.5rem;
+  border-radius: 6px;
+  line-height: 1.4;
+}
+
+.site-footer .footer-links a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .12);
 }
 
 .footer-contact {
-  font-size: .72rem;
-  line-height: 1.85
+  font-size: 1rem;
+  line-height: 1.7
 }
 
 .footer-contact .row-i {
   display: flex;
   gap: .7rem;
-  align-items: center;
-  margin-top: .7rem
+  align-items: flex-start;
+  margin-top: .8rem
 }
 
 .footer-contact .row-i .ico {
-  font-size: .95rem
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  margin-top: .2rem;
 }
 
 .footer-contact p {
   margin: 0 0 .7rem;
   color: #fff;
+}
+
+.footer-registration {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, .22);
+}
+
+.footer-registration p {
+  margin-bottom: .35rem;
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+
+.site-footer .social a {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, .2);
 }
 
 .social {
@@ -3183,10 +3239,11 @@ body.cert-open {
 
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, .22);
-  margin-top: 3.2rem;
-  padding-top: 1.5rem;
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
   text-align: center;
-  font-size: 1rem;
+  font-size: .875rem;
+  line-height: 1.6;
 }
 
 /* 17 · MISC -------------------------------------------------------------- */
@@ -4110,3 +4167,18 @@ body.pdf-open {
     height: 72px
   }
 }
+/* Shared public submission confirmation. Bootstrap supplies focus trapping and dismissal. */
+.submission-success-modal .modal-dialog { max-width: 500px; margin-left: auto; margin-right: auto; padding: 12px; }
+.submission-success-modal .modal-content { border: 1px solid #dce7ff; border-radius: 24px; box-shadow: 0 24px 80px rgba(18,45,96,.2); overflow: hidden; }
+.submission-success-modal .modal-body { padding: 48px 28px 32px; text-align: center; }
+.submission-success-modal__dismiss { position: absolute; top: 10px; right: 10px; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #edf3ff; color: #2456bc; }
+.submission-success-modal__icon { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 22px; border-radius: 50%; background: #edf3ff; color: #2e6fff; }
+.submission-success-modal__eyebrow { color: #526278; font-size: .875rem; margin-bottom: 10px; }
+.submission-success-modal h2 { font-size: clamp(1.5rem, 5vw, 1.9rem); line-height: 1.25; margin-bottom: 16px; color: #182d43; }
+.submission-success-modal #submissionSuccessMessage { line-height: 1.7; color: #526278; overflow-wrap: anywhere; white-space: pre-line; margin-bottom: 24px; }
+.submission-success-modal .btn-solid { min-width: 128px; justify-content: center; }
+.submission-success-modal button:focus-visible { outline: 3px solid #174b86; outline-offset: 3px; }
+.submission-success-modal.fade .modal-dialog { transform: translateY(12px); transition: transform .2s ease-out; }
+.submission-success-modal.show .modal-dialog { transform: translateY(0); }
+@media (max-width: 575.98px) { .submission-success-modal .modal-body { padding: 48px 20px 28px; } }
+@media (prefers-reduced-motion: reduce) { .submission-success-modal.fade, .submission-success-modal.fade .modal-dialog { transition: none !important; } }

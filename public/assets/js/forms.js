@@ -4,6 +4,35 @@
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var phoneRe = /^[+()\d][\d\s().+-]{6,}$/;
   var OK_EXT = /\.(pdf|doc|docx)$/i;
+  var successTitles = {
+    contact: 'Your enquiry has been received',
+    community: 'Your community request has been received',
+    partner: 'Your partnership enquiry has been received',
+    'career-application': 'Your application has been received',
+    associate: 'Your associate application has been received'
+  };
+  var modalElement = document.getElementById('submissionSuccessModal');
+  var successModal = modalElement && window.bootstrap ? bootstrap.Modal.getOrCreateInstance(modalElement) : null;
+  var returnFocus = null;
+  if (successModal) {
+    modalElement.addEventListener('keydown', function (event) {
+      if (event.key !== 'Tab') return;
+      var buttons = Array.from(modalElement.querySelectorAll('button:not(:disabled)'));
+      var index = buttons.indexOf(document.activeElement);
+      event.preventDefault();
+      buttons[(index + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
+    });
+    modalElement.addEventListener('shown.bs.modal', function () { modalElement.querySelector('[data-success-close]').focus(); });
+    modalElement.addEventListener('hidden.bs.modal', function () { if (returnFocus && returnFocus.isConnected) returnFocus.focus(); });
+  }
+  function confirmed(form, message) {
+    if (!successModal) { status(form, 'ok', message); return; }
+    form.querySelectorAll('.form-status').forEach(function (el) { el.classList.remove('show'); el.textContent = ''; });
+    document.getElementById('submissionSuccessTitle').textContent = successTitles[form.dataset.ziprohForm] || 'Your submission has been received';
+    document.getElementById('submissionSuccessMessage').textContent = message;
+    returnFocus = form.querySelector('[type=submit]');
+    successModal.show();
+  }
 
   function msg(el, text) {
     var fb = el.parentNode.querySelector(".invalid-feedback");
@@ -17,10 +46,13 @@
       var files = el.files || [];
       var maxMB = Number(el.dataset.maxMb) || 5;
       var maxFiles = Number(el.dataset.maxFiles);
+      var allowImages = ['career-application', 'become-associate', 'associate'].includes(el.form.dataset.ziprohForm);
       if (el.required && !files.length) err = "Please upload your CV.";
       else if (maxFiles && files.length > maxFiles) err = "Please select up to " + maxFiles + " documents.";
       for (var i = 0; i < files.length && !err; i++) {
-        if (!OK_EXT.test(files[i].name)) err = "Accepted formats: PDF, DOC, DOCX.";
+        if (!OK_EXT.test(files[i].name) && !(allowImages && /\.(jpg|jpeg|png|webp)$/i.test(files[i].name))) {
+          err = allowImages ? "Accepted formats: PDF, DOC, DOCX, JPG, JPEG, PNG, WebP." : "Accepted formats: PDF, DOC, DOCX.";
+        }
         else if (files[i].size > maxMB * 1024 * 1024) err = "File is larger than " + maxMB + " MB.";
       }
     }
@@ -47,6 +79,8 @@
   }
 
   document.querySelectorAll("form[data-ziproh-form]").forEach(function (form) {
+    var flashed = form.querySelector('[data-submission-receipt]');
+    if (flashed && flashed.dataset.notificationStatus === 'sent') confirmed(form, flashed.textContent);
     form.setAttribute("novalidate", "");
     form.addEventListener("input", function (e) { if (e.target.classList.contains("is-invalid")) check(e.target); });
     form.addEventListener("change", function (e) {
@@ -92,10 +126,15 @@
           return response.json();
         })
         .then(function (receipt) {
+          if (!receipt || typeof receipt.reference !== 'string' || typeof receipt.message !== 'string'
+              || typeof receipt.submission_key !== 'string' || typeof receipt.submission_signature !== 'string') {
+            throw new Error('We could not confirm receipt. Please try again.');
+          }
           form.reset();
           form.elements.submission_key.defaultValue = receipt.submission_key;
           form.elements.submission_signature.defaultValue = receipt.submission_signature;
-          status(form, "ok", receipt.message);
+          if (receipt.notification_status === 'sent') confirmed(form, receipt.message);
+          else status(form, 'ok', receipt.message);
         })
         .catch(function (error) { status(form, "err", error.message); })
         .finally(function () { btn.disabled = false; });

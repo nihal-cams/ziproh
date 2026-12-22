@@ -11,5 +11,5 @@
         <input class="form-control {{ $errors->has($errorKey) ? 'is-invalid' : '' }}" id="{{ $errorKey }}" name="{{ $name }}" type="{{ $type === 'url' ? 'text' : $type }}" value="{{ old($errorKey, $value) }}" maxlength="{{ $max ?? ($type === 'url' ? 2048 : 255) }}" @if($type === 'number') min="1" max="999" @endif @required($required)>
     @endif
     @if($errors->has($errorKey))<div class="invalid-feedback">{{ $errors->first($errorKey) }}</div>@endif
-    @if($type === 'url')<div class="form-text">Use a local path beginning with / or a valid HTTP/HTTPS URL.</div>@endif
+    @if($type === 'url')<div class="form-text">{{ $hint ?? 'Use a local path beginning with / or a valid HTTP/HTTPS URL.' }}</div>@endif
 </div>

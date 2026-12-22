@@ -52,6 +52,8 @@
               <div class="col-md-6"><label class="form-label" for="email">Email address <span
                     class="req">*</span></label><input class="form-control" type="email" id="email" name="email"
                   placeholder="name@example.com" autocomplete="email" required value="{{ is_string(old('email')) ? old('email') : '' }}"></div>
+                @include('partials.front.submission-honeypot')
+
               <div class="col-md-6"><label class="form-label" for="phone">Telephone number <span
                     class="req">*</span></label><input class="form-control" type="tel" id="phone" name="phone"
                   placeholder="+44 (0) 7912 345678" autocomplete="tel" required value="{{ is_string(old('phone')) ? old('phone') : '' }}"></div>
@@ -115,14 +117,14 @@
                     class="text-muted">(Optional)</span></label><input class="form-control" type="url" id="linkedin"
                   name="linkedin" placeholder="https://linkedin.com/in/username" value="{{ is_string(old('linkedin')) ? old('linkedin') : '' }}"></div>
               <div class="col-md-6"><label class="form-label" for="cv">CV upload <span class="req">*</span></label><input
-                  class="form-control" type="file" id="cv" name="cv" data-max-mb="2" accept=".pdf,.doc,.docx" aria-describedby="cv_help" required>
-                <div class="help" id="cv_help">Accepted formats: PDF, DOC, DOCX (Max 2 MB)</div>
+                  class="form-control" type="file" id="cv" name="cv" data-max-mb="2" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp" aria-describedby="cv_help" required>
+                <div class="help" id="cv_help">Accepted formats: PDF, DOC, DOCX, JPG, JPEG, PNG, WebP (Max 2 MB)</div>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="supporting_documents">Supporting documents <span class="text-muted">(Optional)</span></label>
                 <input class="form-control" type="file" name="supporting_documents[]" id="supporting_documents" data-max-mb="2" data-max-files="5"
-                  accept=".pdf,.doc,.docx" multiple aria-describedby="supporting_documents_help">
-                <div class="help" id="supporting_documents_help">Accepted formats: PDF, DOC, DOCX (up to 5 files, max 2 MB per file)</div>
+                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp" multiple aria-describedby="supporting_documents_help">
+                <div class="help" id="supporting_documents_help">Accepted formats: PDF, DOC, DOCX, JPG, JPEG, PNG, WebP (up to 5 files, max 2 MB per file)</div>
               </div>
               <div class="col-12">
                 <div class="form-check"><input class="form-check-input" type="checkbox" id="conflict" name="conflict"
