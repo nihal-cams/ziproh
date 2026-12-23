@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\AboutPage;
 use App\Models\LegalPage;
 use App\Models\OfferPage;
-use App\Models\PageSeo;
 use App\Models\RoadmapPage;
 use App\Models\ServicePage;
 use App\Models\Testimonial;
@@ -59,13 +58,12 @@ class PageController extends Controller
         }
 
         if ($page === 'the-ziproh-way') {
-            $way = ZiprohWayPage::query()->where('page_key', $page)->with([
+            $way = ZiprohWayPage::where('page_key', $page)->where('is_published', true)->with([
                 'seo',
                 'journeySteps' => fn ($query) => $query->where('is_enabled', true),
                 'feelCards' => fn ($query) => $query->where('is_enabled', true),
-            ])->first();
-            abort_if($way && ! $way->is_published, 404);
-            $seo = $way?->seo ?? PageSeo::where('page_key', $page)->first();
+            ])->firstOrFail();
+            $seo = $way->seo;
 
             return view(self::PAGES[$page], compact('way', 'seo'));
         }

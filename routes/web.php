@@ -7,6 +7,7 @@ use App\Http\Controllers\Front\ContactCareerController;
 use App\Http\Controllers\Front\SubmissionController;
 use App\Http\Controllers\Front\InsightsController;
 use App\Http\Controllers\Front\PageController;
+use App\Http\Controllers\Front\LegacyPageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
@@ -45,29 +46,29 @@ Route::get('/insights/{slug}', [InsightsController::class, 'show'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
     ->name('insights.show');
 
-Route::redirect('/index.html', '/', 301);
-Route::redirect('/case-studies.html', '/case-studies', 301);
-Route::redirect('/insights.html', '/insights', 301);
+// Only these historical filenames have fixed public destinations.
+foreach ([
+    'home_pages' => ['home'],
+    'about_pages' => ['about'],
+    'ziproh_way_pages' => ['the-ziproh-way'],
+    'roadmap_pages' => ['our-roadmap'],
+    'offer_pages' => ['the-ziproh-offer'],
+    'service_pages' => ['quality-compliance', 'compliance-centre', 'digital-transformation', 'ziproh-academy'],
+    'insight_pages' => ['insights'],
+    'case_study_pages' => ['case-studies'],
+    'contact_career_pages' => ['contact', 'join-community', 'partner-with-ziproh', 'careers', 'career-application', 'become-associate'],
+    'legal_pages' => ['privacy-policy', 'terms-and-conditions', 'accessibility'],
+] as $table => $keys) {
+    foreach ($keys as $key) {
+        $filename = $key === 'home' ? 'index' : $key;
+        Route::get('/'.$filename.'.html', LegacyPageController::class)
+            ->defaults('table', $table)->defaults('key', $key);
+    }
+}
+
+Route::get('/complete-provider-management.html', [LegacyPageController::class, 'completeProviderManagement']);
 Route::get('/insight-{slug}.html', [InsightsController::class, 'legacy'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('insights.legacy');
-Route::redirect('/about.html', '/about', 301);
-Route::redirect('/the-ziproh-way.html', '/the-ziproh-way', 301);
-Route::redirect('/our-roadmap.html', '/our-roadmap', 301);
-Route::redirect('/the-ziproh-offer.html', '/the-ziproh-offer', 301);
-Route::redirect('/complete-provider-management.html', '/complete-provider-management', 301);
-Route::redirect('/quality-compliance.html', '/quality-compliance', 301);
-Route::redirect('/compliance-centre.html', '/compliance-centre', 301);
-Route::redirect('/digital-transformation.html', '/digital-transformation', 301);
-Route::redirect('/ziproh-academy.html', '/ziproh-academy', 301);
-Route::redirect('/contact.html', '/contact', 301);
-Route::redirect('/join-community.html', '/join-community', 301);
-Route::redirect('/partner-with-ziproh.html', '/partner-with-ziproh', 301);
-Route::redirect('/careers.html', '/careers', 301);
-Route::redirect('/career-application.html', '/career-application', 301);
-Route::redirect('/become-associate.html', '/become-associate', 301);
-Route::redirect('/privacy-policy.html', '/privacy-policy', 301);
-Route::redirect('/terms-and-conditions.html', '/terms-and-conditions', 301);
-Route::redirect('/accessibility.html', '/accessibility', 301);
 Route::get('/case-study-{slug}.html', [CaseStudyController::class, 'legacy'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('case-studies.legacy');
 
