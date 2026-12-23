@@ -4,6 +4,11 @@
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var phoneRe = /^[+()\d][\d\s().+-]{6,}$/;
   var OK_EXT = /\.(pdf|doc|docx)$/i;
+  var loadingLabels = {
+    contact: 'Sending enquiry...',
+    'career-application': 'Submitting application...',
+    associate: 'Submitting application...'
+  };
   var successTitles = {
     contact: 'Your enquiry has been received',
     community: 'Your community request has been received',
@@ -79,6 +84,7 @@
   }
 
   document.querySelectorAll("form[data-ziproh-form]").forEach(function (form) {
+    var btn = form.querySelector('[type="submit"]');
     var flashed = form.querySelector('[data-submission-receipt]');
     if (flashed && flashed.dataset.notificationStatus === 'sent') confirmed(form, flashed.textContent);
     form.setAttribute("novalidate", "");
@@ -89,6 +95,7 @@
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (btn.disabled) return;
       var ok = true, first = null;
       form.querySelectorAll("input:not([type=radio]), select, textarea").forEach(function (el) {
         if (!check(el)) { ok = false; first = first || el; }
@@ -99,10 +106,18 @@
       });
       if (!ok) { status(form, "err", "Please correct the highlighted fields and try again."); if (first) first.focus(); return; }
 
-      var btn = form.querySelector("[type=submit]");
-      if (btn.disabled) return;
       btn.disabled = true;
-      fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      btn.setAttribute('aria-busy', 'true');
+      var originalLabel = btn.getAttribute('aria-label');
+      var loading = document.createElement('span');
+      loading.className = 'submission-loading';
+      loading.textContent = loadingLabels[form.dataset.ziprohForm] || 'Submitting...';
+      loading.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-label', loading.textContent);
+      btn.appendChild(loading);
+      Promise.resolve().then(function () {
+        return fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      })
         .then(async function (response) {
           if (response.status === 422) {
             var errors = (await response.json()).errors || {};
@@ -137,7 +152,13 @@
           else status(form, 'ok', receipt.message);
         })
         .catch(function (error) { status(form, "err", error.message); })
-        .finally(function () { btn.disabled = false; });
+        .finally(function () {
+          loading.remove();
+          btn.removeAttribute('aria-busy');
+          if (originalLabel === null) btn.removeAttribute('aria-label');
+          else btn.setAttribute('aria-label', originalLabel);
+          btn.disabled = false;
+        });
     });
   });
   /* Accept stable service keys and existing option-text enquiry links. */

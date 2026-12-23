@@ -41,7 +41,7 @@
                 </div>
             </div>
         </div>
-        <div class="listing-table-wrap table-responsive"><table id="submissions" class="table listing-table w-100"><thead><tr>
+        <div class="listing-table-wrap"><table id="submissions" class="table listing-table w-100"><thead><tr>
             <th>Date</th><th>Reference</th><th>Name</th><th>Email</th><th>{{ str($subject)->headline() }}</th><th>Email delivery</th><th class="text-end">Actions</th>
         </tr></thead></table></div>
     </div>
@@ -71,6 +71,11 @@
 $(function () {
     const table = window.createCmsListing(document.getElementById('submissions'), {
         processing: true, serverSide: true, order: [[0,'desc']],
+        autoWidth: false,
+        dom: '<"submission-controls"lf>r<"submission-table-scroll"t><"submission-controls"ip>',
+        initComplete: function () {
+            $(this).closest('.submission-table-scroll').attr({tabindex: 0, role: 'region', 'aria-label': @js($definition['title'].' submissions table')});
+        },
         ajax: { url: @js(route('admin.submissions.index',$type)), data: d => {
             for (const key of ['from','to','delivery']) d[key] = document.getElementById(key).value;
         }},

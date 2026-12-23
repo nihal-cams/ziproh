@@ -283,11 +283,6 @@
     white-space: nowrap;
 }
 
-.submission-listing-page .listing-table td:last-child {
-    min-width: 190px;
-    white-space: nowrap;
-}
-
 @media (max-width: 767.98px) {
     .submission-listing-page .submission-filters {
         padding: 16px;
@@ -395,4 +390,81 @@
     text-align: center;
     white-space: normal;
     z-index: 10;
+}
+/* Keep only the submission table scrollable; its controls stay in the viewport. */
+.submission-listing-page .submission-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1rem;
+    padding-block: .75rem;
+}
+
+.submission-listing-page .submission-controls label {
+    margin: 0;
+}
+
+.submission-listing-page .submission-table-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.submission-listing-page .listing-table {
+    min-width: 54rem;
+    table-layout: fixed;
+}
+
+.submission-listing-page .listing-table td {
+    overflow-wrap: anywhere;
+}
+
+.submission-listing-page .listing-table th:nth-child(4) {
+    width: 18%;
+}
+
+.submission-listing-page .listing-table th:last-child {
+    width: 9rem;
+}
+
+.submission-listing-page .listing-table td:last-child {
+    min-width: 0;
+    white-space: normal;
+}
+
+.submission-listing-page .submission-controls .pagination {
+    flex-wrap: wrap;
+    gap: .25rem;
+}
+
+.submission-listing-page .submission-controls .page-link {
+    margin: 0;
+}
+
+@media (max-width: 991.98px) {
+    .submission-listing-page .submission-filters .col-md-3 {
+        width: 50%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .submission-listing-page .listing-heading {
+        gap: .5rem;
+    }
+
+    .submission-listing-page .submission-filters .col-md-3,
+    .submission-listing-page .submission-controls > div,
+    .submission-listing-page .dataTables_filter label {
+        width: 100%;
+    }
+
+    .submission-listing-page .dataTables_wrapper .dataTables_filter input {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .submission-listing-page .submission-controls .pagination {
+        justify-content: center;
+    }
 }
