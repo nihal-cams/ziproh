@@ -103,6 +103,9 @@ HTML;
                 'meta_description' => 'How ZIPROH collects, uses and protects your personal information.',
                 'canonical_url' => '/privacy-policy',
                 'robots' => 'index,follow',
+                'og_title' => 'Privacy Notice | ZIPROH',
+                'og_description' => 'How ZIPROH collects, uses and protects your personal information.',
+                'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
             ]);
         });
     }

@@ -1,8 +1,12 @@
+@php
+  $hasFooterLinks = $additionalFooterPages->isNotEmpty()
+    || collect(config('public_navigation.footer'))->contains(fn ($item) => $publishedPages[$item['key']] ?? false);
+@endphp
 <footer class="site-footer">
   <div class="container">
     <div class="row gy-5 gx-lg-5">
-      <div class="col-lg-4 col-md-12 footer-company">
-        <a class="footer-brand" href="{{ route('home.index') }}" aria-label="{{ $websiteSettings['brand_name'] }} home"><img class="footer-logo" src="{{ asset($websiteSettings['footer_logo_path'] ?: 'assets/img/logo-white.png') }}" alt="{{ $websiteSettings['footer_logo_alt'] }}" width="140" height="47"></a>
+      <div class="{{ $hasFooterLinks ? 'col-lg-4' : 'col-lg-6' }} col-md-12 footer-company">
+        <a class="footer-brand" @if($publishedPages['home'] ?? false) href="{{ route('home.index') }}" @endif aria-label="{{ $websiteSettings['brand_name'] }}{{ ($publishedPages['home'] ?? false) ? ' home' : '' }}"><img class="footer-logo" src="{{ asset($websiteSettings['footer_logo_path'] ?: 'assets/img/logo-white.png') }}" alt="{{ $websiteSettings['footer_logo_alt'] }}" width="140" height="47"></a>
         <p class="footer-about">{{ $websiteSettings['footer_description'] }}</p>
         <div class="social">
           @if($websiteSettings['facebook_url'])
@@ -16,25 +20,22 @@
           @endif
         </div>
       </div>
+      @if($hasFooterLinks)
       <nav class="col-lg-4 col-md-6" aria-label="Footer quick links">
         <h2 class="footer-title">{{ $websiteSettings['footer_links_heading'] }}</h2>
         <ul class="footer-links">
-          <li><a href="{{ route('about.index') }}">About</a></li>
-          <li><a href="{{ route('way.index') }}">The ZIPROH Way</a></li>
-          <li><a href="{{ route('the-ziproh-offer.index') }}">The ZIPROH Offer</a></li>
-          <li><a href="{{ route('insights.index') }}">Insights</a></li>
-          <li><a href="{{ route('careers.index') }}">Join Us</a></li>
-          <li><a href="{{ route('careers.associate') }}">Become an Associate</a></li>
-          <li><a href="{{ route('contact.index') }}">Contact</a></li>
-          <li><a href="{{ route('legal.privacy-policy') }}">Privacy Policy</a></li>
-          <li><a href="{{ route('legal.terms') }}">Terms &amp; Conditions</a></li>
-          <li><a href="{{ route('legal.accessibility') }}">Accessibility</a></li>
+          @foreach(config('public_navigation.footer') as $item)
+            @if($publishedPages[$item['key']] ?? false)
+              <li><a href="{{ route($item['route']) }}">{{ $item['label'] }}</a></li>
+            @endif
+          @endforeach
           @foreach($additionalFooterPages as $additionalFooterPage)
             <li><a href="{{ route('additional-pages.show', $additionalFooterPage->slug) }}">{{ $additionalFooterPage->name }}</a></li>
           @endforeach
         </ul>
       </nav>
-      <div class="col-lg-4 col-md-6">
+      @endif
+      <div class="{{ $hasFooterLinks ? 'col-lg-4 col-md-6' : 'col-lg-6 col-md-12' }}">
         <h2 class="footer-title">{{ $websiteSettings['footer_contact_heading'] }}</h2>
         <div class="footer-contact">
           <p>{!! nl2br(e($websiteSettings['contact']['address'])) !!}</p>

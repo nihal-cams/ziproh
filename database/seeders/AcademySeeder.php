@@ -146,6 +146,9 @@ class AcademySeeder extends Seeder
                 'meta_description' => 'A capability institution helping health and social care leaders and professionals turn learning into better practice.',
                 'canonical_url' => '/ziproh-academy',
                 'robots' => 'index,follow',
+                'og_title' => $page->hero_title.' | ZIPROH',
+                'og_description' => 'A capability institution helping health and social care leaders and professionals turn learning into better practice.',
+                'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
             ]);
         });
     }

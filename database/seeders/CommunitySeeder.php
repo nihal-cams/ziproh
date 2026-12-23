@@ -43,7 +43,7 @@ class CommunitySeeder extends Seeder
 
                 return;
             }
-            PageSeo::firstOrCreate(['page_key' => $page->page_key], ['robots' => 'index,follow']);
+            PageSeo::firstOrCreate(['page_key' => $page->page_key], ['meta_title' => 'Join the ZIPROH Community | ZIPROH', 'meta_description' => 'Join the ZIPROH Community for peer connections, practical resources, sector insights and continuing professional development in health and social care.', 'canonical_url' => '/join-community', 'robots' => 'index,follow', 'og_title' => 'Join the ZIPROH Community | ZIPROH', 'og_description' => 'Join the ZIPROH Community for peer connections, practical resources, sector insights and continuing professional development in health and social care.', 'og_image_path' => 'assets/img/ziproh-shared-og.jpg']);
             foreach ([
                 [
                     'title' => 'Peer connection with provider leaders and managers',

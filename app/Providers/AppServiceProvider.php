@@ -51,11 +51,10 @@ class AppServiceProvider extends ServiceProvider
             $view->with('websiteSettings', app(\App\Support\WebsiteSettings::class)->all());
         });
 
-        View::composer('partials.front.footer', function ($view) {
-            $pages = \App\Models\AdditionalPage::where('is_published', true)
-                ->orderBy('display_order')->orderBy('id')->get(['id', 'name', 'slug'])
-                ->reject(fn ($page) => \App\Rules\AdditionalPageSlug::isReserved($page->slug));
-            $view->with('additionalFooterPages', $pages);
+        View::composer(['partials.front.header', 'partials.front.navigation', 'partials.front.footer'], function ($view) {
+            $navigation = app(\App\Support\PublicNavigation::class);
+            $view->with($navigation->all());
+            $view->with('publicNavigation', $navigation);
         });
 
         View::composer('includes.website.footer', function ($view) {

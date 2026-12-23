@@ -59,9 +59,13 @@ class RoadmapSeeder extends Seeder
             }
 
             PageSeo::firstOrCreate(['page_key' => 'our-roadmap'], [
+                'canonical_url' => '/our-roadmap',
                 'meta_title' => 'Our Roadmap | ZIPROH',
                 'meta_description' => 'Where ZIPROH is today and where we are heading next – our roadmap across Quality & Compliance, Academy, Compliance Centre and Digital Transformation.',
                 'robots' => 'index,follow',
+                'og_title' => 'Our Roadmap | ZIPROH',
+                'og_description' => 'Where ZIPROH is today and where we are heading next – our roadmap across Quality & Compliance, Academy, Compliance Centre and Digital Transformation.',
+                'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
             ]);
         });
     }

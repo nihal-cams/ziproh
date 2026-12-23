@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Support\OfferServiceUpload;
 use App\Support\WebsiteSettings;
 use Database\Seeders\ContactSeeder;
+use Database\Seeders\CommunitySeeder;
 use Database\Seeders\GeneralSettingsSeeder;
 use Database\Seeders\PrivacyPolicySeeder;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
@@ -28,7 +29,7 @@ class GeneralSettingsCmsTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->seed([ContactSeeder::class, GeneralSettingsSeeder::class, PrivacyPolicySeeder::class]);
+        $this->seed([ContactSeeder::class, CommunitySeeder::class, GeneralSettingsSeeder::class, PrivacyPolicySeeder::class]);
     }
 
     protected function tearDown(): void

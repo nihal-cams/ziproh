@@ -45,6 +45,9 @@ HTML;
                 'meta_description' => 'ZIPROH’s commitment to an accessible website.',
                 'canonical_url' => '/accessibility',
                 'robots' => 'index,follow',
+                'og_title' => 'Accessibility Statement | ZIPROH',
+                'og_description' => 'ZIPROH’s commitment to an accessible website.',
+                'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
             ]);
         });
     }

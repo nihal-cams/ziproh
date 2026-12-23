@@ -56,7 +56,7 @@ class AssociateSeeder extends Seeder
 
                 return;
             }
-            PageSeo::firstOrCreate(['page_key' => $page->page_key], ['robots' => 'index,follow']);
+            PageSeo::firstOrCreate(['page_key' => $page->page_key], ['meta_title' => 'Become a ZIPROH Associate | Specialist Opportunities', 'meta_description' => 'Join the ZIPROH Associate Programme for flexible, assignment-based opportunities supporting quality, compliance and improvement in health and social care.', 'canonical_url' => '/become-associate', 'robots' => 'index,follow', 'og_title' => 'Become a ZIPROH Associate | Specialist Opportunities', 'og_description' => 'Join the ZIPROH Associate Programme for flexible, assignment-based opportunities supporting quality, compliance and improvement in health and social care.', 'og_image_path' => 'assets/img/ziproh-shared-og.jpg']);
             foreach ([
                 [
                     'title' => 'Application and competency information',

@@ -123,6 +123,9 @@ class QualityComplianceSeeder extends Seeder
                 'meta_description' => 'Independent, evidence-led assurance, improvement and turnaround support for regulated health and social care providers.',
                 'canonical_url' => '/quality-compliance',
                 'robots' => 'index,follow',
+                'og_title' => $page->hero_title.' | ZIPROH',
+                'og_description' => 'Independent, evidence-led assurance, improvement and turnaround support for regulated health and social care providers.',
+                'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
             ]);
         });
     }

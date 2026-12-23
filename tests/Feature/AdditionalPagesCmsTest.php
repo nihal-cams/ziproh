@@ -127,7 +127,7 @@ class AdditionalPagesCmsTest extends TestCase
 
     public function test_footer_order_enable_disable_delete_and_existing_legal_content(): void
     {
-        $this->seed(PrivacyPolicySeeder::class);
+        $this->seed([PrivacyPolicySeeder::class, \Database\Seeders\TermsAndConditionsSeeder::class, \Database\Seeders\AccessibilitySeeder::class]);
         $original = LegalPage::firstOrFail()->getAttributes();
         $originalSeo = PageSeo::where('page_key', 'privacy-policy')->firstOrFail()->getAttributes();
         $this->actingAs(User::factory()->create());

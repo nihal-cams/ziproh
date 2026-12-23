@@ -292,6 +292,9 @@ class AboutSeeder extends Seeder
                 'meta_description' => 'ZIPROH helps health and social care providers understand how safe, effective and resilient their organisations really are, and act where improvement is needed.',
                 'canonical_url' => '/about',
                 'robots' => 'index,follow',
+                'og_title' => 'About ZIPROH | ZIPROH',
+                'og_description' => 'ZIPROH helps health and social care providers understand how safe, effective and resilient their organisations really are, and act where improvement is needed.',
+                'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
             ]);
         });
     }

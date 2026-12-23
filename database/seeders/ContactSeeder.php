@@ -40,7 +40,7 @@ class ContactSeeder extends Seeder
 
                 return;
             }
-            PageSeo::firstOrCreate(['page_key' => $page->page_key], ['robots' => 'index,follow']);
+            PageSeo::firstOrCreate(['page_key' => $page->page_key], ['meta_title' => 'Contact Us | ZIPROH', 'meta_description' => 'Contact ZIPROH to discuss support for your health and social care organisation, make an enquiry or connect with the right team.', 'canonical_url' => '/contact', 'robots' => 'index,follow', 'og_title' => 'Contact Us | ZIPROH', 'og_description' => 'Contact ZIPROH to discuss support for your health and social care organisation, make an enquiry or connect with the right team.', 'og_image_path' => 'assets/img/ziproh-shared-og.jpg']);
             $page->details()->create([
                 'address' => '7 Boars Tye Road,
 Silver End, Witham,

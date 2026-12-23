@@ -83,6 +83,9 @@ class OfferSeeder extends Seeder
                 'meta_description' => 'Complete support. One purpose. Better care. Four connected forms of support brought together into one provider-management model.',
                 'canonical_url' => '/the-ziproh-offer',
                 'robots' => 'index,follow',
+                'og_title' => $page->hero_title.' | ZIPROH',
+                'og_description' => 'Complete support. One purpose. Better care. Four connected forms of support brought together into one provider-management model.',
+                'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
             ]);
         });
     }

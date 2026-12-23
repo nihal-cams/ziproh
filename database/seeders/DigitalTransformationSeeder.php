@@ -146,6 +146,9 @@ class DigitalTransformationSeeder extends Seeder
                 'meta_description' => 'Connected information, clearer oversight and practical digital transformation support for care providers.',
                 'canonical_url' => '/digital-transformation',
                 'robots' => 'index,follow',
+                'og_title' => $page->hero_title.' | ZIPROH',
+                'og_description' => 'Connected information, clearer oversight and practical digital transformation support for care providers.',
+                'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
             ]);
         });
     }

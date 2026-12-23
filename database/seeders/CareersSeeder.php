@@ -54,7 +54,7 @@ class CareersSeeder extends Seeder
 
                 return;
             }
-            PageSeo::firstOrCreate(['page_key' => $page->page_key], ['robots' => 'index,follow']);
+            PageSeo::firstOrCreate(['page_key' => $page->page_key], ['meta_title' => 'Careers at ZIPROH | Health and Social Care Opportunities', 'meta_description' => 'Explore current and emerging career opportunities with ZIPROH and its clients, with role-specific training to help candidates prepare for their next role.', 'canonical_url' => '/careers', 'robots' => 'index,follow', 'og_title' => 'Careers at ZIPROH | Health and Social Care Opportunities', 'og_description' => 'Explore current and emerging career opportunities with ZIPROH and its clients, with role-specific training to help candidates prepare for their next role.', 'og_image_path' => 'assets/img/ziproh-shared-og.jpg']);
             foreach ([
                 [
                     'title' => 'Registered Manager',

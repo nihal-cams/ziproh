@@ -339,6 +339,7 @@
                 <label class="form-label" for="canonical_url">Canonical URL</label>
                 <input class="form-control @error('canonical_url') is-invalid @enderror" id="canonical_url" name="canonical_url" value="{{ old('canonical_url', $page->seo?->canonical_url) }}" maxlength="255">
                 @error('canonical_url')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                <div class="form-text">Use a local path beginning with / or a valid HTTP/HTTPS URL.</div>
             </div>
             <div class="col-md-6">
                 <label class="form-label" for="robots">Robots <span class="required-indicator" aria-hidden="true">*</span></label>

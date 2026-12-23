@@ -39,7 +39,7 @@ class CareerApplicationSeeder extends Seeder
 
                 return;
             }
-            PageSeo::firstOrCreate(['page_key' => $page->page_key], ['robots' => 'index,follow']);
+            PageSeo::firstOrCreate(['page_key' => $page->page_key], ['meta_title' => 'Career Application | Apply to ZIPROH', 'meta_description' => 'Apply for current and emerging ZIPROH opportunities. Share your experience, interests and CV so our team can review your suitability for available roles.', 'canonical_url' => '/career-application', 'robots' => 'index,follow', 'og_title' => 'Career Application | Apply to ZIPROH', 'og_description' => 'Apply for current and emerging ZIPROH opportunities. Share your experience, interests and CV so our team can review your suitability for available roles.', 'og_image_path' => 'assets/img/ziproh-shared-og.jpg']);
         });
     }
 }

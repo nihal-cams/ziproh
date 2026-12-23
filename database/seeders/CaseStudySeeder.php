@@ -32,9 +32,33 @@ class CaseStudySeeder extends Seeder
             }
 
             PageSeo::firstOrCreate(['page_key' => $page->page_key], [
+                'canonical_url' => '/case-studies',
                 'meta_title' => 'Experience and Case Studies | ZIPROH',
+                'meta_description' => 'Explore ZIPROH case studies in service turnaround, CQC registration, safeguarding, complex care growth and inspection readiness.',
                 'robots' => 'index,follow',
+                'og_title' => 'Experience and Case Studies | ZIPROH',
+                'og_description' => 'Explore ZIPROH case studies in service turnaround, CQC registration, safeguarding, complex care growth and inspection readiness.',
+                'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
             ]);
+
+            $seoDefaults = [
+                'case-study-service-turnaround' => [
+                    'meta_title' => 'From Inadequate to Good: Service Turnaround | ZIPROH',
+                    'meta_description' => 'Discover how ZIPROH supported a care service to lift eight regulatory breaches and improve from Inadequate to Good within six months.',
+                ],
+                'case-study-cqc-registration' => [
+                    'meta_title' => 'From Application to CQC Registered Provider | ZIPROH',
+                ],
+                'case-study-safeguarding-assurance' => [
+                    'meta_title' => 'Safeguarding Assurance: From Red Flag to Reassurance | ZIPROH',
+                ],
+                'case-study-complex-care-growth' => [
+                    'meta_title' => 'Complex Care Growth: From Registration to Contract | ZIPROH',
+                ],
+                'case-study-inspection-readiness' => [
+                    'meta_title' => 'Inspection Readiness: From Concern to Confidence | ZIPROH',
+                ],
+            ];
 
             foreach ([
                 [
@@ -195,8 +219,13 @@ class CaseStudySeeder extends Seeder
             ] as $content) {
                 $study = $page->studies()->create($content);
                 PageSeo::firstOrCreate(['page_key' => $study->page_key], [
-                    'meta_description' => mb_strlen($study->summary) <= 170 ? $study->summary : null,
+                    'meta_title' => $seoDefaults[$study->page_key]['meta_title'],
+                    'canonical_url' => '/case-studies/'.$study->slug,
+                    'meta_description' => $seoDefaults[$study->page_key]['meta_description'] ?? (mb_strlen($study->summary) <= 170 ? $study->summary : null),
                     'robots' => 'index,follow',
+                    'og_title' => $seoDefaults[$study->page_key]['meta_title'],
+                    'og_description' => $seoDefaults[$study->page_key]['meta_description'] ?? (mb_strlen($study->summary) <= 170 ? $study->summary : null),
+                    'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
                 ]);
 
                 // Link existing placements without rewriting their content or placement settings.

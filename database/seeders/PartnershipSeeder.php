@@ -43,7 +43,7 @@ class PartnershipSeeder extends Seeder
 
                 return;
             }
-            PageSeo::firstOrCreate(['page_key' => $page->page_key], ['robots' => 'index,follow']);
+            PageSeo::firstOrCreate(['page_key' => $page->page_key], ['meta_title' => 'Partner with ZIPROH | ZIPROH', 'meta_description' => 'Explore partnerships with ZIPROH to share expertise, support social-value initiatives and strengthen health and social care through collaboration.', 'canonical_url' => '/partner-with-ziproh', 'robots' => 'index,follow', 'og_title' => 'Partner with ZIPROH | ZIPROH', 'og_description' => 'Explore partnerships with ZIPROH to share expertise, support social-value initiatives and strengthen health and social care through collaboration.', 'og_image_path' => 'assets/img/ziproh-shared-og.jpg']);
             foreach ([
                 [
                     'title' => 'Complementary expertise that strengthens provider support',

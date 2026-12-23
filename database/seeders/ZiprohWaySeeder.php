@@ -68,9 +68,13 @@ class ZiprohWaySeeder extends Seeder
         }
 
         PageSeo::firstOrCreate(['page_key' => 'the-ziproh-way'], [
+            'canonical_url' => '/the-ziproh-way',
             'meta_title' => 'The ZIPROH Way | ZIPROH',
             'meta_description' => 'From clarity to confidence and lasting capability – how ZIPROH works alongside provider organisations.',
             'robots' => 'index,follow',
+            'og_title' => 'The ZIPROH Way | ZIPROH',
+            'og_description' => 'From clarity to confidence and lasting capability – how ZIPROH works alongside provider organisations.',
+            'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
         ]);
     }
 }

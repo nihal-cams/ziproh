@@ -952,6 +952,32 @@ class InsightsSeeder extends Seeder
                         'display_order' => 13,
                     ],
                 ];
+                $seoDefaults = [
+                    'insight-ai-care-notes' => [
+                        'meta_title' => 'AI Care Notes: What Care Managers Should Check | ZIPROH',
+                        'meta_description' => 'Explore what care managers should check before using AI for care notes, including staff review, information handling and responsibility for the final record.',
+                    ],
+                    'insight-blank-medicines-entries' => [
+                        'meta_title' => 'Blank Medicines Records: What Managers Can Learn | ZIPROH',
+                    ],
+                    'insight-care-plan-first-visit' => [
+                        'meta_title' => 'Care Plans That Work on the First Visit | ZIPROH',
+                        'meta_description' => 'Check whether a care plan makes sense to a new carer and identify conflicting messages across care plans, risk assessments and visit notes.',
+                    ],
+                    'insight-cqc-next-inspection-framework' => [
+                        'meta_title' => 'CQC Inspection Framework: Preparing Your Service | ZIPROH',
+                    ],
+                    'insight-missed-call-7am' => [
+                        'meta_title' => 'Missed Homecare Visits: Response and Learning | ZIPROH',
+                    ],
+                    'insight-paper-to-digital-care-records' => [
+                        'meta_title' => 'Moving from Paper to Digital Care Records | ZIPROH',
+                        'meta_description' => 'Plan a move to digital care records: check care plans before transfer, support staff and test the system during a real shift.',
+                    ],
+                    'insight-state-of-care-governance-meeting' => [
+                        'meta_title' => 'CQC State of Care: Questions for Governance Meetings | ZIPROH',
+                    ],
+                ];
                 foreach ($articles as $articleData) {
                     $categorySlug = $articleData['category_slug'];
                     unset($articleData['category_slug']);
@@ -959,11 +985,13 @@ class InsightsSeeder extends Seeder
                     $article = $page->articles()->create($articleData);
                     $title = $article->title.' | ZIPROH';
                     PageSeo::firstOrCreate(['page_key' => $article->page_key], [
-                        'meta_title' => mb_strlen($title) <= 70 ? $title : null,
-                        'meta_description' => mb_strlen($article->lead_paragraph) <= 170 ? $article->lead_paragraph : null,
-                        // An empty override always follows the current slug.
-                        'canonical_url' => null,
+                        'meta_title' => $seoDefaults[$article->page_key]['meta_title'] ?? (mb_strlen($title) <= 70 ? $title : null),
+                        'meta_description' => $seoDefaults[$article->page_key]['meta_description'] ?? (mb_strlen($article->lead_paragraph) <= 170 ? $article->lead_paragraph : null),
+                        'canonical_url' => '/insights/'.$article->slug,
                         'robots' => 'index,follow',
+                        'og_title' => $seoDefaults[$article->page_key]['meta_title'] ?? (mb_strlen($title) <= 70 ? $title : null),
+                        'og_description' => $seoDefaults[$article->page_key]['meta_description'] ?? (mb_strlen($article->lead_paragraph) <= 170 ? $article->lead_paragraph : null),
+                        'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
                     ]);
                 }
             }
@@ -973,6 +1001,9 @@ class InsightsSeeder extends Seeder
                 'meta_description' => 'Practical thinking for better care, stronger governance and confident leadership from ZIPROH.',
                 'canonical_url' => '/insights',
                 'robots' => 'index,follow',
+                'og_title' => 'Insights | ZIPROH',
+                'og_description' => 'Practical thinking for better care, stronger governance and confident leadership from ZIPROH.',
+                'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
             ]);
         });
     }

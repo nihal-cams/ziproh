@@ -95,6 +95,9 @@ class ComplianceCentreSeeder extends Seeder
                 'meta_description' => 'A managed compliance service bringing controlled policies, standards, templates, action tracking and management support together.',
                 'canonical_url' => '/compliance-centre',
                 'robots' => 'index,follow',
+                'og_title' => $page->hero_title.' | ZIPROH',
+                'og_description' => 'A managed compliance service bringing controlled policies, standards, templates, action tracking and management support together.',
+                'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
             ]);
         });
     }

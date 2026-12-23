@@ -371,9 +371,12 @@ class HomeSeeder extends Seeder
 
             PageSeo::firstOrCreate(['page_key' => 'home'], [
                 'meta_title' => 'ZIPROH – Stronger organisations. Better care.',
-                'meta_description' => 'ZIPROH works alongside regulated health and social care providers to make the true position visible,',
+                'meta_description' => 'ZIPROH helps health and social care providers strengthen quality, compliance, leadership and digital oversight to build stronger organisations and deliver better care.',
                 'canonical_url' => '/',
                 'robots' => 'index,follow',
+                'og_title' => 'ZIPROH – Stronger organisations. Better care.',
+                'og_description' => 'ZIPROH helps health and social care providers strengthen quality, compliance, leadership and digital oversight to build stronger organisations and deliver better care.',
+                'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
             ]);
         });
     }

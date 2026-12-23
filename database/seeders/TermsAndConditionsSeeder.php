@@ -55,6 +55,9 @@ HTML;
                 'meta_description' => 'The terms that apply to your use of the ZIPROH website.',
                 'canonical_url' => '/terms-and-conditions',
                 'robots' => 'index,follow',
+                'og_title' => 'Website Terms of Use | ZIPROH',
+                'og_description' => 'The terms that apply to your use of the ZIPROH website.',
+                'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
             ]);
         });
     }
