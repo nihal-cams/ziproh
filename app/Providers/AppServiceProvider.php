@@ -2,6 +2,12 @@
 
 namespace App\Providers;
 
+use App\Console\Commands\GenerateSitemap;
+use App\Models\AdditionalPage;
+use App\Models\CaseStudy;
+use App\Models\InsightArticle;
+use App\Models\PageSeo;
+use App\Observers\SitemapObserver;
 use App\Models\CookiePreferencePage;
 use App\Models\Footer;
 use App\Models\Seo;
@@ -16,6 +22,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(\App\Support\WebsiteSettings::class);
+        $this->app->scoped(SitemapObserver::class);
     }
 
     /**
@@ -23,6 +30,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        foreach ([...array_keys(GenerateSitemap::FIXED_PAGES), AdditionalPage::class, InsightArticle::class, CaseStudy::class, PageSeo::class] as $model) {
+            $model::observe(SitemapObserver::class);
+        }
+        $this->app->terminating(function () {
+            if ($this->app->resolved(SitemapObserver::class)) {
+                $this->app->make(SitemapObserver::class)->generateIfPending();
+            }
+        });
+
         \Illuminate\Support\Facades\Mail::extend('authenticated-smtp', function (array $config) {
             $transport = new \App\Mail\AuthenticatedSmtpTransport($config['host'], (int) $config['port'], false);
             $transport->setAutoTls(true)->setRequireTls(true);
