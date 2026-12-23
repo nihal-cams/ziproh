@@ -121,6 +121,7 @@ class QualityComplianceSeeder extends Seeder
             PageSeo::firstOrCreate(['page_key' => 'quality-compliance'], [
                 'meta_title' => $page->hero_title.' | ZIPROH',
                 'meta_description' => 'Independent, evidence-led assurance, improvement and turnaround support for regulated health and social care providers.',
+                'meta_keywords' => 'CQC consultancy, CQC mock inspections, CQC registration support',
                 'canonical_url' => '/quality-compliance',
                 'robots' => 'index,follow',
                 'og_title' => $page->hero_title.' | ZIPROH',

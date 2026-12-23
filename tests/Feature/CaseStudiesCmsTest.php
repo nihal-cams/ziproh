@@ -5,13 +5,11 @@ namespace Tests\Feature;
 use App\Models\CaseStudy;
 use App\Models\CaseStudyPage;
 use App\Models\HomeCaseStudy;
-use App\Models\HomePage;
 use App\Models\User;
 use Database\Seeders\CaseStudySeeder;
 use Database\Seeders\HomeSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class CaseStudiesCmsTest extends TestCase
@@ -20,21 +18,17 @@ class CaseStudiesCmsTest extends TestCase
 
     private const ADMIN = '/admin/case-studies/studies';
 
-    public function test_existing_placements_are_linked_in_place_and_reseeding_preserves_edits_and_deletions(): void
+    public function test_reseeding_preserves_linked_placement_settings_edits_and_deletions(): void
     {
-        $this->seed(HomeSeeder::class);
-        $placement = [
-            'home_page_id' => HomePage::firstOrFail()->id, 'button_url' => '/case-studies#case-2',
-            'number_label' => '04', 'title' => 'Archived title', 'button_text' => 'Explore',
-            'style_variant' => 'blue', 'display_order' => 4, 'is_enabled' => false,
-        ];
-        $id = DB::table('home_case_studies')->insertGetId($placement);
-        $this->seed(CaseStudySeeder::class);
+        $this->seed([CaseStudySeeder::class, HomeSeeder::class]);
         $study = CaseStudy::where('listing_anchor', 'case-2')->firstOrFail();
-        $this->assertDatabaseHas('home_case_studies', $placement + ['id' => $id, 'case_study_id' => $study->id]);
+        $placement = HomeCaseStudy::where('case_study_id', $study->id)->firstOrFail();
+        $placement->update(['number_label' => '04', 'button_text' => 'Explore', 'is_enabled' => false]);
+        $this->seed([CaseStudySeeder::class, HomeSeeder::class]);
+        $this->assertDatabaseHas('home_case_studies', $placement->getAttributes());
         $study->update(['title' => 'Edited title', 'is_enabled' => false]);
         $study->seo->update(['meta_title' => 'Custom SEO']);
-        HomeCaseStudy::findOrFail($id)->delete();
+        $placement->delete();
         CaseStudy::where('listing_anchor', 'case-1')->delete();
         $this->seed([CaseStudySeeder::class, HomeSeeder::class]);
         $this->assertDatabaseCount('home_case_studies', 0);
@@ -78,7 +72,7 @@ class CaseStudiesCmsTest extends TestCase
         $study = CaseStudy::where('listing_anchor', 'case-1')->firstOrFail();
         $other = CaseStudy::where('listing_anchor', 'case-2')->firstOrFail();
         $payload = array_replace($study->toArray(), ['title' => 'Updated evidence', 'slug' => 'updated-evidence',
-            'summary' => 'Revised preview summary', 'meta_title' => 'Study SEO', 'robots' => 'index,follow']);
+            'summary' => 'Revised preview summary', 'meta_title' => 'Study SEO', 'canonical_url' => null, 'robots' => 'index,follow']);
         $this->put(self::ADMIN.'/'.$study->id, $payload)->assertSessionHasNoErrors();
         $this->get('/')->assertSee('Updated evidence')->assertSee('Revised preview summary')->assertSee('/case-studies#case-1');
         $this->get('/case-studies')->assertSee('Updated evidence')->assertSee('Revised preview summary');

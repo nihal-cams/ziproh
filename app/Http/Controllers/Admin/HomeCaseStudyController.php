@@ -21,12 +21,12 @@ class HomeCaseStudyController extends Controller
     public function index(Request $request, DataTables $dataTables): View|JsonResponse
     {
         if ($request->ajax()) {
-            $query = HomeCaseStudy::query()->leftJoin('case_studies', 'case_studies.id', '=', 'home_case_studies.case_study_id')
+            $query = HomeCaseStudy::query()->join('case_studies', 'case_studies.id', '=', 'home_case_studies.case_study_id')
                 ->select('home_case_studies.*', 'case_studies.title as study_title');
 
             return $dataTables->eloquent($query)
                 ->orderColumn('display_order', 'home_case_studies.display_order $1')
-                ->addColumn('content', fn (HomeCaseStudy $record) => e($record->study_title ?? $record->title))
+                ->addColumn('content', fn (HomeCaseStudy $record) => e($record->study_title))
                 ->addColumn('status', fn (HomeCaseStudy $record) => '<span class="badge rounded-pill '.($record->is_enabled ? 'text-bg-success' : 'text-bg-secondary').'" data-record-status>'.($record->is_enabled ? 'Enabled' : 'Disabled').'</span>')
                 ->addColumn('actions', function (HomeCaseStudy $record): string {
                     return '<a class="btn btn-sm btn-outline-primary" href="'.e(route('admin.home.case-studies.edit', $record)).'">Edit</a> '

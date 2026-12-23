@@ -93,6 +93,7 @@ class ComplianceCentreSeeder extends Seeder
             PageSeo::firstOrCreate(['page_key' => 'compliance-centre'], [
                 'meta_title' => $page->hero_title.' | ZIPROH',
                 'meta_description' => 'A managed compliance service bringing controlled policies, standards, templates, action tracking and management support together.',
+                'meta_keywords' => 'domiciliary care policies and procedures, care home policies and procedures',
                 'canonical_url' => '/compliance-centre',
                 'robots' => 'index,follow',
                 'og_title' => $page->hero_title.' | ZIPROH',

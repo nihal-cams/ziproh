@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\CaseStudyPage;
-use App\Models\HomeCaseStudy;
 use App\Models\PageSeo;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -227,11 +226,6 @@ class CaseStudySeeder extends Seeder
                     'og_description' => $seoDefaults[$study->page_key]['meta_description'] ?? (mb_strlen($study->summary) <= 170 ? $study->summary : null),
                     'og_image_path' => 'assets/img/ziproh-shared-og.jpg',
                 ]);
-
-                // Link existing placements without rewriting their content or placement settings.
-                HomeCaseStudy::whereNull('case_study_id')
-                    ->where('button_url', '/case-studies#'.$study->listing_anchor)
-                    ->toBase()->update(['case_study_id' => $study->id]);
             }
         });
     }
