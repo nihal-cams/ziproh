@@ -93,13 +93,13 @@ class InsightsCmsTest extends TestCase
                 $response->assertSee('<title>'.e($article->title.' | ZIPROH').'</title>', false)
                     ->assertSee('name="description" content="'.e($article->lead_paragraph).'"', false)
                     ->assertSee('rel="canonical" href="'.url($url).'"', false);
-                $this->get('/insight-'.$slug.'.html')->assertStatus(301)->assertRedirect($url);
+                $this->get('/insight-'.$slug.'.html')->assertNotFound();
                 if (! $wasEnabled) {
                     $article->update(['is_enabled' => false]);
                 }
             }
         }
-        $this->get('/insights.html')->assertStatus(301)->assertRedirect('/insights');
+        $this->get('/insights.html')->assertNotFound();
         $this->get('/insights/not-an-article')->assertNotFound();
         $this->get('/insight-not-an-article.html')->assertNotFound();
     }
@@ -168,7 +168,7 @@ class InsightsCmsTest extends TestCase
         $this->assertSame($seoKey, $article->fresh()->page_key);
         $this->get('/insights/final-article')->assertStatus(301)->assertRedirect('/insights/new-article');
         $this->get('/insights/renamed-article')->assertStatus(301)->assertRedirect('/insights/new-article');
-        $this->get('/insight-final-article.html')->assertStatus(301)->assertRedirect('/insights/new-article');
+        $this->get('/insight-final-article.html')->assertNotFound();
         $this->get('/insights/new-article')->assertSee('rel="canonical" href="'.url('/insights/new-article').'"', false);
         $this->put(route('admin.insights.articles.update', $original), array_replace($this->payload($original), ['slug' => 'renamed-article']))->assertSessionHasErrors('slug');
         $this->patchJson(route('admin.insights.articles.toggle', $article))->assertOk()->assertJsonPath('is_enabled', false);

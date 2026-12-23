@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Console\Commands\GenerateSitemap;
 use Illuminate\Support\Facades\DB;
-use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class LegacyPageTest extends TestCase
@@ -18,36 +17,22 @@ class LegacyPageTest extends TestCase
             $table = (new $model)->getTable();
             DB::statement("CREATE TABLE $table (id INTEGER PRIMARY KEY, page_key TEXT, is_published INTEGER)");
         }
+        DB::statement('CREATE TABLE general_settings (id INTEGER PRIMARY KEY)');
+        DB::statement('CREATE TABLE contact_page_details (contact_career_page_id INTEGER, address TEXT, email TEXT, phone TEXT, vat_number TEXT)');
+        DB::statement('CREATE TABLE additional_pages (id INTEGER PRIMARY KEY, page_key TEXT, name TEXT, slug TEXT, display_order INTEGER, is_published INTEGER)');
     }
 
-    public static function sites(): array
+    public function test_removed_html_urls_use_the_public_404(): void
     {
-        return [['http://localhost', '/ziproh/public'], ['https://www.ziproh.com', '']];
-    }
-
-    #[DataProvider('sites')]
-    public function test_fixed_aliases_follow_publication_and_application_base(string $origin, string $base): void
-    {
-        $script = $base.'/index.php';
-        $this->withServerVariables(['SCRIPT_NAME' => $script, 'SCRIPT_FILENAME' => '/var/www'.$script, 'PHP_SELF' => $script]);
-        $root = $origin.$base;
-        foreach (GenerateSitemap::FIXED_PAGES as $model => $keys) {
-            $table = (new $model)->getTable();
+        $paths = ['/complete-provider-management.html', '/insight-current.html', '/case-study-current.html'];
+        foreach (GenerateSitemap::FIXED_PAGES as $keys) {
             foreach ($keys as $key) {
-                $alias = $root.'/'.($key === 'home' ? 'index' : $key).'.html';
-                $target = $key === 'home' ? $root : $root.'/'.$key;
-                $this->get($alias)->assertNotFound()->assertHeaderMissing('Location');
-                DB::table($table)->insert(['page_key' => $key, 'is_published' => true]);
-                $this->get($alias)->assertMovedPermanently()->assertHeader('Location', $target);
-                $record = DB::table($table)->where('page_key', $key);
-                $record->update(['is_published' => false]);
-                $this->get($alias)->assertNotFound()->assertHeaderMissing('Location');
-                $record->update(['is_published' => true]);
-                $this->get($alias)->assertMovedPermanently()->assertHeader('Location', $target);
+                $paths[] = '/'.($key === 'home' ? 'index' : $key).'.html';
             }
         }
-        $this->get($root.'/complete-provider-management.html')->assertMovedPermanently()
-            ->assertHeader('Location', $root.'/complete-provider-management');
+        foreach ($paths as $path) {
+            $this->get($path)->assertNotFound()->assertViewIs('front.404')->assertHeaderMissing('Location');
+        }
     }
 
     public function test_way_requires_a_published_record_and_renders_its_cms_content(): void
@@ -64,9 +49,6 @@ class LegacyPageTest extends TestCase
         foreach (['ziproh_way_journey_steps', 'ziproh_way_feel_cards'] as $table) {
             DB::statement("CREATE TABLE $table (id INTEGER PRIMARY KEY, ziproh_way_page_id INTEGER, is_enabled INTEGER, display_order INTEGER)");
         }
-        DB::statement('CREATE TABLE general_settings (id INTEGER PRIMARY KEY)');
-        DB::statement('CREATE TABLE contact_page_details (contact_career_page_id INTEGER, address TEXT, email TEXT, phone TEXT, vat_number TEXT)');
-        DB::statement('CREATE TABLE additional_pages (id INTEGER PRIMARY KEY, page_key TEXT, name TEXT, slug TEXT, display_order INTEGER, is_published INTEGER)');
         $way->update(['is_published' => true]);
         $this->get($path)->assertOk()->assertSee('Published CMS heading')->assertDontSee('Understand your needs');
     }
@@ -82,19 +64,15 @@ class LegacyPageTest extends TestCase
             DB::table($pages)->insert(['id' => 1, 'page_key' => $prefix, 'is_published' => true]);
             DB::table($details)->insert(['id' => 1, $parentKey => 1, 'slug' => 'current', 'is_enabled' => true]);
             DB::table($redirects)->insert([$detailKey => 1, 'slug' => 'previous']);
-            $aliases = ["/$legacy-current.html", "/$legacy-previous.html", "/$prefix/previous"];
-            foreach ($aliases as $alias) {
-                $this->get($alias)->assertMovedPermanently()->assertRedirect("/$prefix/current");
-            }
+            $alias = "/$prefix/previous";
+            $this->get("/$legacy-current.html")->assertNotFound();
+            $this->get("/$legacy-previous.html")->assertNotFound();
+            $this->get($alias)->assertMovedPermanently()->assertRedirect("/$prefix/current");
             DB::table($details)->update(['is_enabled' => false]);
-            foreach ($aliases as $alias) {
-                $this->get($alias)->assertNotFound();
-            }
+            $this->get($alias)->assertNotFound();
             DB::table($details)->update(['is_enabled' => true]);
             DB::table($pages)->update(['is_published' => false]);
-            foreach ($aliases as $alias) {
-                $this->get($alias)->assertNotFound();
-            }
+            $this->get($alias)->assertNotFound();
         }
     }
 }

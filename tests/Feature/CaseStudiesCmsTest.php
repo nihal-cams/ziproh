@@ -55,7 +55,7 @@ class CaseStudiesCmsTest extends TestCase
         $this->get(self::ADMIN.'/create')->assertOk()->assertSee('Highlight 3 icon')->assertSee('682 × 362');
         $this->getJson(self::ADMIN.'?draw=1&length=10', ['X-Requested-With' => 'XMLHttpRequest'])
             ->assertOk()->assertJsonPath('recordsTotal', 5)->assertJsonStructure(['data' => [['actions', 'image_path', 'status', 'category_label']]]);
-        $this->get('/case-studies.html')->assertRedirect('/case-studies');
+        $this->get('/case-studies.html')->assertNotFound();
         $listing = $this->get('/case-studies')->assertOk();
         foreach (CaseStudy::orderBy('display_order')->get() as $study) {
             $url = '/case-studies/'.$study->slug;
@@ -67,7 +67,7 @@ class CaseStudiesCmsTest extends TestCase
                 $detail->assertSee($highlight['text']);
                 $listing->assertSee($highlight['text']);
             }
-            $this->get('/case-study-'.$study->slug.'.html')->assertStatus(301)->assertRedirect($url);
+            $this->get('/case-study-'.$study->slug.'.html')->assertNotFound();
         }
     }
 
@@ -84,9 +84,8 @@ class CaseStudiesCmsTest extends TestCase
         $this->get('/case-studies')->assertSee('Updated evidence')->assertSee('Revised preview summary');
         $this->get('/case-studies/updated-evidence')->assertOk()->assertSee('<title>Study SEO</title>', false)
             ->assertSee('rel="canonical" href="'.url('/case-studies/updated-evidence').'"', false);
-        foreach (['/case-studies/service-turnaround', '/case-study-service-turnaround.html'] as $alias) {
-            $this->get($alias)->assertStatus(301)->assertRedirect('/case-studies/updated-evidence');
-        }
+        $this->get('/case-studies/service-turnaround')->assertStatus(301)->assertRedirect('/case-studies/updated-evidence');
+        $this->get('/case-study-service-turnaround.html')->assertNotFound();
         $this->put(self::ADMIN.'/'.$other->id, array_replace($payload, ['slug' => 'service-turnaround']))->assertSessionHasErrors('slug');
         $this->patchJson(self::ADMIN.'/'.$study->id.'/toggle')->assertJsonPath('is_enabled', false);
         $this->get('/')->assertDontSee('Updated evidence');

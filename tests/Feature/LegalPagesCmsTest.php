@@ -64,7 +64,7 @@ class LegalPagesCmsTest extends TestCase
                 ->assertSee('mailto:admin@ziproh.com', false)->assertSee('tel:03300434260', false)
                 ->assertSee($fixture['description'])->assertSee('Contact ZIPROH')
                 ->assertSee('href="'.url('/contact').'"', false);
-            $this->get('/'.$key.'.html')->assertStatus(301)->assertRedirect('/'.$key);
+            $this->get('/'.$key.'.html')->assertNotFound();
             $this->assertSame('/'.$key, $page->seo->canonical_url);
             $this->assertSame('index,follow', $page->seo->robots);
         }

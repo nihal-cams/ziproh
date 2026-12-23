@@ -7,7 +7,6 @@ use App\Http\Controllers\Front\ContactCareerController;
 use App\Http\Controllers\Front\SubmissionController;
 use App\Http\Controllers\Front\InsightsController;
 use App\Http\Controllers\Front\PageController;
-use App\Http\Controllers\Front\LegacyPageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
@@ -45,32 +44,6 @@ Route::get('/insights', [InsightsController::class, 'index'])->name('insights.in
 Route::get('/insights/{slug}', [InsightsController::class, 'show'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
     ->name('insights.show');
-
-// Only these historical filenames have fixed public destinations.
-foreach ([
-    'home_pages' => ['home'],
-    'about_pages' => ['about'],
-    'ziproh_way_pages' => ['the-ziproh-way'],
-    'roadmap_pages' => ['our-roadmap'],
-    'offer_pages' => ['the-ziproh-offer'],
-    'service_pages' => ['quality-compliance', 'compliance-centre', 'digital-transformation', 'ziproh-academy'],
-    'insight_pages' => ['insights'],
-    'case_study_pages' => ['case-studies'],
-    'contact_career_pages' => ['contact', 'join-community', 'partner-with-ziproh', 'careers', 'career-application', 'become-associate'],
-    'legal_pages' => ['privacy-policy', 'terms-and-conditions', 'accessibility'],
-] as $table => $keys) {
-    foreach ($keys as $key) {
-        $filename = $key === 'home' ? 'index' : $key;
-        Route::get('/'.$filename.'.html', LegacyPageController::class)
-            ->defaults('table', $table)->defaults('key', $key);
-    }
-}
-
-Route::get('/complete-provider-management.html', [LegacyPageController::class, 'completeProviderManagement']);
-Route::get('/insight-{slug}.html', [InsightsController::class, 'legacy'])
-    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('insights.legacy');
-Route::get('/case-study-{slug}.html', [CaseStudyController::class, 'legacy'])
-    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('case-studies.legacy');
 
 Route::get('/{additionalPageSlug}', [AdditionalPageController::class, 'show'])
     ->where('additionalPageSlug', '(?!admin(?:/|$))[a-z0-9]+(?:-[a-z0-9]+)*')->name('additional-pages.show');

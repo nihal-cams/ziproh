@@ -95,7 +95,7 @@ class HomeAboutCmsTest extends TestCase
         $response->assertSee('data-testi-autoplay="6000"', false)
             ->assertSee('data-testi="prev"', false)->assertSee('data-testi="next"', false);
         $this->assertSame($key === 'home' ? 7 : 6, substr_count($response->getContent(), 'aria-roledescription="slide"'));
-        $this->get($key === 'home' ? '/index.html' : '/about.html')->assertRedirect($url);
+        $this->get($key === 'home' ? '/index.html' : '/about.html')->assertNotFound();
     }
 
     #[DataProvider('pages')]

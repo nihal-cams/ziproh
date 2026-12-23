@@ -67,7 +67,7 @@ class OfferServicesCmsTest extends TestCase
                 $response->assertSee($card['description']);
             }
             $response->assertSee($data['page']['cta_description']);
-            $this->get('/'.$key.'.html')->assertStatus(301)->assertRedirect('/'.$key);
+            $this->get('/'.$key.'.html')->assertNotFound();
         }
         $this->get('/the-ziproh-offer')->assertSee('class="offer-hub"', false)->assertSee("ZIPROH<br>\nQuality", false);
         $document = new \DOMDocument;

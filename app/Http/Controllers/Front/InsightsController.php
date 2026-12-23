@@ -40,14 +40,4 @@ class InsightsController extends Controller
 
         return view('front.insights.show', compact('page', 'article', 'seo'));
     }
-
-    public function legacy(string $slug): RedirectResponse
-    {
-        $page = InsightPage::where('page_key', 'insights')->where('is_published', true)->firstOrFail();
-        $article = InsightArticle::where('slug', $slug)->where('insight_page_id', $page->id)->first()
-            ?? InsightSlugRedirect::where('slug', $slug)->first()?->article;
-        abort_unless($article?->is_enabled && $article->insight_page_id === $page->id, 404);
-
-        return to_route('insights.show', $article->slug, 301);
-    }
 }

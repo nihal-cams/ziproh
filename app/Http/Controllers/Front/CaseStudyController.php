@@ -39,14 +39,4 @@ class CaseStudyController extends Controller
 
         return view('front.case-studies.show', compact('page', 'study', 'seo'));
     }
-
-    public function legacy(string $slug): RedirectResponse
-    {
-        $page = CaseStudyPage::where('page_key', 'case-studies')->where('is_published', true)->firstOrFail();
-        $study = CaseStudy::where('slug', $slug)->where('case_study_page_id', $page->id)->first()
-            ?? CaseStudySlugRedirect::where('slug', $slug)->first()?->study;
-        abort_unless($study?->is_enabled && $study->case_study_page_id === $page->id, 404);
-
-        return to_route('case-studies.show', $study->slug, 301);
-    }
 }

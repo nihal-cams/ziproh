@@ -49,7 +49,7 @@ class RoadmapCmsTest extends TestCase
         $this->assertSame(3, substr_count($response->getContent(), 'class="rm-col reveal"'));
         $this->assertSame(7, substr_count($response->getContent(), 'class="rm-card rm-card--item"'));
         $this->assertSame([2, 4, 1], RoadmapStage::orderBy('display_order')->withCount('items')->get()->pluck('items_count')->all());
-        $this->get('/our-roadmap.html')->assertRedirect('/our-roadmap')->assertStatus(301);
+        $this->get('/our-roadmap.html')->assertNotFound();
     }
 
     public function test_admin_routes_require_authentication_and_forms_render(): void
