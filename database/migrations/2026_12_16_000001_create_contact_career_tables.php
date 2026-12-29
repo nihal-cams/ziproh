@@ -45,7 +45,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('contact_career_page_id')->constrained()->cascadeOnDelete();
             $table->text('title');
-            $table->text('reference');
             $table->text('organisation');
             $table->text('location');
             $table->text('employment_type');

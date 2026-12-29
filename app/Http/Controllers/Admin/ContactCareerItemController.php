@@ -28,7 +28,7 @@ class ContactCareerItemController extends Controller
     private function fields(string $key): array
     {
         return match ($key) {
-            'careers' => ['title', 'reference', 'organisation', 'location', 'employment_type', 'salary', 'description_heading', 'description', 'responsibilities_heading', 'responsibilities', 'qualifications_heading', 'qualifications', 'information_heading', 'additional_information', 'apply_button'],
+            'careers' => ['title', 'organisation', 'location', 'employment_type', 'salary', 'description_heading', 'description', 'responsibilities_heading', 'responsibilities', 'qualifications_heading', 'qualifications', 'information_heading', 'additional_information', 'apply_button'],
             'contact' => ['title', 'description', 'button_url', 'button_text'],
             default => ['title'],
         };

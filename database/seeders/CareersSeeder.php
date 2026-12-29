@@ -58,7 +58,6 @@ class CareersSeeder extends Seeder
             foreach ([
                 [
                     'title' => 'Registered Manager',
-                    'reference' => 'Job Reference: REF-TBC',
                     'organisation' => 'ZIPROH',
                     'location' => 'London',
                     'employment_type' => 'Full-time, permanent (5 days per week, office-based)',
@@ -84,7 +83,6 @@ Applications will be reviewed as received unless the employer sets a closing dat
                 ],
                 [
                     'title' => 'Registered Manager',
-                    'reference' => 'Job Reference: REF-TBC',
                     'organisation' => '-',
                     'location' => 'London',
                     'employment_type' => 'Full-time, permanent (5 days per week, office-based)',
@@ -110,7 +108,6 @@ Applications will be reviewed as received unless the employer sets a closing dat
                 ],
                 [
                     'title' => 'Deputy Registered Manager',
-                    'reference' => 'Job Reference: REF-TBC',
                     'organisation' => 'ZIPROH',
                     'location' => 'London',
                     'employment_type' => 'Full-time, permanent (5 days per week, office-based)',
@@ -136,7 +133,6 @@ Applications will be reviewed as received unless the employer sets a closing dat
                 ],
                 [
                     'title' => 'Office Administrator',
-                    'reference' => 'Job Reference: REF-TBC',
                     'organisation' => 'ZIPROH',
                     'location' => 'London',
                     'employment_type' => 'Full-time, permanent (5 days per week, office-based)',

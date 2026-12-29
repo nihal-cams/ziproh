@@ -25,8 +25,7 @@
         <div class="career-accordion reveal" id="career-listings" aria-label="Career opportunities">
           @foreach($vacancies as $job)
 <details class="career-accordion__item">
-            <summary><span class="career-accordion__heading"><strong>{{ $job->title }}</strong><span
-                  class="career-ref">{{ $job->reference }}</span></span><span class="career-accordion__icon"
+            <summary><span class="career-accordion__heading"><strong>{{ $job->title }}</strong></span><span class="career-accordion__icon"
                 aria-hidden="true"></span></summary>
             <div class="career-accordion__body">
               <div class="career-details__facts">

@@ -2547,15 +2547,6 @@ img {
   line-height: 1.35;
 }
 
-.career-ref {
-  color: var(--z-muted);
-  font-family: var(--font-body);
-  font-size: .82rem;
-  font-weight: 400;
-  letter-spacing: .02em;
-  line-height: 1.4;
-}
-
 .career-accordion__icon {
   position: relative;
   width: 34px;

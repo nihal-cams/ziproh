@@ -19,7 +19,6 @@ class CareerVacancy extends Model
 
     protected $fillable = [
         'title',
-        'reference',
         'organisation',
         'location',
         'employment_type',
