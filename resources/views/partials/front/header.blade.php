@@ -6,12 +6,12 @@
       <div class="collapse navbar-collapse" id="mainNav">
         @include('partials.front.navigation')
         <div class="nav-actions ms-xl-auto">
-          @if($publicNavigation->allowsDestination($websiteSettings['staff_login_url']))
+          {{-- @if($publicNavigation->allowsDestination($websiteSettings['staff_login_url']))
           <a class="btn-nav" href="{{ $websiteSettings['staff_login_url'] ? \App\Support\WebDestination::toUrl($websiteSettings['staff_login_url']) : '#' }}">{{ $websiteSettings['staff_login_text'] }}</a>
           @endif
           @if($publicNavigation->allowsDestination($websiteSettings['client_login_url']))
           <a class="btn-nav" href="{{ $websiteSettings['client_login_url'] ? \App\Support\WebDestination::toUrl($websiteSettings['client_login_url']) : '#' }}">{{ $websiteSettings['client_login_text'] }}</a>
-          @endif
+          @endif --}}
           @if($publicNavigation->allowsDestination($websiteSettings['community_button_url']))
           <a class="btn-nav btn-nav--solid" href="{{ \App\Support\WebDestination::toUrl($websiteSettings['community_button_url']) }}">{{ $websiteSettings['community_button_text'] }}</a>
           @endif
